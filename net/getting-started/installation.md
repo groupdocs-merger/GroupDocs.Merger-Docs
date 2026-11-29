@@ -47,6 +47,7 @@ The `GroupDocs.Merger` package selects one of the following runtime packages bas
 | Target Framework                  | Runtime Package                      |
 |-----------------------------------|--------------------------------------|
 | .NET Framework 4.6.2              | `GroupDocs.Merger.Net462`            |
+| .NET Framework 4.8                | `GroupDocs.Merger.Net48`             |
 | .NET 6.0                          | `GroupDocs.Merger.Net60`             |
 | .NET 8.0                          | `GroupDocs.Merger.Net80`             |
 | .NET 10.0                         | `GroupDocs.Merger.Net100`            |
