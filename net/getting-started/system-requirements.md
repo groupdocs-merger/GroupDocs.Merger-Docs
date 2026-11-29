@@ -62,6 +62,7 @@ If a required component is missing, the operation throws `MissingDependencyExcep
 GroupDocs.Merger for .NET supports .NET frameworks as follows:
 
 *   .NET Framework 4.6.2 and later
+*   .NET Framework 4.8 and later (dedicated build since 26.11)
 *   .NET 6.0 and later
 
 
