@@ -590,5 +590,33 @@
     "path": "getting-started/use-cases/how-to-merge-wav-files-using-csharp/MergeWavFiles/merged.wav",
     "preview": "Binary file (WAV, 479 KB)",
     "function": "MergeWavFiles"
+  },
+  "allow-jpeg-images-by-handler": {
+    "type": "file",
+    "file": "result.html",
+    "path": "developer-guide/loading/skip-external-resources/AllowJpegImagesByHandler/result.html",
+    "preview": "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /><meta http-equiv=\"Content-Style-Type\" content=\"text/css\" /><meta name=\"generator\" content=\"Aspose.Words for .NET 26.11.0\" /><title></title></head><body style=\"font-family:'Times New Roman'; font-size:12pt\"><div><p style=\"margin-top:0pt; margin-bottom:16.1pt; font-size:24pt; -aw-outline-level:1\"><span style=\"font-weight:bold\">Welcome to the order portal</span></p><p style=\"margin-top:12pt; margin-bottom:12pt\"><img sr\n[TRUNCATED]",
+    "function": "AllowJpegImagesByHandler"
+  },
+  "allow-trusted-resources": {
+    "type": "file",
+    "file": "result.html",
+    "path": "developer-guide/loading/skip-external-resources/AllowTrustedResources/result.html",
+    "preview": "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /><meta http-equiv=\"Content-Style-Type\" content=\"text/css\" /><meta name=\"generator\" content=\"Aspose.Words for .NET 26.11.0\" /><title></title></head><body style=\"font-family:'Times New Roman'; font-size:12pt\"><div><p style=\"margin:0pt 18pt 16.1pt; border-bottom:3pt solid #2e8b7a; padding-bottom:6pt; font-size:24pt; -aw-outline-level:1\"><span style=\"font-family:Arial; font-weight:bold; color:#1f3a5f\">Welcome to the orde\n[TRUNCATED]",
+    "function": "AllowTrustedResources"
+  },
+  "load-document-from-url": {
+    "type": "text",
+    "file": "load-document-from-url.txt",
+    "path": "developer-guide/loading/loading-documents-from-different-sources/load-document-from-url/LoadDocumentFromUrl/load-document-from-url.txt",
+    "preview": "Format: Portable Document Format File\nPages: 3",
+    "function": "LoadDocumentFromUrl"
+  },
+  "merge-word-documents": {
+    "type": "file",
+    "file": "merged.docx",
+    "path": "_index/MergeWordDocuments/merged.docx",
+    "preview": "Binary file (DOCX, 12 KB)",
+    "function": "MergeWordDocuments"
   }
 }

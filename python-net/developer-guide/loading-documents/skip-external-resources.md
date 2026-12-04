@@ -111,6 +111,12 @@ if __name__ == "__main__":
 The two pages link four files on docs.groupdocs.com, in the folder `/merger/net/_sample_files/developer-guide/loading/skip-external-resources/`: `assets/portal.css`, `assets/logo.png`, `photos/north-pier-dock.jpg` and `assets/holiday-hours.jpg`.
 {{< /tab-text >}}
 {{< /tab >}}
+{{< tab "output.html" >}}  
+```text
+HTML file (83 KB)
+```
+[Download full output](/merger/python-net/_output_files/developer-guide/loading-documents/skip-external-resources/allow_trusted_resources/output.html)
+{{< /tab >}}
 {{< /tabs >}}
 
 An entry that is empty, not an absolute URI, carries a query or fragment, or contains `%2F`, `%5C` or `%2E` makes creating the `Merger` raise `ValueError`, whatever `skip_external_resources` is set to:
@@ -186,6 +192,12 @@ if __name__ == "__main__":
 {{< tab-text >}}
 The two pages link four files on docs.groupdocs.com, in the folder `/merger/net/_sample_files/developer-guide/loading/skip-external-resources/`: `assets/portal.css`, `assets/logo.png`, `photos/north-pier-dock.jpg` and `assets/holiday-hours.jpg`.
 {{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.html" >}}  
+```text
+HTML file (110 KB)
+```
+[Download full output](/merger/python-net/_output_files/developer-guide/loading-documents/skip-external-resources/allow_jpeg_images_by_handler/output.html)
 {{< /tab >}}
 {{< /tabs >}}
 

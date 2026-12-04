@@ -115,6 +115,12 @@ using (Merger merger = new Merger("sample1.html", loadOptions))
 The two pages link these files on docs.groupdocs.com: [assets/portal.css](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/portal.css), [assets/logo.png](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/logo.png), [photos/north-pier-dock.jpg](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/photos/north-pier-dock.jpg), [assets/holiday-hours.jpg](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/holiday-hours.jpg)
 {{< /tab-text >}}
 {{< /tab >}}
+{{< tab "result.html" >}}  
+```text
+HTML file (83 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/loading/skip-external-resources/AllowTrustedResources/result.html)
+{{< /tab >}}
 {{< /tabs >}}
 
 An entry that is null, empty, not an absolute URI, carries a query or fragment, or contains `%2F`, `%5C` or `%2E` makes the `Merger` constructor throw `ArgumentException`, whatever `SkipExternalResources` is set to:
@@ -194,6 +200,12 @@ public class TrustedJpegHandler : IExternalResourceHandler
 {{< tab-text >}}
 The two pages link these files on docs.groupdocs.com: [assets/portal.css](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/portal.css), [assets/logo.png](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/logo.png), [photos/north-pier-dock.jpg](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/photos/north-pier-dock.jpg), [assets/holiday-hours.jpg](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/holiday-hours.jpg)
 {{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.html" >}}  
+```text
+HTML file (110 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/loading/skip-external-resources/AllowJpegImagesByHandler/result.html)
 {{< /tab >}}
 {{< /tabs >}}
 

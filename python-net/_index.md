@@ -8,7 +8,6 @@ keywords: GroupDocs.Merger, Python via .NET, merge documents, split document, re
 productName: GroupDocs.Merger for Python via .NET
 hideChildren: True
 toc: True
-layout: single
 structuredData:
     showOrganization: True
 ---
@@ -68,15 +67,21 @@ Binary file (DOCX, 12 KB)
 
 ## Supported File Formats
 
-GroupDocs.Merger supports merging and manipulating documents across a wide range of formats. For the complete list see [Supported Document Formats]({{< ref "merger/python-net/getting-started/supported-document-formats.md" >}}).
+GroupDocs.Merger supports 50+ file formats across documents, spreadsheets, presentations, diagrams, notebooks, eBooks, web pages, images, archives, and audio. For the complete list see [Supported Document Formats]({{< ref "merger/python-net/getting-started/supported-document-formats.md" >}}).
 
-- **Word Processing** (DOCX, DOC, DOTX, RTF, ODT)
-- **Spreadsheets** (XLSX, XLS, ODS, CSV)
-- **Presentations** (PPTX, PPT, ODP)
-- **PDF** (PDF, PDF/A)
-- **Visio** (VSDX, VSD, VSTX)
-- **Images** (PNG, JPEG, BMP, TIFF, GIF)
-- **eBooks** (EPUB, MOBI)
+- **Microsoft Word** (DOCX, DOC, DOCM, DOTX, DOT, DOTM, RTF)
+- **Microsoft Excel** (XLSX, XLS, XLSB, XLSM, XLTX, XLT, XLTM, XLAM)
+- **Microsoft PowerPoint** (PPTX, PPT, PPSX, PPS, PPTM, PPSM, POTX, POTM)
+- **Microsoft Visio** (VSDX, VSD, VSDM, VSSX, VSS, VSSM, VSTX, VST, VSTM, VDX, VSX, VTX)
+- **Microsoft OneNote** (ONE)
+- **PDF and XPS** (PDF, XPS)
+- **OpenDocument** (ODT, OTT, ODS, ODP, OTP)
+- **eBook** (EPUB)
+- **Web** (HTML, MHT, MHTML)
+- **Text and LaTeX** (TXT, CSV, TSV, ERR, TEX)
+- **Images** (BMP, JPG, JPEG, PNG, GIF, TIF, TIFF, SVG, SVGZ, EMF, EMZ)
+- **Archives** (ZIP, TAR, 7Z, and RAR joined into a ZIP)
+- **Audio** (MP3, WAV)
 
 ## Getting Started
 

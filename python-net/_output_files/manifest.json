@@ -400,5 +400,19 @@
     "path": "developer-guide/merge/merge-pages-in-arbitrary-order/merge_pages_in_order_by_page/output.docx",
     "preview": "Binary file (DOCX, 13 KB)",
     "function": "merge_pages_in_order_by_page"
+  },
+  "developer-guide/loading-documents/skip-external-resources#allow-jpeg-images-by-handler": {
+    "type": "file",
+    "file": "output.html",
+    "path": "developer-guide/loading-documents/skip-external-resources/allow_jpeg_images_by_handler/output.html",
+    "preview": "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /><meta http-equiv=\"Content-Style-Type\" content=\"text/css\" /><meta name=\"generator\" content=\"Aspose.Words for .NET 26.11.0\" /><title></title></head><body style=\"font-family:'Times New Roman'; font-size:12pt\"><div><p style=\"margin-top:0pt; margin-bottom:16.1pt; font-size:24pt; -aw-outline-level:1\"><span style=\"font-weight:bold\">Welcome to the order portal</span></p><p style=\"margin-top:12pt; margin-bottom:12pt\"><img sr\n[TRUNCATED]",
+    "function": "allow_jpeg_images_by_handler"
+  },
+  "developer-guide/loading-documents/skip-external-resources#allow-trusted-resources": {
+    "type": "file",
+    "file": "output.html",
+    "path": "developer-guide/loading-documents/skip-external-resources/allow_trusted_resources/output.html",
+    "preview": "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /><meta http-equiv=\"Content-Style-Type\" content=\"text/css\" /><meta name=\"generator\" content=\"Aspose.Words for .NET 26.11.0\" /><title></title></head><body style=\"font-family:'Times New Roman'; font-size:12pt\"><div><p style=\"margin:0pt 18pt 16.1pt; border-bottom:3pt solid #2e8b7a; padding-bottom:6pt; font-size:24pt; -aw-outline-level:1\"><span style=\"font-family:Arial; font-weight:bold; color:#1f3a5f\">Welcome to the orde\n[TRUNCATED]",
+    "function": "allow_trusted_resources"
   }
 }

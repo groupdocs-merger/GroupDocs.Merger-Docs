@@ -13,6 +13,14 @@
   "html": true,
   "zips": true,
   "files": {
+    "_output_files/_index/MergeWordDocuments/merged.docx": {
+      "id": "2089f0e6e5e85830.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
     "_output_files/developer-guide/generate-document-pages-preview/GeneratePreviewImages/generate-preview-images.zip": {
       "id": "b947a3e155eb059d.png",
       "pages": 6,
@@ -44,6 +52,22 @@
       "first": "page-1.png",
       "width": 1588,
       "height": 1123
+    },
+    "_output_files/developer-guide/loading/skip-external-resources/AllowJpegImagesByHandler/result.html": {
+      "id": "a3b35f2f781e3989.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 816,
+      "height": 1056
+    },
+    "_output_files/developer-guide/loading/skip-external-resources/AllowTrustedResources/result.html": {
+      "id": "93d5eb200cd67564.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 816,
+      "height": 1056
     },
     "_output_files/developer-guide/loading/skip-external-resources/SupplyPrefetchedResources/result.html": {
       "id": "93d5eb200cd67564.html",
@@ -806,6 +830,22 @@
       "first": "page-1.jpg",
       "width": 1920,
       "height": 1080
+    },
+    "_sample_files/document1.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/document2.docx": {
+      "id": "859f59e7bfaa49eb.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
     },
     "_sample_files/getting-started/how-to-run-examples/sample.docx": {
       "id": "c4487927457a9065.docx",

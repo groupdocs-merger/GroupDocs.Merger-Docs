@@ -39,4 +39,11 @@ using (Merger merger = new Merger(new MemoryStream(content)))
 `sample.pdf` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/loading/loading-documents-from-different-sources/load-document-from-url/sample.pdf) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
+{{< tab "load-document-from-url.txt" >}}  
+```text
+Format: Portable Document Format File
+Pages: 3
+```
+[Download full output](/merger/net/_output_files/developer-guide/loading/loading-documents-from-different-sources/load-document-from-url/LoadDocumentFromUrl/load-document-from-url.txt)
+{{< /tab >}}
 {{< /tabs >}}
