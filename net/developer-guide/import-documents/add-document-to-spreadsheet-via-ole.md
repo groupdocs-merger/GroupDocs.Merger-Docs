@@ -24,10 +24,16 @@ Here are the steps for it:
 
 The following code sample demonstrates how to add other single document as embedded document to Excel spreadsheet:
 
+{{< tabs "add-document-to-spreadsheet-via-ole" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.xlsx";
-string filePathEmbedded = @"c:\embedded.pdf";
-string filePathOut = @"c:\output\result.xlsx";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.xlsx";
+string filePathEmbedded = "embedded.pdf";
+string filePathOut = "./result.xlsx";
 
 int pageNumber = 2;
 OleSpreadsheetOptions oleSpreadsheetOptions = new OleSpreadsheetOptions(filePathEmbedded, pageNumber);
@@ -39,5 +45,16 @@ using (Merger merger = new Merger(filePath))
     merger.ImportDocument(oleSpreadsheetOptions);
     merger.Save(filePathOut);
 }
-
 ```
+{{< /tab >}}
+{{< tab "sample.xlsx" >}}
+{{< tab-text >}}
+`sample.xlsx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/import-documents/add-document-to-spreadsheet-via-ole/sample.xlsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "embedded.pdf" >}}
+{{< tab-text >}}
+`embedded.pdf` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/import-documents/add-document-to-spreadsheet-via-ole/embedded.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}

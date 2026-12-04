@@ -47,6 +47,10 @@ Choose the guide for the format you want to merge:
 - [Merge EPUB files]({{< ref "merger/python-net/developer-guide/merge/epub.md" >}})
 - [Merge HTML files]({{< ref "merger/python-net/developer-guide/merge/html.md" >}})
 - [Merge archives]({{< ref "merger/python-net/developer-guide/merge/archives.md" >}})
+- [Merge audio]({{< ref "merger/python-net/developer-guide/merge/audio.md" >}})
+- [Merge TEX files]({{< ref "merger/python-net/developer-guide/merge/tex.md" >}})
+
+To build a document from chosen pages of several documents, in any order, see [Merge pages in an arbitrary order]({{< ref "merger/python-net/developer-guide/merge/merge-pages-in-arbitrary-order.md" >}}).
 
 ## See also
 

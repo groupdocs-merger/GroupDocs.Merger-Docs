@@ -32,13 +32,14 @@ The following table indicates the file formats that GroupDocs.Merger can work w
 | [XPS](https://docs.fileformat.com/page-description-language/xps/) | XML Paper Specification File |   | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ |   | ✅ | ✅ |
 | [TEX](https://docs.fileformat.com/page-description-language/tex/) | LaTeX Source Document |   | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ |   | ✅ | ✅ |
 | [EPUB](https://docs.fileformat.com/ebook/epub/) | Open eBook File |   | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ |   | ✅ | ✅ |
-| [PS](https://docs.fileformat.com/page-description-language/ps/) | PostScript File  | ✅|     |     |     |     |     |     |     |     |   |     |     |
 | [PPT](https://docs.fileformat.com/presentation/ppt/) | Microsoft PowerPoint 97-2003 Presentation | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ | ✅ |   |
 | [PPTX](https://docs.fileformat.com/presentation/pptx/) | Microsoft PowerPoint Presentation | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ | ✅ |   |
 | [PPS](https://docs.fileformat.com/presentation/pps/) | Microsoft PowerPoint 97-2003 Slide Show | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ | ✅ |   |
 | [PPSX](https://docs.fileformat.com/presentation/ppsx/) | Microsoft PowerPoint Slide Show | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ | ✅ |   |
 | [PPTM](https://docs.fileformat.com/presentation/pptm/) | Microsoft PowerPoint Macro-Enabled Presentation | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ | ✅ |   |
 | [PPSM](https://docs.fileformat.com/presentation/ppsm/) | Microsoft PowerPoint Macro-Enabled Slide Show | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ | ✅ |   |
+| [POTM](https://docs.fileformat.com/presentation/potm/) | Microsoft PowerPoint Macro-Enabled Presentation Template | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ | ✅ |   |
+| [POTX](https://docs.fileformat.com/presentation/potx/) | Microsoft PowerPoint Presentation Template | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ | ✅ |   |
 | [ODP](https://docs.fileformat.com/presentation/odp/) | OpenDocument Presentation |   | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ | ✅ |   |
 | [OTP](https://docs.fileformat.com/presentation/otp/) | OpenDocument Presentation Template |   | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ | ✅ |   |
 | [XLS](https://docs.fileformat.com/spreadsheet/xls/) | Microsoft Excel 97-2003 Worksheet | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ | ✅ |   |
@@ -67,6 +68,14 @@ The following table indicates the file formats that GroupDocs.Merger can work w
 | [ERR](https://docs.fileformat.com/misc/err/) | Error Log File |   | ✅ | ✅ |   |   |   |   |   |   |   |   |   |
 | [CSV](https://docs.fileformat.com/spreadsheet/csv/) | Comma Separated Values File |   | ✅ | ✅ |   |   |   |   |   |   |   |   |   |
 | [TSV](https://docs.fileformat.com/spreadsheet/tsv/) | Tab Separated Values File |   | ✅ | ✅ |   |   |   |   |   |   |   |   |   |
+
+## Images, archives and audio
+
+The table lists the formats with pages. GroupDocs.Merger also joins these formats:
+
+- **Images**: BMP, JPG, JPEG, PNG, GIF, TIF, TIFF, SVG, SVGZ, EMF and EMZ, one below another or side by side, as [Merge images]({{< ref "merger/python-net/developer-guide/merge/images" >}}) shows. A multi-page TIFF can also be split, and pages extracted from it.
+- **Archives**: ZIP, TAR and 7Z. The joined archive holds the files of each archive in turn, and a RAR archive can be joined into a ZIP. See [Merge archives]({{< ref "merger/python-net/developer-guide/merge/archives" >}}).
+- **Audio**: MP3 and WAV, one recording after another.
 
 {{< alert style="tip" >}}
 

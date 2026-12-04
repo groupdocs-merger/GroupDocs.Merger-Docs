@@ -54,16 +54,39 @@ The following example demonstrates how to merge XLSX files with several lines o
 * Add another XLSX file to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method. Repeat this step for other XLSX documents you want to merge.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged XLSX file as parameter.
 
+{{< tabs "merge-excel-files" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source XLSX file
-using (Merger merger = new Merger(@"c:\sample1.xlsx"))
+using (Merger merger = new Merger("sample1.xlsx"))
 {
     // Add another XLSX file to merge
-    merger.Join(@"c:\sample2.xlsx");
+    merger.Join("sample2.xlsx");
     // Merge XLSX files and save result
-    merger.Save(@"c:\merged.xlsx");
+    merger.Save("./merged.xlsx");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.xlsx" >}}
+{{< tab-text >}}
+`sample1.xlsx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/excel/sample1.xlsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.xlsx" >}}
+{{< tab-text >}}
+`sample2.xlsx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/excel/sample2.xlsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.xlsx" >}}  
+```text
+Binary file (XLSX, 17 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/excel/MergeExcelFiles/merged.xlsx)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## How to merge rows of several spreadsheets into a single sheet
 
@@ -76,9 +99,15 @@ By default, each joined spreadsheet is added to the result as separate worksheet
 
 The following code sample demonstrates how to merge rows of several spreadsheets into a single sheet:
 
+{{< tabs "merge-spreadsheet-rows" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
 // Load the first spreadsheet
-using (Merger merger = new Merger(@"c:\january.xlsx"))
+using (Merger merger = new Merger("january.xlsx"))
 {
     // Append rows instead of adding worksheets, and skip the header row of each joined file
     SpreadsheetJoinOptions joinOptions = new SpreadsheetJoinOptions
@@ -86,12 +115,35 @@ using (Merger merger = new Merger(@"c:\january.xlsx"))
         Mode = SpreadsheetJoinMode.Rows,
         SkipRows = 1
     };
-    merger.Join(@"c:\february.xlsx", joinOptions);
-    merger.Join(@"c:\march.xlsx", joinOptions);
+    merger.Join("february.xlsx", joinOptions);
+    merger.Join("march.xlsx", joinOptions);
     // Save the merged spreadsheet
-    merger.Save(@"c:\q1.xlsx");
+    merger.Save("./q1.xlsx");
 }
 ```
+{{< /tab >}}
+{{< tab "january.xlsx" >}}
+{{< tab-text >}}
+`january.xlsx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/excel/january.xlsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "february.xlsx" >}}
+{{< tab-text >}}
+`february.xlsx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/excel/february.xlsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "march.xlsx" >}}
+{{< tab-text >}}
+`march.xlsx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/excel/march.xlsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "q1.xlsx" >}}  
+```text
+Binary file (XLSX, 10 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/excel/MergeSpreadsheetRows/q1.xlsx)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Matching worksheets
 

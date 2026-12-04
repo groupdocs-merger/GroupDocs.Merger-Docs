@@ -51,12 +51,35 @@ documentStream.Close();
 
 **New coding style**
 
+{{< tabs "migrate-join-documents" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Merger merger = new Merger(@"c:\sample1.docx"))
+using GroupDocs.Merger;
+// ...
+
+using (Merger merger = new Merger("sample1.docx"))
 {
-    merger.Join(@"c:\sample2.docx");
-    merger.Save(@"c:\output\result.docx");
+    merger.Join("sample2.docx");
+    merger.Save("./result.docx");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.docx" >}}
+{{< tab-text >}}
+`sample1.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/migration-notes/sample1.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.docx" >}}
+{{< tab-text >}}
+`sample2.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/migration-notes/sample2.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 12 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/migration-notes/MigrateJoinDocuments/result.docx)
+{{< /tab >}}
+{{< /tabs >}}
 
 For more code examples and specific use cases please refer to our [Developer Guide]({{< ref "merger/net/developer-guide/_index.md" >}}) documentation or [GitHub](https://github.com/groupdocs-merger/GroupDocs.Merger-for-.NET) samples and showcases.

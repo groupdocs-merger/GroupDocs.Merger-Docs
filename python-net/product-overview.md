@@ -67,7 +67,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.pdf" >}}  
 ```text
-Binary file (PDF, 418 KB)
+Binary file (PDF, 595 KB)
 ```
 [Download full output](/merger/python-net/_output_files/product-overview/merge_pdf_documents/output.pdf)
 {{< /tab >}}
@@ -116,7 +116,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.pdf" >}}  
 ```text
-Binary file (PDF, 418 KB)
+Binary file (PDF, 795 KB)
 ```
 [Download full output](/merger/python-net/_output_files/product-overview/merge_pdf_with_options/output.pdf)
 {{< /tab >}}

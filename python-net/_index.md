@@ -28,6 +28,8 @@ structuredData:
 
 ## Quick example
 
+{{< tabs "quick-example">}}
+{{< tab "Python" >}}
 ```python
 from groupdocs.merger import Merger
 
@@ -36,6 +38,24 @@ with Merger("document1.docx") as merger:
     merger.join("document2.docx")
     merger.save("merged.docx")
 ```
+{{< /tab >}}
+{{< tab "document1.docx" >}}
+{{< tab-text >}}
+`document1.docx` is a sample file used in this example. Click [here](/merger/python-net/_sample_files/document1.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "document2.docx" >}}
+{{< tab-text >}}
+`document2.docx` is a sample file used in this example. Click [here](/merger/python-net/_sample_files/document2.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.docx" >}}  
+```text
+Binary file (DOCX, 12 KB)
+```
+[Download full output](/merger/python-net/_output_files/_index/quick-example/merged.docx)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Features
 

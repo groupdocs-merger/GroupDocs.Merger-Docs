@@ -1,0 +1,924 @@
+{
+  "version": 1,
+  "urlPrefix": "/merger/net/_preview",
+  "settings": {
+    "maxPages": 10,
+    "scale": 1.5,
+    "maxWidth": 1600,
+    "jpg": "over 250 KB, quality 85",
+    "evaluation": false,
+    "viewer": "26.9.0.0",
+    "layout": 3
+  },
+  "html": true,
+  "zips": true,
+  "files": {
+    "_output_files/developer-guide/generate-document-pages-preview/GeneratePreviewImages/generate-preview-images.zip": {
+      "id": "b947a3e155eb059d.png",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.jpg",
+      "width": 2113,
+      "height": 3507
+    },
+    "_output_files/developer-guide/generate-document-pages-preview/GeneratePreviewImagesOfSize/generate-preview-images-of-size.zip": {
+      "id": "cae2a7390b0c4818.png",
+      "pages": 10,
+      "total": 10,
+      "first": "page-1.jpg",
+      "width": 800,
+      "height": 1132
+    },
+    "_output_files/developer-guide/generate-document-pages-preview/GeneratePreviewImagesWithRelease/generate-preview-images-with-release.zip": {
+      "id": "a3454458af352566.png",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.jpg",
+      "width": 2113,
+      "height": 3507
+    },
+    "_output_files/developer-guide/import-documents/add-document-to-diagram-via-ole/AddDocumentToDiagramViaOle/result.vsdx": {
+      "id": "01ac342b007554a4.vsdx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 1588,
+      "height": 1123
+    },
+    "_output_files/developer-guide/loading/skip-external-resources/SupplyPrefetchedResources/result.html": {
+      "id": "93d5eb200cd67564.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 816,
+      "height": 1056
+    },
+    "_output_files/developer-guide/merge/archives/MergeArchives/merged.zip": {
+      "id": "383fbd13903e77d9.zip",
+      "skip": "not pages"
+    },
+    "_output_files/developer-guide/merge/epub/MergeEpubFiles/merged.epub": {
+      "id": "d52692b9e26ea915.epub",
+      "pages": 9,
+      "total": 9,
+      "first": "page-1.png",
+      "width": 601,
+      "height": 842
+    },
+    "_output_files/developer-guide/merge/excel/MergeExcelFiles/merged.xlsx": {
+      "id": "62f66fe7ee68ddae.xlsx",
+      "pages": 5,
+      "total": 5,
+      "first": "page-1.png",
+      "width": 1122,
+      "height": 793
+    },
+    "_output_files/developer-guide/merge/excel/MergeSpreadsheetRows/q1.xlsx": {
+      "id": "4f3d75deabcbe433.xlsx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 1056,
+      "height": 816
+    },
+    "_output_files/developer-guide/merge/html/MergeHtmlFiles/merged.html": {
+      "id": "ed20532c5d3c17da.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 816,
+      "height": 1056
+    },
+    "_output_files/developer-guide/merge/merge-documents-to-doc/MergeDocumentsToDoc/merged.doc": {
+      "id": "ff46893998b68697.doc",
+      "pages": 10,
+      "total": 10,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/merge/merge-pages-from-various-documents/MergePagesFromVariousDocuments/result.docx": {
+      "id": "3c895bf4cb34139e.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/merge/merge-pages-in-arbitrary-order/MergePagesInOrderAsRange/result.docx": {
+      "id": "29a9ff2eacfe9b0b.docx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/merge/merge-pages-in-arbitrary-order/MergePagesInOrderByNumber/result.docx": {
+      "id": "20cc52e94ba13e73.docx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/merge/merge-pages-in-arbitrary-order/MergePagesInOrderByPage/result.docx": {
+      "id": "49ada36245e28a47.docx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/merge/open-document/MergeOdtFiles/merged.odt": {
+      "id": "5f502bb9ce10fba3.odt",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/merge/powerpoint/MergePpsxFiles/merged.ppsx": {
+      "id": "b1ae533cd5cba87d.ppsx",
+      "pages": 9,
+      "total": 9,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_output_files/developer-guide/merge/word/MergeDocxFiles/merged.docx": {
+      "id": "8c4f68c351afbc33.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/merge/word/MergeRtfFiles/merged.rtf": {
+      "id": "899af2996d45157a.rtf",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/merge/word/MergeWordDocumentsContinuously/merged.doc": {
+      "id": "0287669631f7e3e4.doc",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/merge/word/MergeWordDocumentsWithCompliance/merged.docx": {
+      "id": "bf0b23faaf8e136b.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/merge/word/MergeWordDocumentsWithoutSectionBreaks/merged.doc": {
+      "id": "aae6f5b21001d15c.doc",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.jpg",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/migration-notes/MigrateJoinDocuments/result.docx": {
+      "id": "2f5457de43c84907.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/security-operations/add-document-password/AddDocumentPassword/result.pptx": {
+      "id": "4ddede77b9ef50e0.pptx",
+      "skip": "password"
+    },
+    "_output_files/developer-guide/security-operations/remove-document-password/RemoveDocumentPassword/result.docx": {
+      "id": "8dbc843a98b471ab.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/security-operations/update-document-password/UpdateDocumentPassword/result.xlsx": {
+      "id": "0de40a246b65e5a9.xlsx",
+      "skip": "password"
+    },
+    "_output_files/developer-guide/single-document-operations/change-page-orientation/ChangeOrientationOfAllPages/result.docx": {
+      "id": "d678734150bc3b4c.docx",
+      "pages": 10,
+      "total": 10,
+      "first": "page-1.png",
+      "width": 841,
+      "height": 595
+    },
+    "_output_files/developer-guide/single-document-operations/change-page-orientation/ChangeOrientationOfPages/result.docx": {
+      "id": "888fb477e5a58b34.docx",
+      "pages": 10,
+      "total": 10,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/single-document-operations/move-page/MovePage/result.xlsx": {
+      "id": "0d7bc99b344f4635.xlsx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.png",
+      "width": 793,
+      "height": 1122
+    },
+    "_output_files/developer-guide/single-document-operations/remove-pages/RemovePages/result.one": {
+      "id": "5afb510fd84a5faf.one",
+      "skip": "error"
+    },
+    "_output_files/developer-guide/single-document-operations/save-document/SaveDocument/result.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/single-document-operations/split-document/SplitDocumentByOddPagesInRange/split-document-by-odd-pages-in-range.zip": {
+      "id": "bca07d168b710160.zip",
+      "skip": "not pages"
+    },
+    "_output_files/developer-guide/single-document-operations/split-document/SplitDocumentByPageNumbers/split-document-by-page-numbers.zip": {
+      "id": "2ae74baa44eb8ed1.zip",
+      "skip": "not pages"
+    },
+    "_output_files/developer-guide/single-document-operations/split-document/SplitDocumentByPageRange/split-document-by-page-range.zip": {
+      "id": "8117273df7f31ff1.zip",
+      "skip": "not pages"
+    },
+    "_output_files/developer-guide/single-document-operations/split-document/SplitDocumentIntoIntervals/split-document-into-intervals.zip": {
+      "id": "278b621df2202628.zip",
+      "skip": "not pages"
+    },
+    "_output_files/developer-guide/single-document-operations/split-text-file/SplitTextFileByLineNumbers/split-text-file-by-line-numbers.zip": {
+      "id": "74fcd4b2cbc72cb4.zip",
+      "skip": "not pages"
+    },
+    "_output_files/developer-guide/single-document-operations/split-text-file/SplitTextFileIntoIntervals/split-text-file-into-intervals.zip": {
+      "id": "293382847b7055bc.zip",
+      "skip": "not pages"
+    },
+    "_output_files/developer-guide/single-document-operations/swap-pages/SwapPages/result.pptx": {
+      "id": "8ea33e418b09e6a3.pptx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_output_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/MergeFileStreams/merged.docx": {
+      "id": "3fd4323876510055.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/MergeMemoryStreams/merged.pptx": {
+      "id": "dc62f1389a50bfc6.pptx",
+      "pages": 9,
+      "total": 9,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_output_files/getting-started/use-cases/how-to-merge-archives-to-zip-using-csharp/MergeArchivesToZip/merged.zip": {
+      "id": "e6161653673cacb4.zip",
+      "skip": "not pages"
+    },
+    "_output_files/getting-started/use-cases/how-to-merge-tif-images-using-csharp/MergeTifFiles/merged.tif": {
+      "id": "215bce72a4c21419.tif",
+      "pages": 5,
+      "total": 5,
+      "first": "page-1.png",
+      "width": 827,
+      "height": 1169
+    },
+    "_output_files/getting-started/use-cases/how-to-merge-tif-images-using-csharp/MergeTifPagesInOrder/merged.tif": {
+      "id": "f3c5f46c90ba5ee1.tif",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 827,
+      "height": 1169
+    },
+    "_output_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/MergeTiffFilesPageByPage/merged.tiff": {
+      "id": "215bce72a4c21419.tiff",
+      "pages": 5,
+      "total": 5,
+      "first": "page-1.png",
+      "width": 827,
+      "height": 1169
+    },
+    "_output_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/MergeTiffPagesInOrder/merged.tiff": {
+      "id": "f3c5f46c90ba5ee1.tiff",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 827,
+      "height": 1169
+    },
+    "_sample_files/developer-guide/fluent-syntax/document2.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/fluent-syntax/document3.pptx": {
+      "id": "5b7d30d18fc65db7.pptx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/developer-guide/fluent-syntax/document4.xlsx": {
+      "id": "39082e3abbeb0f07.xlsx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 1122,
+      "height": 793
+    },
+    "_sample_files/developer-guide/generate-document-pages-preview/sample.docx": {
+      "id": "e8c4e991ee7b5c6a.docx",
+      "pages": 10,
+      "total": 10,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/generate-document-pages-preview/sample.xlsx": {
+      "id": "42e40c13b0849891.xlsx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.png",
+      "width": 793,
+      "height": 1122
+    },
+    "_sample_files/developer-guide/get-document-information/sample.vsdx": {
+      "id": "ee681af64b15ac6d.vsdx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 1588,
+      "height": 1123
+    },
+    "_sample_files/developer-guide/import-documents/add-document-to-diagram-via-ole/embedded.pptx": {
+      "id": "5b7d30d18fc65db7.pptx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/developer-guide/import-documents/add-document-to-diagram-via-ole/sample.vsdx": {
+      "id": "ee681af64b15ac6d.vsdx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 1588,
+      "height": 1123
+    },
+    "_sample_files/developer-guide/import-documents/add-document-to-presentation-via-ole/sample.ppt": {
+      "id": "22d16145f8aa1da5.ppt",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/developer-guide/import-documents/add-document-to-spreadsheet-via-ole/sample.xlsx": {
+      "id": "e12d032eb1890277.xlsx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 793,
+      "height": 1122
+    },
+    "_sample_files/developer-guide/import-documents/add-document-to-word-processing-via-ole/sample.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/import-documents/how-to-add-attachment-to-pdf-document/presentation-attachment.ppt": {
+      "id": "22d16145f8aa1da5.ppt",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/developer-guide/loading/load-password-protected-document/sample.docx": {
+      "id": "9da89255aea16764.docx",
+      "skip": "password"
+    },
+    "_sample_files/developer-guide/loading/loading-documents-from-different-sources/load-document-from-local-disk/sample.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/loading/loading-documents-from-different-sources/load-document-from-stream/sample.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/loading/skip-external-resources/sample1.html": {
+      "id": "e0e16f94161f4e9f.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 816,
+      "height": 1056
+    },
+    "_sample_files/developer-guide/loading/skip-external-resources/sample2.html": {
+      "id": "684806019b74d980.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 816,
+      "height": 1056
+    },
+    "_sample_files/developer-guide/loading/skip-external-resources/trusted-document1.docx": {
+      "id": "0e823976565ebebd.docx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/loading/skip-external-resources/trusted-document2.docx": {
+      "id": "ef1b376d77542f3b.docx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/archives/sample1.zip": {
+      "id": "a9eb46827c71dc3e.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 640,
+      "height": 150,
+      "files": 4
+    },
+    "_sample_files/developer-guide/merge/archives/sample2.zip": {
+      "id": "dd065254378b62d5.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 640,
+      "height": 150,
+      "files": 4
+    },
+    "_sample_files/developer-guide/merge/epub/sample1.epub": {
+      "id": "bf275da09d2db850.epub",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 842
+    },
+    "_sample_files/developer-guide/merge/epub/sample2.epub": {
+      "id": "2e1223397004c0cf.epub",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 842
+    },
+    "_sample_files/developer-guide/merge/excel/february.xlsx": {
+      "id": "2ccf24fb67a6ec76.xlsx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 1056,
+      "height": 816
+    },
+    "_sample_files/developer-guide/merge/excel/january.xlsx": {
+      "id": "f9eabba743ed1736.xlsx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 1056,
+      "height": 816
+    },
+    "_sample_files/developer-guide/merge/excel/march.xlsx": {
+      "id": "1311c02d35f9b33c.xlsx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 1056,
+      "height": 816
+    },
+    "_sample_files/developer-guide/merge/excel/sample1.xlsx": {
+      "id": "39082e3abbeb0f07.xlsx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 1122,
+      "height": 793
+    },
+    "_sample_files/developer-guide/merge/excel/sample2.xlsx": {
+      "id": "e12d032eb1890277.xlsx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 793,
+      "height": 1122
+    },
+    "_sample_files/developer-guide/merge/html/sample1.html": {
+      "id": "fecc57eabc1973ef.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 816,
+      "height": 1056
+    },
+    "_sample_files/developer-guide/merge/html/sample2.html": {
+      "id": "88bb791248601ab9.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 816,
+      "height": 1056
+    },
+    "_sample_files/developer-guide/merge/merge-documents-to-doc/document1.doc": {
+      "id": "bac1562e3fdce523.doc",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/merge-documents-to-doc/document3.xps": {
+      "id": "84f10e3947aec94e.xps",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 842
+    },
+    "_sample_files/developer-guide/merge/merge-documents-to-doc/document4.epub": {
+      "id": "bf275da09d2db850.epub",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 842
+    },
+    "_sample_files/developer-guide/merge/merge-documents-to-pdf/document2.doc": {
+      "id": "bac1562e3fdce523.doc",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/merge-documents-to-pdf/document3.ppt": {
+      "id": "22d16145f8aa1da5.ppt",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/developer-guide/merge/merge-documents-to-pdf/document4.xls": {
+      "id": "e4ddd14aa49267d4.xls",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 1122,
+      "height": 793
+    },
+    "_sample_files/developer-guide/merge/merge-pages-from-various-documents/sample.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/merge-pages-from-various-documents/sample2.docx": {
+      "id": "d2fb34d442395267.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/merge-pages-in-arbitrary-order/sample1.docx": {
+      "id": "e8c4e991ee7b5c6a.docx",
+      "pages": 10,
+      "total": 10,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/merge-pages-in-arbitrary-order/sample2.docx": {
+      "id": "d2fb34d442395267.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/open-document/sample1.odt": {
+      "id": "4beb3d3da536ecf7.odt",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/open-document/sample2.odt": {
+      "id": "27da6d263a8f5e79.odt",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/powerpoint/sample1.ppsx": {
+      "id": "f41b6bd84141ca81.ppsx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/developer-guide/merge/powerpoint/sample2.ppsx": {
+      "id": "1a0395a24ccbf0ef.ppsx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/developer-guide/merge/word/sample1.doc": {
+      "id": "bac1562e3fdce523.doc",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/word/sample1.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/word/sample1.rtf": {
+      "id": "cbb555224f12d568.rtf",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/word/sample2.doc": {
+      "id": "c2f5c7a6c6453ddf.doc",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/word/sample2.docx": {
+      "id": "859f59e7bfaa49eb.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/word/sample2.rtf": {
+      "id": "e9555e3263d35bc5.rtf",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/migration-notes/sample1.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/migration-notes/sample2.docx": {
+      "id": "859f59e7bfaa49eb.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/security-operations/add-document-password/sample.pptx": {
+      "id": "5b7d30d18fc65db7.pptx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/developer-guide/security-operations/check-document-password-protection/sample.xlsx": {
+      "id": "0c38bcea440dc943.xlsx",
+      "skip": "password"
+    },
+    "_sample_files/developer-guide/security-operations/remove-document-password/sample.docx": {
+      "id": "9da89255aea16764.docx",
+      "skip": "password"
+    },
+    "_sample_files/developer-guide/security-operations/update-document-password/sample.xlsx": {
+      "id": "0c38bcea440dc943.xlsx",
+      "skip": "password"
+    },
+    "_sample_files/developer-guide/single-document-operations/change-page-orientation/sample.docx": {
+      "id": "e8c4e991ee7b5c6a.docx",
+      "pages": 10,
+      "total": 10,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/single-document-operations/move-page/sample.xlsx": {
+      "id": "42e40c13b0849891.xlsx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.png",
+      "width": 793,
+      "height": 1122
+    },
+    "_sample_files/developer-guide/single-document-operations/remove-pages/sample.one": {
+      "id": "f8c1766dfd78c804.one",
+      "skip": "error"
+    },
+    "_sample_files/developer-guide/single-document-operations/save-document/sample.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/single-document-operations/split-document/sample.docx": {
+      "id": "e8c4e991ee7b5c6a.docx",
+      "pages": 10,
+      "total": 10,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/single-document-operations/swap-pages/sample.pptx": {
+      "id": "5b7d30d18fc65db7.pptx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/getting-started/how-to-run-examples/sample.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/getting-started/how-to-run-examples/sample2.docx": {
+      "id": "859f59e7bfaa49eb.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/sample1.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/sample1.pptx": {
+      "id": "5b7d30d18fc65db7.pptx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/sample2.docx": {
+      "id": "859f59e7bfaa49eb.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/sample2.pptx": {
+      "id": "648329b95e4aeb6a.pptx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/getting-started/use-cases/how-to-merge-archives-to-zip-using-csharp/sample1.zip": {
+      "id": "a9eb46827c71dc3e.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 640,
+      "height": 150,
+      "files": 4
+    },
+    "_sample_files/getting-started/use-cases/how-to-merge-tif-images-using-csharp/sample1.tif": {
+      "id": "4cd111598bbbde2b.tif",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 827,
+      "height": 1169
+    },
+    "_sample_files/getting-started/use-cases/how-to-merge-tif-images-using-csharp/sample2.tif": {
+      "id": "3319e08a5882a3da.tif",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 827,
+      "height": 1169
+    },
+    "_sample_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/sample1.tiff": {
+      "id": "4e105250bf2d5f7d.tiff",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.jpg",
+      "width": 720,
+      "height": 405
+    },
+    "_sample_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/sample2.tiff": {
+      "id": "97c89e1474303f25.tiff",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.jpg",
+      "width": 480,
+      "height": 360
+    },
+    "_sample_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/sample3.tiff": {
+      "id": "f78f0648618d11f7.tiff",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.jpg",
+      "width": 600,
+      "height": 400
+    },
+    "_sample_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/scans1.tiff": {
+      "id": "4cd111598bbbde2b.tiff",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 827,
+      "height": 1169
+    },
+    "_sample_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/scans2.tiff": {
+      "id": "3319e08a5882a3da.tiff",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 827,
+      "height": 1169
+    }
+  }
+}

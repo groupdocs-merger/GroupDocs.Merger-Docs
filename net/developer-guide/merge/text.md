@@ -47,16 +47,46 @@ The workflow of combining files together is quite simple:
 
 The following example demonstrates how to merge TXT files with several lines of C# code:
 
+{{< tabs "merge-text-files" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source TXT file
-using (Merger merger = new Merger(@"c:\sample1.txt"))
+using (Merger merger = new Merger("sample1.txt"))
 {
     // Add another TXT file to merge
-    merger.Join(@"c:\sample2.txt");
+    merger.Join("sample2.txt");
     // Merge TXT files and save result
-    merger.Save(@"c:\merged.txt");
+    merger.Save("./merged.txt");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.txt" >}}
+{{< tab-text >}}
+`sample1.txt` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/text/sample1.txt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.txt" >}}
+{{< tab-text >}}
+`sample2.txt` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/text/sample2.txt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.txt" >}}  
+```text
+﻿QD-1  05:15  Truck 1, route West 1: 24 cages loaded, seal 48211, driver Theo Grant.
+QD-2  05:40  Truck 2, route West 2: 18 cages loaded, seal 48212.
+QD-3  06:05  Truck 3, route Coast: 21 cages and 4 chilled totes, seal 48213.
+QD-4  06:30  Truck 1 left 10 minutes late: one pallet had to be wrapped again.
+QD-5  09:20  A late order for Harbourside Bistro added to truck 5, route West 2.
+QD-6  14:00  The east side's orders now go to North Pier; Quayside dispatch closes at 22:00.
+ND-1  05:30  The nig
+[TRUNCATED]
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/text/MergeTextFiles/merged.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Code Examples
 

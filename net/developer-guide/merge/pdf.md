@@ -45,34 +45,81 @@ The following example demonstrates how to merge PDF files with several lines of
 * Add another PDF file to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method. Repeat this step for other PDF documents you want to merge.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged PDF file as parameter.
 
+{{< tabs "merge-pdf-files" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source PDF file
-using (Merger merger = new Merger(@"c:\sample1.pdf"))
+using (Merger merger = new Merger("sample1.pdf"))
 {
     // Add another PDF file to merge
-    merger.Join(@"c:\sample2.pdf");
+    merger.Join("sample2.pdf");
     // Merge PDF files and save result
-    merger.Save(@"c:\merged.pdf");
+    merger.Save("./merged.pdf");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.pdf" >}}
+{{< tab-text >}}
+`sample1.pdf` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/pdf/sample1.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.pdf" >}}
+{{< tab-text >}}
+`sample2.pdf` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/pdf/sample2.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.pdf" >}}  
+```text
+Binary file (PDF, 602 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/pdf/MergePdfFiles/merged.pdf)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### How to merge PDF files with bookmarks in C\#
 
 Also, there is an ability to merge Pdf files with bookmarks, please see an according example below:
 
+{{< tabs "merge-pdf-files-with-bookmarks" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
 // Load the source PDF file
-using (Merger merger = new Merger(@"c:\sample1.pdf"))
+using (Merger merger = new Merger("sample1.pdf"))
 {
     // Init PdfJoinOptions with UseBookmarks flag
     PdfJoinOptions pdfJoinOptions = new PdfJoinOptions();
     pdfJoinOptions.UseBookmarks = true;
     // Add another PDF file to merge
-    merger.Join(@"c:\sample2.pdf", pdfJoinOptions);
+    merger.Join("sample2.pdf", pdfJoinOptions);
     // Merge PDF files and save result
-    merger.Save(@"c:\merged.pdf");
+    merger.Save("./merged.pdf");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.pdf" >}}
+{{< tab-text >}}
+`sample1.pdf` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/pdf/sample1.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.pdf" >}}
+{{< tab-text >}}
+`sample2.pdf` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/pdf/sample2.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.pdf" >}}  
+```text
+Binary file (PDF, 602 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/pdf/MergePdfFilesWithBookmarks/merged.pdf)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### How to correctly merge PDF streams in C\#
 

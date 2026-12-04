@@ -19,9 +19,15 @@ Here are the steps to update document password:
 
 The following code sample demonstrates how to update document password:
 
+{{< tabs "update-document-password" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.xlsx";
-string filePathOut = @"c:\output\result.xlsx";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.xlsx";
+string filePathOut = "./result.xlsx";
 
 ILoadOptions loadOptions = new LoadOptions("SAMPLE_PASSWORD");
 IUpdatePasswordOptions updateOptions = new UpdatePasswordOptions("NEW_SAMPLE_PASSWORD");
@@ -32,3 +38,16 @@ using (Merger merger = new Merger(filePath, loadOptions))
     merger.Save(filePathOut);
 }
 ```
+{{< /tab >}}
+{{< tab "sample.xlsx" >}}
+{{< tab-text >}}
+`sample.xlsx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/security-operations/update-document-password/sample.xlsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.xlsx" >}}  
+```text
+Binary file (XLSX, 12 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/security-operations/update-document-password/UpdateDocumentPassword/result.xlsx)
+{{< /tab >}}
+{{< /tabs >}}

@@ -42,16 +42,39 @@ The following example demonstrates how to merge EPUB files with several lines o
 * Add another EPUB file to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method. Repeat this step for other EPUB documents you want to merge.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged EPUB file as parameter.
 
+{{< tabs "merge-epub-files" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source EPUB file
-using (Merger merger = new Merger(@"c:\sample1.epub"))
+using (Merger merger = new Merger("sample1.epub"))
 {
     // Add another EPUB file to merge
-    merger.Join(@"c:\sample2.epub");
+    merger.Join("sample2.epub");
     // Merge EPUB files and save result
-    merger.Save(@"c:\merged.epub");
+    merger.Save("./merged.epub");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.epub" >}}
+{{< tab-text >}}
+`sample1.epub` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/epub/sample1.epub) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.epub" >}}
+{{< tab-text >}}
+`sample2.epub` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/epub/sample2.epub) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.epub" >}}  
+```text
+Binary file (EPUB, 2.4 MB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/epub/MergeEpubFiles/merged.epub)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### About EPUB File Format 
 

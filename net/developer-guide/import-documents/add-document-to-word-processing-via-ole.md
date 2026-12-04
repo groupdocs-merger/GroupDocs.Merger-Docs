@@ -22,16 +22,33 @@ OLE is an abbreviation for "Object Linking and Embedding" technology that is pro
 
 The following code sample demonstrates how to embed PDF file into DOCX document as OLE object
 
+{{< tabs "add-document-to-word-processing-via-ole" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Merger merger = new Merger(@"c:\sample.docx"))
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+using (Merger merger = new Merger("sample.docx"))
 {
-	int pageNumber = 2;
-	OleWordProcessingOptions oleWordProcessingOptions = new OleWordProcessingOptions(@"c:\embedded.pdf", pageNumber);
-	oleWordProcessingOptions.Width = 300;
-	oleWordProcessingOptions.Height = 300;
+    int pageNumber = 2;
+    OleWordProcessingOptions oleWordProcessingOptions = new OleWordProcessingOptions("embedded.pdf", pageNumber);
+    oleWordProcessingOptions.Width = 300;
+    oleWordProcessingOptions.Height = 300;
 
     merger.ImportDocument(oleWordProcessingOptions);
-    merger.Save(@"c:\output\result.docx");
+    merger.Save("./result.docx");
 }
-
 ```
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/import-documents/add-document-to-word-processing-via-ole/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "embedded.pdf" >}}
+{{< tab-text >}}
+`embedded.pdf` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/import-documents/add-document-to-word-processing-via-ole/embedded.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}

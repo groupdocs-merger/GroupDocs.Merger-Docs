@@ -42,16 +42,39 @@ The following example demonstrates how to merge PDF files using file paths in C#
 * Add another PDF file to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged PDF file as parameter.
 
+{{< tabs "merge-files-by-path" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source PDF file
-using (Merger merger = new Merger(@"c:\sample1.pdf"))
+using (Merger merger = new Merger("sample1.pdf"))
 {
     // Add another PDF file to merge
-    merger.Join(@"c:\sample2.pdf");
+    merger.Join("sample2.pdf");
     // Merge PDF files and save result
-    merger.Save(@"c:\merged.pdf");
+    merger.Save("./merged.pdf");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.pdf" >}}
+{{< tab-text >}}
+`sample1.pdf` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/sample1.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.pdf" >}}
+{{< tab-text >}}
+`sample2.pdf` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/sample2.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.pdf" >}}  
+```text
+Binary file (PDF, 602 KB)
+```
+[Download full output](/merger/net/_output_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/MergeFilesByPath/merged.pdf)
+{{< /tab >}}
+{{< /tabs >}}
 
 # with File Streams
 
@@ -63,9 +86,15 @@ The following example demonstrates how to merge DOCX file streams in C# code:
 * Add another DOCX file stream to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged DOCX file as parameter.
 
+{{< tabs "merge-file-streams" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath1 = "c:/sample1.docx";
-string filePath2 = "c:/sample2.docx";
+using System.IO;
+using GroupDocs.Merger;
+// ...
+
+string filePath1 = "sample1.docx";
+string filePath2 = "sample2.docx";
 
 FileStream fileStream1 = File.OpenRead(filePath1);
 FileStream fileStream2 = File.OpenRead(filePath2);
@@ -76,9 +105,27 @@ using (Merger merger = new Merger(fileStream1))
     // Add another DOCX file stream to merge
     merger.Join(fileStream2);
     // Merge DOCX file streams and save result
-    merger.Save(@"c:\merged.docx");
+    merger.Save("./merged.docx");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.docx" >}}
+{{< tab-text >}}
+`sample1.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/sample1.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.docx" >}}
+{{< tab-text >}}
+`sample2.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/sample2.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.docx" >}}  
+```text
+Binary file (DOCX, 12 KB)
+```
+[Download full output](/merger/net/_output_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/MergeFileStreams/merged.docx)
+{{< /tab >}}
+{{< /tabs >}}
 
 # with Memory Streams
 
@@ -89,10 +136,17 @@ There are situations, and quite often, when it is necessary to work with other c
 * Add another PPTX stream to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method and pass instance of [JoinOptions](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.options/joinoptions) class as a method parameter.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged PPTX file as parameter.
 
+{{< tabs "merge-memory-streams" >}}
+{{< tab "C#" >}}
 ```csharp
+using System.IO;
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain;
+using GroupDocs.Merger.Domain.Options;
+// ...
 
-string filePath1 = "c:/sample1.pptx";
-string filePath2 = "c:/sample2.pptx";
+string filePath1 = "sample1.pptx";
+string filePath2 = "sample2.pptx";
 
 FileType fileType1 = FileType.FromExtension(Path.GetExtension(filePath1));
 FileType fileType2 = FileType.FromExtension(Path.GetExtension(filePath2));
@@ -120,9 +174,27 @@ using (Merger merger = new Merger(memoryStream1, loadOptions))
     // Add another PPTX stream to merge
     merger.Join(memoryStream2, joinOptions);
     // Merge PPTX streams and save result
-    merger.Save(@"c:\merged.pptx");
+    merger.Save("./merged.pptx");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.pptx" >}}
+{{< tab-text >}}
+`sample1.pptx` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/sample1.pptx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.pptx" >}}
+{{< tab-text >}}
+`sample2.pptx` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/sample2.pptx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.pptx" >}}  
+```text
+Binary file (PPTX, 348 KB)
+```
+[Download full output](/merger/net/_output_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/MergeMemoryStreams/merged.pptx)
+{{< /tab >}}
+{{< /tabs >}}
 
 # with Memory Streams for cross-merging
 
@@ -133,10 +205,17 @@ There may also be situations when it is necessary to combine different types of 
 * Add another PPTX stream to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method and pass instance of [JoinOptions](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.options/joinoptions) class as a method parameter.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged PDF file as parameter.
 
+{{< tabs "merge-memory-streams-into-pdf" >}}
+{{< tab "C#" >}}
 ```csharp
+using System.IO;
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain;
+using GroupDocs.Merger.Domain.Options;
+// ...
 
-string filePath1 = "c:/sample1.docx";
-string filePath2 = "c:/sample2.pptx";
+string filePath1 = "sample1.docx";
+string filePath2 = "sample2.pptx";
 
 MemoryStream memoryStream1 = new MemoryStream();
 using (FileStream fileStream1 = File.OpenRead(filePath1))
@@ -161,6 +240,24 @@ using (Merger merger = new Merger(memoryStream1, loadOptions))
     // Add another PPTX stream to merge
     merger.Join(memoryStream2, joinOptions);
     // Merge document streams and save PDF result
-    merger.Save(@"c:\merged.pdf");
+    merger.Save("./merged.pdf");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.docx" >}}
+{{< tab-text >}}
+`sample1.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/sample1.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.pptx" >}}
+{{< tab-text >}}
+`sample2.pptx` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/sample2.pptx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.pdf" >}}  
+```text
+Binary file (PDF, 457 KB)
+```
+[Download full output](/merger/net/_output_files/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp/MergeMemoryStreamsIntoPdf/merged.pdf)
+{{< /tab >}}
+{{< /tabs >}}

@@ -1,0 +1,6 @@
+ND-1  05:30  The night shift's last cold store check: -24.3 °C.
+ND-2  06:00  Trucks 1 to 3 leave the dock for routes East 1, East 2 and North, on time.
+ND-3  07:20  Truck 2 delivers 16 cages to Port Ellery Market Hall.
+ND-4  09:00  Grace Holloway opens the site with the staff and the harbour master.
+ND-5  14:00  The order portal sends the east side's orders to North Pier.
+ND-6  22:00  Day closed: 318 orders shipped, none late.

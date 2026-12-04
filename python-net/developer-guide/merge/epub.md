@@ -72,7 +72,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.epub" >}}  
 ```text
-Binary file (EPUB, 49 KB)
+Binary file (EPUB, 2.4 MB)
 ```
 [Download full output](/merger/python-net/_output_files/developer-guide/merge/epub/merge_epub_documents/output.epub)
 {{< /tab >}}

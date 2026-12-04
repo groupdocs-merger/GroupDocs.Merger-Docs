@@ -51,8 +51,8 @@ if __name__ == "__main__":
 {{< tab "load-from-local-disk.txt" >}}  
 ```text
 Format: Portable Document Format File
-Pages: 2
-Size: 86913 bytes
+Pages: 6
+Size: 325880 bytes
 ```
 [Download full output](/merger/python-net/_output_files/developer-guide/loading-documents/load-from-local-disk/load_from_local_disk/load-from-local-disk.txt)
 {{< /tab >}}

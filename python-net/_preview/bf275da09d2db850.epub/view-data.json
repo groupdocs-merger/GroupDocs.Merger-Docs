@@ -1,0 +1,37 @@
+{
+  "file": "merger/python-net/_preview/bf275da09d2db850.epub",
+  "fileName": "input.epub",
+  "fileType": "epub",
+  "canPrint": false,
+  "searchTerm": null,
+  "pages": [
+    {
+      "number": 1,
+      "width": 595,
+      "height": 842,
+      "pageUrl": "/merger/python-net/_preview/bf275da09d2db850.epub/page-1.png",
+      "thumbUrl": "/merger/python-net/_preview/bf275da09d2db850.epub/page-1.png"
+    },
+    {
+      "number": 2,
+      "width": 595,
+      "height": 842,
+      "pageUrl": "/merger/python-net/_preview/bf275da09d2db850.epub/page-2.jpg",
+      "thumbUrl": "/merger/python-net/_preview/bf275da09d2db850.epub/page-2.jpg"
+    },
+    {
+      "number": 3,
+      "width": 595,
+      "height": 842,
+      "pageUrl": "/merger/python-net/_preview/bf275da09d2db850.epub/page-3.jpg",
+      "thumbUrl": "/merger/python-net/_preview/bf275da09d2db850.epub/page-3.jpg"
+    },
+    {
+      "number": 4,
+      "width": 595,
+      "height": 842,
+      "pageUrl": "/merger/python-net/_preview/bf275da09d2db850.epub/page-4.jpg",
+      "thumbUrl": "/merger/python-net/_preview/bf275da09d2db850.epub/page-4.jpg"
+    }
+  ]
+}

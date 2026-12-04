@@ -26,14 +26,47 @@ These methods include:
   
 Please see the example how to use the fluent syntax below:
 
+{{< tabs "merge-documents-with-fluent-syntax" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Merger merger = new Merger(@"c:\document1.pdf"))
+using GroupDocs.Merger;
+// ...
+
+using (Merger merger = new Merger("document1.pdf"))
 {
     merger
-    .Join(@"c:\document2.docx")
-    .Join(@"c:\document3.pptx")
-    .Join(@"c:\document4.xlsx")
-    .Save(@"c:\merged.pdf");
+    .Join("document2.docx")
+    .Join("document3.pptx")
+    .Join("document4.xlsx")
+    .Save("./merged.pdf");
 }
 ```
+{{< /tab >}}
+{{< tab "document1.pdf" >}}
+{{< tab-text >}}
+`document1.pdf` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/fluent-syntax/document1.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "document2.docx" >}}
+{{< tab-text >}}
+`document2.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/fluent-syntax/document2.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "document3.pptx" >}}
+{{< tab-text >}}
+`document3.pptx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/fluent-syntax/document3.pptx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "document4.xlsx" >}}
+{{< tab-text >}}
+`document4.xlsx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/fluent-syntax/document4.xlsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.pdf" >}}  
+```text
+Binary file (PDF, 1000 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/fluent-syntax/MergeDocumentsWithFluentSyntax/merged.pdf)
+{{< /tab >}}
+{{< /tabs >}}
 

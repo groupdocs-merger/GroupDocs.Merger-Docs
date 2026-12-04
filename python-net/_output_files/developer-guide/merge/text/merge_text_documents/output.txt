@@ -1,12 +1,12 @@
-﻿EXAMPLE 1 EXAMPLE 1 EXAMPLE 1
-EXAMPLE 2 EXAMPLE 2 EXAMPLE 2
-EXAMPLE 3 EXAMPLE 3 EXAMPLE 3
-EXAMPLE 4 EXAMPLE 4 EXAMPLE 4
-EXAMPLE 5 EXAMPLE 5 EXAMPLE 5
-EXAMPLE 6 EXAMPLE 6 EXAMPLE 6
-EXAMPLE 1 EXAMPLE 1 EXAMPLE 1
-EXAMPLE 2 EXAMPLE 2 EXAMPLE 2
-EXAMPLE 3 EXAMPLE 3 EXAMPLE 3
-EXAMPLE 4 EXAMPLE 4 EXAMPLE 4
-EXAMPLE 5 EXAMPLE 5 EXAMPLE 5
-EXAMPLE 6 EXAMPLE 6 EXAMPLE 6
+﻿QD-1  05:15  Truck 1, route West 1: 24 cages loaded, seal 48211, driver Theo Grant.
+QD-2  05:40  Truck 2, route West 2: 18 cages loaded, seal 48212.
+QD-3  06:05  Truck 3, route Coast: 21 cages and 4 chilled totes, seal 48213.
+QD-4  06:30  Truck 1 left 10 minutes late: one pallet had to be wrapped again.
+QD-5  09:20  A late order for Harbourside Bistro added to truck 5, route West 2.
+QD-6  14:00  The east side's orders now go to North Pier; Quayside dispatch closes at 22:00.
+ND-1  05:30  The night shift's last cold store check: -24.3 °C.
+ND-2  06:00  Trucks 1 to 3 leave the dock for routes East 1, East 2 and North, on time.
+ND-3  07:20  Truck 2 delivers 16 cages to Port Ellery Market Hall.
+ND-4  09:00  Grace Holloway opens the site with the staff and the harbour master.
+ND-5  14:00  The order portal sends the east side's orders to North Pier.
+ND-6  22:00  Day closed: 318 orders shipped, none late.

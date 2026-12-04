@@ -71,16 +71,39 @@ The following example demonstrates how to merge multiple audio files with sever
 * Add another audio file to merge with the [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method. Repeat this step for other audio files you want to merge.
 * Call the [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the resulting audio file as a parameter.
 
+{{< tabs "merge-mp3-files" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source MP3 file
-using (var merger = new GroupDocs.Merger.Merger(@"c:\sample1.mp3"))
+using (Merger merger = new Merger("sample1.mp3"))
 {
     // Add another MP3 file to merge
-    merger.Join(@"c:\sample2.mp3");
+    merger.Join("sample2.mp3");
     // Merge MP3 files and save result
-    merger.Save(@"c:\merged.mp3");
+    merger.Save("./merged.mp3");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.mp3" >}}
+{{< tab-text >}}
+`sample1.mp3` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-mp3-files-using-csharp/sample1.mp3) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.mp3" >}}
+{{< tab-text >}}
+`sample2.mp3` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-mp3-files-using-csharp/sample2.mp3) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.mp3" >}}  
+```text
+Binary file (MP3, 88 KB)
+```
+[Download full output](/merger/net/_output_files/getting-started/use-cases/how-to-merge-mp3-files-using-csharp/MergeMp3Files/merged.mp3)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Result Of Joining MP3 Files
 

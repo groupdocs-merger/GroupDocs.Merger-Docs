@@ -19,9 +19,15 @@ Here are the steps to change page orientation:
 
 The following code sample demonstrates how to change page orientation:
 
+{{< tabs "change-orientation-of-pages" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.docx";
-string filePathOut = @"c:\output\result.docx";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.docx";
+string filePathOut = "./result.docx";
 
 OrientationOptions orientationOptions = new OrientationOptions(OrientationMode.Landscape, new int[] { 3, 4 });
 
@@ -31,6 +37,19 @@ using (Merger merger = new Merger(filePath))
     merger.Save(filePathOut);
 }
 ```
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/change-page-orientation/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 16 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/change-page-orientation/ChangeOrientationOfPages/result.docx)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Change orientation of all pages
 
@@ -38,9 +57,15 @@ When no page numbers are specified, the orientation of every page is changed. Th
 
 The following code sample demonstrates how to change the orientation of all document pages:
 
+{{< tabs "change-orientation-of-all-pages" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.docx";
-string filePathOut = @"c:\output\result.docx";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.docx";
+string filePathOut = "./result.docx";
 
 OrientationOptions orientationOptions = new OrientationOptions(OrientationMode.Landscape);
 
@@ -50,3 +75,16 @@ using (Merger merger = new Merger(filePath))
     merger.Save(filePathOut);
 }
 ```
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/change-page-orientation/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 16 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/change-page-orientation/ChangeOrientationOfAllPages/result.docx)
+{{< /tab >}}
+{{< /tabs >}}

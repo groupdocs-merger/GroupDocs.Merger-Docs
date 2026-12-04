@@ -1,0 +1,23 @@
+{
+  "file": "merger/net/_preview/8dbc843a98b471ab.docx",
+  "fileName": "result.docx",
+  "fileType": "docx",
+  "canPrint": false,
+  "searchTerm": null,
+  "pages": [
+    {
+      "number": 1,
+      "width": 595,
+      "height": 841,
+      "pageUrl": "/merger/net/_preview/8dbc843a98b471ab.docx/page-1.png",
+      "thumbUrl": "/merger/net/_preview/8dbc843a98b471ab.docx/page-1.png"
+    },
+    {
+      "number": 2,
+      "width": 595,
+      "height": 841,
+      "pageUrl": "/merger/net/_preview/8dbc843a98b471ab.docx/page-2.png",
+      "thumbUrl": "/merger/net/_preview/8dbc843a98b471ab.docx/page-2.png"
+    }
+  ]
+}

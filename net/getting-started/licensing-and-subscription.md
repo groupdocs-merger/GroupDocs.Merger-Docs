@@ -42,18 +42,31 @@ The license can be loaded from a file or stream object. The easiest way to set a
 
 The code below will explain how to set product license.
 
+{{< tabs "set-license-from-file" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // For complete examples and data files, please go to https://github.com/groupdocs-merger/GroupDocs.Merger-for-.NET
 // Setup license.
 License license = new License();
-license.SetLicense(licensePath);
+license.SetLicense("GroupDocs.Merger.lic");
 ```
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Setting License from Stream
 
 The following example shows how to load a license from a stream.
 
+{{< tabs "set-license-from-stream" >}}
+{{< tab "C#" >}}
 ```csharp
+using System.IO;
+using GroupDocs.Merger;
+// ...
+
 // For complete examples and data files, please go to https://github.com/groupdocs-merger/GroupDocs.Merger-for-.NET
 using (FileStream fileStream = File.OpenRead("GroupDocs.Merger.lic"))
 {
@@ -61,6 +74,8 @@ using (FileStream fileStream = File.OpenRead("GroupDocs.Merger.lic"))
     license.SetLicense(fileStream);
 }
 ```
+{{< /tab >}}
+{{< /tabs >}}
 
 {{< alert style="warning" >}}
 `SetLicense` reports a license it cannot load instead of leaving the product in evaluation mode silently:
@@ -89,7 +104,13 @@ Here are the simple steps to use the `Metered` class.
 
 Following is the sample code demonstrating how to use [Metered](https://reference.groupdocs.com/merger/net/groupdocs.merger/metered) class.
 
+{{< tabs "set-metered-license" >}}
+{{< tab "C#" >}}
 ```csharp
+using System;
+using GroupDocs.Merger;
+// ...
+
 // For complete examples and data files, please go to https://github.com/groupdocs-merger/GroupDocs.Merger-for-.NET
 string publicKey = ""; // Your public license key
 string privateKey = ""; // Your private license key
@@ -98,10 +119,12 @@ Metered metered = new Metered();
 metered.SetMeteredKey(publicKey, privateKey);
 
 // Get amount (MB) consumed
-decimal amountConsumed = GroupDocs.Merger.Metered.GetConsumptionQuantity();
+decimal amountConsumed = Metered.GetConsumptionQuantity();
 Console.WriteLine("Amount (MB) consumed: " + amountConsumed);
 
 // Get count of credits consumed
-decimal creditsConsumed = GroupDocs.Merger.Metered.GetConsumptionCredit();
+decimal creditsConsumed = Metered.GetConsumptionCredit();
 Console.WriteLine("Credits consumed: " + creditsConsumed);
 ```
+{{< /tab >}}
+{{< /tabs >}}

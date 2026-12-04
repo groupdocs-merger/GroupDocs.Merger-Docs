@@ -54,9 +54,13 @@ if __name__ == "__main__":
 {{< tab "read-document-info.txt" >}}  
 ```text
 Type: Portable Document Format File
-Pages: 2 Size: 86913 bytes
-  page 1: 595x841
-  page 2: 595x841
+Pages: 6 Size: 325880 bytes
+  page 1: 595x842
+  page 2: 595x842
+  page 3: 842x595
+  page 4: 595x842
+  page 5: 595x842
+  page 6: 595x842
 ```
 [Download full output](/merger/python-net/_output_files/developer-guide/get-document-information/read_document_info/read-document-info.txt)
 {{< /tab >}}

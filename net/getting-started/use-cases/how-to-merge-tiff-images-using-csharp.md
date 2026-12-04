@@ -63,20 +63,43 @@ The following example demonstrates how to merge image files in vertical mode wi
 * Add another image file to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method and pass instance of [ImageJoinOptions](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.options/imagejoinoptions) class as a method parameter. Repeat this step for other image documents you want to merge.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged image file as parameter.
 
+{{< tabs "merge-tiff-images-vertically" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
 // Load the source image file
-using (Merger merger = new Merger(@"c:\sample1.tiff"))
+using (Merger merger = new Merger("sample1.tiff"))
 {
     // Define image join options with vertical join mode
     ImageJoinOptions joinOptions = new ImageJoinOptions(ImageJoinMode.Vertical);
     // Add another image file to merge
-    merger.Join(@"c:\sample2.tiff", joinOptions);
+    merger.Join("sample2.tiff", joinOptions);
     // Add next image file to merge
-    merger.Join(@"c:\sample3.tiff", joinOptions);
+    merger.Join("sample3.tiff", joinOptions);
     // Merge image files and save result
-    merger.Save(@"c:\merged.tiff");
+    merger.Save("./merged.tiff");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.tiff" >}}
+{{< tab-text >}}
+`sample1.tiff` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/sample1.tiff) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.tiff" >}}
+{{< tab-text >}}
+`sample2.tiff` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/sample2.tiff) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample3.tiff" >}}
+{{< tab-text >}}
+`sample3.tiff` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/sample3.tiff) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Result merged TIFF image
 
@@ -86,34 +109,82 @@ using (Merger merger = new Merger(@"c:\sample1.tiff"))
 
 A TIFF file can contain several pages (frames). When you join TIFF files without [ImageJoinOptions](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.options/imagejoinoptions), their pages are appended one after another into a multi-page TIFF:
 
+{{< tabs "merge-tiff-files-page-by-page" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source TIFF file
-using (Merger merger = new Merger(@"c:\sample1.tiff"))
+using (Merger merger = new Merger("scans1.tiff"))
 {
     // Append all pages of another TIFF file
-    merger.Join(@"c:\sample2.tiff");
+    merger.Join("scans2.tiff");
     // Save the multi-page result
-    merger.Save(@"c:\merged.tiff");
+    merger.Save("./merged.tiff");
 }
 ```
+{{< /tab >}}
+{{< tab "scans1.tiff" >}}
+{{< tab-text >}}
+`scans1.tiff` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/scans1.tiff) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "scans2.tiff" >}}
+{{< tab-text >}}
+`scans2.tiff` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/scans2.tiff) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.tiff" >}}  
+```text
+Binary file (TIFF, 202 KB)
+```
+[Download full output](/merger/net/_output_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/MergeTiffFilesPageByPage/merged.tiff)
+{{< /tab >}}
+{{< /tabs >}}
 
 To choose which pages to keep and in which order, use [PageBuilder](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.builders/pagebuilder/). Pages can be taken from any of the files, including the first one. The document is identified by its index (starting from 0) and the page by its number (starting from 1):
 
+{{< tabs "merge-tiff-pages-in-order" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Merger merger = new Merger(@"c:\sample1.tiff"))
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Builders;
+// ...
+
+using (Merger merger = new Merger("scans1.tiff"))
 {
-    merger.Join(@"c:\sample2.tiff");
+    merger.Join("scans2.tiff");
 
     PageBuilder pageBuilder = merger.CreatePageBuilder();
     // Page 3 of the first file, page 2 of the second file, then page 1 of the first file
-    pageBuilder.AddPage(pageBuilder.Documents[0].Index, 3);
-    pageBuilder.AddPage(pageBuilder.Documents[1].Index, 2);
-    pageBuilder.AddPage(pageBuilder.Documents[0].Index, 1);
+    // AddPage takes the document's index (0 is the document the Merger opened, 1 the first one joined) and the page number
+    pageBuilder.AddPage(0, 3);
+    pageBuilder.AddPage(1, 2);
+    pageBuilder.AddPage(0, 1);
 
     merger.ApplyPageBuilder(pageBuilder);
-    merger.Save(@"c:\merged.tiff");
+    merger.Save("./merged.tiff");
 }
 ```
+{{< /tab >}}
+{{< tab "scans1.tiff" >}}
+{{< tab-text >}}
+`scans1.tiff` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/scans1.tiff) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "scans2.tiff" >}}
+{{< tab-text >}}
+`scans2.tiff` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/scans2.tiff) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.tiff" >}}  
+```text
+Binary file (TIFF, 142 KB)
+```
+[Download full output](/merger/net/_output_files/getting-started/use-cases/how-to-merge-tiff-images-using-csharp/MergeTiffPagesInOrder/merged.tiff)
+{{< /tab >}}
+{{< /tabs >}}
 
 {{< alert style="warning" >}}
 `PageBuilder` is not available after a join with `ImageJoinOptions`: the images are then composed into one layout rather than a page sequence, so `CreatePageBuilder` and `ApplyPageBuilder` throw `GroupDocsMergerException`. Join TIFF files without `ImageJoinOptions` to compose them page by page.

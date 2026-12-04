@@ -54,7 +54,7 @@ Successfully installed groupdocs-merger-net-26.6
 The wheel file name includes a platform suffix that matches your operating system — for example `manylinux1_x86_64` on Ubuntu/Debian or `win_amd64` on 64-bit Windows.
 
 {{< alert style="info" >}}
-**Linux note:** `libgdiplus` is required for page preview (image rendering) and `libfontconfig1` is required for correct font rendering. Install them with your system package manager before running any example that calls `generate_preview` or processes documents containing embedded fonts.
+**Linux note:** `libfontconfig1` is required for correct font rendering. Install it with your system package manager before running any example that calls `generate_preview` or processes documents containing embedded fonts.
 {{< /alert >}}
 
 ## Add the Package to `requirements.txt`

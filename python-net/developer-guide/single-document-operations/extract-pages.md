@@ -20,19 +20,46 @@ Here are the steps to extract document pages:
 - Call `merger.extract_pages()` passing the `ExtractOptions` object.
 - Call `merger.save()` to write the resulting document.
 
-{{< tabs "extract-pages-example" >}}
-{{< tab "extract_pages.py" >}}
+The following example extracts pages **by their numbers**:
+
+{{< tabs "extract-pages-by-numbers" >}}
+{{< tab "extract_pages_by_numbers.py" >}}
 ```python
 from groupdocs.merger import Merger
-from groupdocs.merger.domain.options import ExtractOptions, RangeMode
+from groupdocs.merger.domain.options import ExtractOptions
 
 def extract_pages_by_numbers():
     # Load the source PDF document
     with Merger("./input.pdf") as merger:
-        # Extract pages 2, 4, and 6 into a new document
-        merger.extract_pages(ExtractOptions([2, 4, 6]))
+        # Extract pages 1 and 4 into a new document
+        merger.extract_pages(ExtractOptions([1, 4]))
         # Save the document that contains only the extracted pages
-        merger.save("./output.pdf")
+        merger.save("./extracted_pages.pdf")
+
+if __name__ == "__main__":
+    extract_pages_by_numbers()
+```
+{{< /tab >}}
+{{< tab "input.pdf" >}}
+{{< tab-text >}}
+`input.pdf` is a sample file used in this example. Click [here](/merger/python-net/_sample_files/developer-guide/single-document-operations/extract-pages/input.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "extracted_pages.pdf" >}}  
+```text
+Binary file (PDF, 311 KB)
+```
+[Download full output](/merger/python-net/_output_files/developer-guide/single-document-operations/extract-pages/extract_pages_by_numbers/extracted_pages.pdf)
+{{< /tab >}}
+{{< /tabs >}}
+
+The following example extracts the even pages **of a page range**:
+
+{{< tabs "extract-pages-even-range" >}}
+{{< tab "extract_pages_even_range.py" >}}
+```python
+from groupdocs.merger import Merger
+from groupdocs.merger.domain.options import ExtractOptions, RangeMode
 
 def extract_pages_even_range():
     # Load the source PDF document
@@ -44,10 +71,9 @@ def extract_pages_even_range():
             mode=RangeMode.EVEN_PAGES,
         ))
         # Save the resulting document
-        merger.save("./output.pdf")
+        merger.save("./even_pages.pdf")
 
 if __name__ == "__main__":
-    extract_pages_by_numbers()
     extract_pages_even_range()
 ```
 {{< /tab >}}
@@ -56,21 +82,21 @@ if __name__ == "__main__":
 `input.pdf` is a sample file used in this example. Click [here](/merger/python-net/_sample_files/developer-guide/single-document-operations/extract-pages/input.pdf) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "output.pdf" >}}  
+{{< tab "even_pages.pdf" >}}  
 ```text
-Binary file (PDF, 250 KB)
+Binary file (PDF, 210 KB)
 ```
-[Download full output](/merger/python-net/_output_files/developer-guide/single-document-operations/extract-pages/extract_pages_by_numbers/output.pdf)
+[Download full output](/merger/python-net/_output_files/developer-guide/single-document-operations/extract-pages/extract_pages_even_range/even_pages.pdf)
 {{< /tab >}}
 {{< /tabs >}}
 
 ### Explanation
 
 - **Load source document**: `Merger("./input.pdf")` opens the document as a context manager, ensuring resources are released on exit.
-- **Extract by exact page numbers** (`ExtractOptions([2, 4, 6])`): pass a list of 1-based page numbers. The output document contains those pages in their original order.
+- **Extract by exact page numbers** (`ExtractOptions([1, 4])`): pass a list of 1-based page numbers. The output document contains those pages in their original order.
 - **Extract by range with filter** (`ExtractOptions(start_number=1, end_number=6, mode=RangeMode.EVEN_PAGES)`): specify a start and end page, then use `RangeMode.EVEN_PAGES` or `RangeMode.ODD_PAGES` to select only the matching pages within that range.
 - **`merger.extract_pages()`**: the correct Python method name. The equivalent .NET method is `ExtractPages` — do not use `merger.extract()` (it does not exist).
-- **`merger.save("./output.pdf")`**: always call `save()` after `extract_pages()` to write the output document.
+- **`merger.save("./extracted_pages.pdf")`**: always call `save()` after `extract_pages()` to write the output document.
 
 {{< alert style="tip" >}}
 Page numbers are always 1-based. Requesting a page number beyond the document's page count raises an exception.

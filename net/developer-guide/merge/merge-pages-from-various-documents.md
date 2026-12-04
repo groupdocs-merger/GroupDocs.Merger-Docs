@@ -24,10 +24,16 @@ Using the [PageJoinOptions](https://reference.groupdocs.com/merger/net/groupdocs
 
 The following code sample demonstrates how to join document parts:
 
+{{< tabs "merge-pages-from-various-documents" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.docx";
-string filePath2 = @"c:\sample2.docx";
-string filePathOut = @"c:\output\result.docx";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.docx";
+string filePath2 = "sample2.docx";
+string filePathOut = "./result.docx";
 
 PageJoinOptions joinOptions = new PageJoinOptions(1, 4, RangeMode.OddPages);
 
@@ -37,3 +43,21 @@ using (Merger merger = new Merger(filePath))
     merger.Save(filePathOut);
 }
 ```
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-pages-from-various-documents/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.docx" >}}
+{{< tab-text >}}
+`sample2.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-pages-from-various-documents/sample2.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 12 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/merge-pages-from-various-documents/MergePagesFromVariousDocuments/result.docx)
+{{< /tab >}}
+{{< /tabs >}}

@@ -39,7 +39,7 @@ structuredData:
 
 ## About PNG File Format
 
-PNG, Portable Network Graphics, refers to a type of raster image file format that use loseless compression. This file format was created as a replacement of Graphics Interchange Format (GIF) and has no copyright limitations. However, PNG file format does not support animations. PNG file format supports loseless image compression that makes it popular among its users. With the passage of time, PNG has evolved as one of the mostly used image file format.
+PNG, Portable Network Graphics, refers to a type of raster image file format that uses lossless compression. This file format was created as a replacement of Graphics Interchange Format (GIF) and has no copyright limitations. However, PNG file format does not support animations. PNG file format supports lossless image compression that makes it popular among its users. With the passage of time, PNG has evolved as one of the most widely used image file formats.
 
 ### Download and Configure
 
@@ -63,20 +63,49 @@ The following example demonstrates how to merge image files in horizontal mode 
 * Add another image file to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method and pass instance of [ImageJoinOptions](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.options/imagejoinoptions) class as a method parameter. Repeat this step for other image documents you want to merge.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged image file as parameter.
 
+{{< tabs "merge-png-images-horizontally" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
 // Load the source image file
-using (Merger merger = new Merger(@"c:\sample1.png"))
+using (Merger merger = new Merger("sample1.png"))
 {
     // Define image join options with horizontal join mode
     ImageJoinOptions joinOptions = new ImageJoinOptions(ImageJoinMode.Horizontal);
     // Add another image file to merge
-    merger.Join(@"c:\sample2.png", joinOptions);
+    merger.Join("sample2.png", joinOptions);
     // Add next image file to merge
-    merger.Join(@"c:\sample3.png", joinOptions);
+    merger.Join("sample3.png", joinOptions);
     // Merge image files and save result
-    merger.Save(@"c:\merged.png");
+    merger.Save("./merged.png");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.png" >}}
+{{< tab-text >}}
+`sample1.png` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-png-images-using-csharp/sample1.png) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.png" >}}
+{{< tab-text >}}
+`sample2.png` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-png-images-using-csharp/sample2.png) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample3.png" >}}
+{{< tab-text >}}
+`sample3.png` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-png-images-using-csharp/sample3.png) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.png" >}}  
+```text
+Binary file (PNG, 787 KB)
+```
+[Download full output](/merger/net/_output_files/getting-started/use-cases/how-to-merge-png-images-using-csharp/MergePngImagesHorizontally/merged.png)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Result merged PNG image
 

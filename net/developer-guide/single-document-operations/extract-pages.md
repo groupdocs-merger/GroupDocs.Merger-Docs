@@ -23,9 +23,15 @@ Here are the steps to extract document pages:
 
 The following code sample demonstrates how to extract document pages **by specifying exact page numbers**:
 
+{{< tabs "extract-pages-by-numbers" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.pdf";
-string filePathOut = @"c:\output\result.pdf";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.pdf";
+string filePathOut = "./result.pdf";
 
 ExtractOptions extractOptions = new ExtractOptions(new int[] { 1, 4 }); // Resultant document will contain pages 1 and 4
 
@@ -35,17 +41,49 @@ using (Merger merger = new Merger(filePath))
     merger.Save(filePathOut);
 }
 ```
+{{< /tab >}}
+{{< tab "sample.pdf" >}}
+{{< tab-text >}}
+`sample.pdf` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/extract-pages/sample.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.pdf" >}}  
+```text
+Binary file (PDF, 311 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/extract-pages/ExtractPagesByNumbers/result.pdf)
+{{< /tab >}}
+{{< /tabs >}}
 
 The following code sample demonstrates how to extract document pages **by specifying page numbers range**:
 
+{{< tabs "extract-pages-even-range" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.pdf";
-string filePathOut = @"c:\output\result.pdf";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.pdf";
+string filePathOut = "./result.pdf";
 
 ExtractOptions extractOptions = new ExtractOptions(1, 3, RangeMode.EvenPages); // Resultant document will contain page 2
 using (Merger merger = new Merger(filePath))
 {
-	merger.ExtractPages(extractOptions);
+    merger.ExtractPages(extractOptions);
     merger.Save(filePathOut);
 }
 ```
+{{< /tab >}}
+{{< tab "sample.pdf" >}}
+{{< tab-text >}}
+`sample.pdf` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/extract-pages/sample.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.pdf" >}}  
+```text
+Binary file (PDF, 207 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/extract-pages/ExtractPagesEvenRange/result.pdf)
+{{< /tab >}}
+{{< /tabs >}}

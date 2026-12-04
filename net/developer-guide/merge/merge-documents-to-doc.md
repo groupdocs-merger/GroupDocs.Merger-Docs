@@ -18,15 +18,53 @@ Multiple files (even different types of PDF files such as [PDF](https://docs.fi
 
 The following example demonstrates how to merge DOC file with [PDF](https://docs.fileformat.com/view/pdf/), [XPS](https://docs.fileformat.com/page-description-language/xps/), [EPUB](https://docs.fileformat.com/ebook/epub/) and [TEX](https://docs.fileformat.com/page-description-language/tex/) file types:
 
+{{< tabs "merge-documents-to-doc" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Merger merger = new Merger(@"c:\document1.doc"))
+using GroupDocs.Merger;
+// ...
+
+using (Merger merger = new Merger("document1.doc"))
 {
-    merger.Join(@"c:\document2.pdf");
-    merger.Join(@"c:\document3.xps");
-    merger.Join(@"c:\document4.epub");
-    merger.Join(@"c:\document5.tex");
-    merger.Save(@"c:\merged.doc");
+    merger.Join("document2.pdf");
+    merger.Join("document3.xps");
+    merger.Join("document4.epub");
+    merger.Join("document5.tex");
+    merger.Save("./merged.doc");
 }
 ```
+{{< /tab >}}
+{{< tab "document1.doc" >}}
+{{< tab-text >}}
+`document1.doc` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-documents-to-doc/document1.doc) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "document2.pdf" >}}
+{{< tab-text >}}
+`document2.pdf` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-documents-to-doc/document2.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "document3.xps" >}}
+{{< tab-text >}}
+`document3.xps` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-documents-to-doc/document3.xps) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "document4.epub" >}}
+{{< tab-text >}}
+`document4.epub` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-documents-to-doc/document4.epub) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "document5.tex" >}}
+{{< tab-text >}}
+`document5.tex` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-documents-to-doc/document5.tex) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.doc" >}}  
+```text
+Binary file (DOC, 766 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/merge-documents-to-doc/MergeDocumentsToDoc/merged.doc)
+{{< /tab >}}
+{{< /tabs >}}
 
 Also, please read the following article: [How to correctly merge streams to DOCX]({{< ref "merger/net/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp.md" >}})

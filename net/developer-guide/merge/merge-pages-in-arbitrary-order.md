@@ -16,7 +16,7 @@ With **[GroupDocs.Merger](https://products.groupdocs.com/merger/net)** you can 
 * To merge arbitrary pages from all the source documents, you can use the [PageBuilder](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.builders/pagebuilder/) object, which is explained on this page.
 
 
-Using the [PageBuilder](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.builders/pagebuilder/) object, you can define the specific order in which the pages from the source documents will be combined. For instance, you can merge the 3rd page from Document A with the 5th page from Document B and then with the 2nd page from Document A.
+Using the [PageBuilder](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.builders/pagebuilder/) object, you can define the specific order in which the pages from the source documents will be combined. For instance, you can merge the 3rd page from Document A with the 2nd page from Document B and then with the 1st page from Document A.
 
 To start using the `PageBuilder` class, you need to create an instance of it. You can then use the `AddPage` method to append a single page, or the `AddPageRange` method to append a range of pages. Once you have added all the pages in the required order, you can apply them to the documents by calling the `Merger.ApplyPageBuilder` method.
 
@@ -40,10 +40,16 @@ Here are the steps to combine several pages from various documents specifying th
 *   Save the resulting document by calling the [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save/#save_1) method and providing a file path.
 
 
+{{< tabs "merge-pages-in-order-by-page" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample1.docx";
-string filePath2 = @"c:\sample2.docx";
-string filePathOut = @"c:\output\result.docx";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Builders;
+// ...
+
+string filePath = "sample1.docx";
+string filePath2 = "sample2.docx";
+string filePathOut = "./result.docx";
 
 using (Merger merger = new Merger(filePath))
 {
@@ -54,14 +60,14 @@ using (Merger merger = new Merger(filePath))
     pageBuilder.AddPage(pageBuilder.Documents[0].Pages[0]);
     // Add page 3 from the second document
     pageBuilder.AddPage(pageBuilder.Documents[1].Pages[2]);
-    // Add page 4 from the first document 
-    pageBuilder.AddPage(pageBuilder.Documents[0].Pages[3]);
+    // Add page 2 from the first document
+    pageBuilder.AddPage(pageBuilder.Documents[0].Pages[1]);
     // Add page 2 from the second document
     pageBuilder.AddPage(pageBuilder.Documents[1].Pages[1]);
     // Add page 1 from the second document
     pageBuilder.AddPage(pageBuilder.Documents[1].Pages[0]);
-    // Add page 6 from the first document 
-    pageBuilder.AddPage(pageBuilder.Documents[0].Pages[5]);
+    // Add page 3 from the first document
+    pageBuilder.AddPage(pageBuilder.Documents[0].Pages[2]);
 
     // Apply the page order
     merger.ApplyPageBuilder(pageBuilder);
@@ -69,6 +75,24 @@ using (Merger merger = new Merger(filePath))
     merger.Save(filePathOut);
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.docx" >}}
+{{< tab-text >}}
+`sample1.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-pages-in-arbitrary-order/sample1.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.docx" >}}
+{{< tab-text >}}
+`sample2.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-pages-in-arbitrary-order/sample2.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 13 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/merge-pages-in-arbitrary-order/MergePagesInOrderByPage/result.docx)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Specifying the required pages by document index and page number
 
@@ -84,10 +108,17 @@ To combine several pages from various documents specifying the document index an
 *   Call the [ApplyPageBuilder](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/applypagebuilder) method to apply the specified order of pages to the merged document.
 *   Save the resulting document by calling the [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save/#save_1) method and providing a file path.
 
+{{< tabs "merge-pages-in-order-by-number" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample1.docx";
-string filePath2 = @"c:\sample2.docx";
-string filePathOut = @"c:\output\result.docx";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Builders;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample1.docx";
+string filePath2 = "sample2.docx";
+string filePathOut = "./result.docx";
 
 using (Merger merger = new Merger(filePath))
 {
@@ -98,24 +129,43 @@ using (Merger merger = new Merger(filePath))
 
     PageBuilder pageBuilder = merger.CreatePageBuilder(pageBuilderOptions);
     // Add page 1 from the first document
-    pageBuilder.AddPage(pageBuilder.Documents[0].Index, 1);
+    // AddPage takes the document's index (0 is the document the Merger opened, 1 the first one joined) and the page number
+    pageBuilder.AddPage(0, 1);
     // Add page 3 from the second document
-    pageBuilder.AddPage(pageBuilder.Documents[1].Index, 3);
-    // Add page 4 from the first document 
-    pageBuilder.AddPage(pageBuilder.Documents[0].Index, 4);
+    pageBuilder.AddPage(1, 3);
+    // Add page 2 from the first document
+    pageBuilder.AddPage(0, 2);
     // Add page 2 from the second document
-    pageBuilder.AddPage(pageBuilder.Documents[1].Index, 2);
+    pageBuilder.AddPage(1, 2);
     // Add page 1 from the second document
-    pageBuilder.AddPage(pageBuilder.Documents[1].Index, 1);
-    // Add page 6 from the first document 
-    pageBuilder.AddPage(pageBuilder.Documents[0].Index, 6);
-    
+    pageBuilder.AddPage(1, 1);
+    // Add page 3 from the first document
+    pageBuilder.AddPage(0, 3);
+
     // Apply the page order
     merger.ApplyPageBuilder(pageBuilder);
 
     merger.Save(filePathOut);
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.docx" >}}
+{{< tab-text >}}
+`sample1.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-pages-in-arbitrary-order/sample1.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.docx" >}}
+{{< tab-text >}}
+`sample2.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-pages-in-arbitrary-order/sample2.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 13 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/merge-pages-in-arbitrary-order/MergePagesInOrderByNumber/result.docx)
+{{< /tab >}}
+{{< /tabs >}}
 ## Specifying the range of the required pages
 
 When you need to add multiple pages at once, you can use the `AddPageRange` method. It accepts an array of `IPageInfo` objects, each describing the appropriate page.
@@ -130,10 +180,17 @@ Here are the steps to combine several pages from various documents specifying th
 *   Save the resulting document by calling the [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save/#save_1) method and providing a file path.
 
 
+{{< tabs "merge-pages-in-order-as-range" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample1.docx";
-string filePath2 = @"c:\sample2.docx";
-string filePathOut = @"c:\output\result.docx";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Builders;
+using GroupDocs.Merger.Domain.Result;
+// ...
+
+string filePath = "sample1.docx";
+string filePath2 = "sample2.docx";
+string filePathOut = "./result.docx";
 
 using (Merger merger = new Merger(filePath))
 {
@@ -144,10 +201,10 @@ using (Merger merger = new Merger(filePath))
     IPageInfo[] range = new IPageInfo[] {
                     pageBuilder.Documents[0].Pages[0], // Page 1 from the first document
                     pageBuilder.Documents[1].Pages[2], // Page 3 from the second document
-                    pageBuilder.Documents[0].Pages[3], // Page 4 from the first document
+                    pageBuilder.Documents[0].Pages[1], // Page 2 from the first document
                     pageBuilder.Documents[1].Pages[1], // Page 2 from the second document
                     pageBuilder.Documents[1].Pages[0], // Page 1 from the second document
-                    pageBuilder.Documents[0].Pages[5], // Page 6 from the first document                    
+                    pageBuilder.Documents[0].Pages[2], // Page 3 from the first document
                 };
     // Append a range of pages
     pageBuilder.AddPageRange(range);
@@ -158,3 +215,21 @@ using (Merger merger = new Merger(filePath))
     merger.Save(filePathOut);
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.docx" >}}
+{{< tab-text >}}
+`sample1.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-pages-in-arbitrary-order/sample1.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.docx" >}}
+{{< tab-text >}}
+`sample2.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-pages-in-arbitrary-order/sample2.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 13 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/merge-pages-in-arbitrary-order/MergePagesInOrderAsRange/result.docx)
+{{< /tab >}}
+{{< /tabs >}}

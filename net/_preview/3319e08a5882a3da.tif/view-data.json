@@ -1,0 +1,23 @@
+{
+  "file": "merger/net/_preview/3319e08a5882a3da.tif",
+  "fileName": "sample2.tif",
+  "fileType": "tif",
+  "canPrint": false,
+  "searchTerm": null,
+  "pages": [
+    {
+      "number": 1,
+      "width": 827,
+      "height": 1169,
+      "pageUrl": "/merger/net/_preview/3319e08a5882a3da.tif/page-1.png",
+      "thumbUrl": "/merger/net/_preview/3319e08a5882a3da.tif/page-1.png"
+    },
+    {
+      "number": 2,
+      "width": 827,
+      "height": 1169,
+      "pageUrl": "/merger/net/_preview/3319e08a5882a3da.tif/page-2.png",
+      "thumbUrl": "/merger/net/_preview/3319e08a5882a3da.tif/page-2.png"
+    }
+  ]
+}

@@ -56,16 +56,39 @@ The following example demonstrates how to merge ODT files with several lines of
 * Add another ODT file to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method. Repeat this step for other ODT documents you want to merge.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged ODT file as parameter.
 
+{{< tabs "merge-odt-files" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source ODT file
-using (Merger merger = new Merger(@"c:\sample1.odt"))
+using (Merger merger = new Merger("sample1.odt"))
 {
     // Add another ODT file to merge
-    merger.Join(@"c:\sample2.odt");
+    merger.Join("sample2.odt");
     // Merge ODT files and save result
-    merger.Save(@"c:\merged.odt");
+    merger.Save("./merged.odt");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.odt" >}}
+{{< tab-text >}}
+`sample1.odt` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/open-document/sample1.odt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.odt" >}}
+{{< tab-text >}}
+`sample2.odt` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/open-document/sample2.odt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.odt" >}}  
+```text
+Binary file (ODT, 10 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/open-document/MergeOdtFiles/merged.odt)
+{{< /tab >}}
+{{< /tabs >}}
 
 NOTE: You may merge other Open Document formats like ODP, OTP and ODS in the same way as shown above. For this provide files by specifying their names with extension.
 

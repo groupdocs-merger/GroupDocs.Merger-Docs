@@ -18,14 +18,47 @@ Multiple files (even different types of files such as [DOC](https://docs.filefo
 
 The following example demonstrates how to merge PDF file with [DOC](https://docs.fileformat.com/word-processing/doc/), [PPT](https://docs.fileformat.com/presentation/ppt/) and [XLS](https://docs.fileformat.com/spreadsheet/xls/) file types:
 
+{{< tabs "merge-documents-to-pdf" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Merger merger = new Merger(@"c:\document1.pdf"))
+using GroupDocs.Merger;
+// ...
+
+using (Merger merger = new Merger("document1.pdf"))
 {
-    merger.Join(@"c:\document2.doc");
-    merger.Join(@"c:\document3.ppt");
-    merger.Join(@"c:\document4.xls");
-    merger.Save(@"c:\merged.pdf");
+    merger.Join("document2.doc");
+    merger.Join("document3.ppt");
+    merger.Join("document4.xls");
+    merger.Save("./merged.pdf");
 }
 ```
+{{< /tab >}}
+{{< tab "document1.pdf" >}}
+{{< tab-text >}}
+`document1.pdf` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-documents-to-pdf/document1.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "document2.doc" >}}
+{{< tab-text >}}
+`document2.doc` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-documents-to-pdf/document2.doc) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "document3.ppt" >}}
+{{< tab-text >}}
+`document3.ppt` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-documents-to-pdf/document3.ppt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "document4.xls" >}}
+{{< tab-text >}}
+`document4.xls` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/merge-documents-to-pdf/document4.xls) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.pdf" >}}  
+```text
+Binary file (PDF, 866 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/merge-documents-to-pdf/MergeDocumentsToPdf/merged.pdf)
+{{< /tab >}}
+{{< /tabs >}}
 
 Also, please read the following article: [How to correctly merge streams to PDF]({{< ref "merger/net/getting-started/use-cases/how-to-correctly-merge-documents-using-csharp.md" >}})

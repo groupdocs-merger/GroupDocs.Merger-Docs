@@ -45,16 +45,33 @@ The following example demonstrates how to merge TEX files with several lines of
 * Add another TEX file to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method. Repeat this step for other TEX documents you want to merge.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged TEX file as parameter.
 
+{{< tabs "merge-tex-files" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source TEX file
-using (Merger merger = new Merger(@"c:\sample1.tex"))
+using (Merger merger = new Merger("sample1.tex"))
 {
     // Add another TEX file to merge
-    merger.Join(@"c:\sample2.tex");
+    merger.Join("sample2.tex");
     // Merge TEX files and save result
-    merger.Save(@"c:\merged.tex");
+    merger.Save("./merged.tex");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.tex" >}}
+{{< tab-text >}}
+`sample1.tex` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/tex/sample1.tex) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.tex" >}}
+{{< tab-text >}}
+`sample2.tex` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/tex/sample2.tex) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 ### About TEX File Format 
 

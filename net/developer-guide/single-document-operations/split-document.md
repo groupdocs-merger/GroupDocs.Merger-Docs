@@ -29,17 +29,38 @@ The steps to split document to multiple on-page documents are the following:
 
 The following code sample demonstrates how to split document to three one-page documents with 3rd, 6th and 8th pages:
 
+{{< tabs "split-document-by-page-numbers" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.docx";
-string filePathOut = @"c:\output\document_{0}.{1}";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.docx";
+string filePathOut = "./document_{0}.{1}";
 
 SplitOptions splitOptions = new SplitOptions(filePathOut, new int[] { 3, 6, 8 });
-           
+
 using (Merger merger = new Merger(filePath))
 {
      merger.Split(splitOptions);
-}  
+}
 ```
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/split-document/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "split-document-by-page-numbers.zip" >}}  
+```text
+document_3.docx (9 KB)
+document_6.docx (9 KB)
+document_8.docx (9 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/split-document/SplitDocumentByPageNumbers/split-document-by-page-numbers.zip)
+{{< /tab >}}
+{{< /tabs >}}
 
 This code snippet will  produce:
 
@@ -53,17 +74,40 @@ This code snippet will  produce:
 
 The following code sample demonstrates how to split document to several one-page documents starting from 3rd and ending at 7th page number:
 
+{{< tabs "split-document-by-page-range" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.docx";
-string filePathOut = @"c:\output\document_{0}.{1}";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.docx";
+string filePathOut = "./document_{0}.{1}";
 
 SplitOptions splitOptions = new SplitOptions(filePathOut, 3, 7);
-           
+
 using (Merger merger = new Merger(filePath))
 {
      merger.Split(splitOptions);
-}  
+}
 ```
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/split-document/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "split-document-by-page-range.zip" >}}  
+```text
+document_3.docx (9 KB)
+document_4.docx (9 KB)
+document_5.docx (9 KB)
+document_6.docx (9 KB)
+document_7.docx (10 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/split-document/SplitDocumentByPageRange/split-document-by-page-range.zip)
+{{< /tab >}}
+{{< /tabs >}}
 
 This code snippet will produce:
 
@@ -79,18 +123,38 @@ This code snippet will produce:
 
 The following code sample demonstrates how to split document to several one-page documents for odd pages starting from 3rd and ending at 7th page number:
 
+{{< tabs "split-document-by-odd-pages-in-range" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.docx";
-string filePathOut = @"c:\output\document_{0}.{1}";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.docx";
+string filePathOut = "./document_{0}.{1}";
 
 SplitOptions splitOptions = new SplitOptions(filePathOut, 3, 7, RangeMode.OddPages);
-           
+
 using (Merger merger = new Merger(filePath))
 {
      merger.Split(splitOptions);
-}  
- 
+}
 ```
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/split-document/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "split-document-by-odd-pages-in-range.zip" >}}  
+```text
+document_3.docx (9 KB)
+document_5.docx (9 KB)
+document_7.docx (10 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/split-document/SplitDocumentByOddPagesInRange/split-document-by-odd-pages-in-range.zip)
+{{< /tab >}}
+{{< /tabs >}}
 
 This code snippet will  produce:
 
@@ -104,17 +168,39 @@ This code snippet will  produce:
 
 The following code sample demonstrates how to split document to several multi-page documents:
 
+{{< tabs "split-document-into-intervals" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.docx";
-string filePathOut = @"c:\output\document_{0}.{1}";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.docx";
+string filePathOut = "./document_{0}.{1}";
 
 SplitOptions splitOptions = new SplitOptions(filePathOut, new int[] { 3, 6, 8 }, SplitMode.Interval);
-           
+
 using (Merger merger = new Merger(filePath))
 {
      merger.Split(splitOptions);
-}  
+}
 ```
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/split-document/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "split-document-into-intervals.zip" >}}  
+```text
+document_0.docx (10 KB)
+document_1.docx (10 KB)
+document_2.docx (10 KB)
+document_3.docx (10 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/split-document/SplitDocumentIntoIntervals/split-document-into-intervals.zip)
+{{< /tab >}}
+{{< /tabs >}}
 
 This code snippet will  produce:
 

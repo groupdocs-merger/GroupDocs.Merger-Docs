@@ -46,16 +46,39 @@ DOCX is a well-known format for Microsoft Word documents. Introduced from 2007 w
 
 Below is code snippet in C# that demonstrates how to merge DOCX files into single file.
 
+{{< tabs "merge-docx-files" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source DOCX file
-using (Merger merger = new Merger(@"c:\sample1.docx"))
+using (Merger merger = new Merger("sample1.docx"))
 {
     // Add another DOCX file to merge
-    merger.Join(@"c:\sample2.docx");
+    merger.Join("sample2.docx");
     // Merge DOCX files and save result
-    merger.Save(@"c:\merged.docx");
+    merger.Save("./merged.docx");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.docx" >}}
+{{< tab-text >}}
+`sample1.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/word/sample1.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.docx" >}}
+{{< tab-text >}}
+`sample2.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/word/sample2.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.docx" >}}  
+```text
+Binary file (DOCX, 12 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/word/MergeDocxFiles/merged.docx)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## How to merge Word documents without starting from a new page
 
@@ -63,19 +86,43 @@ There is an additional option for Word document joining that allows to merge tho
 
 Below is code snippet in C# that demonstrates how to merge DOC files into single file without starting from a new page.
 
+{{< tabs "merge-word-documents-continuously" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
 // Load the source DOC file
-using (Merger merger = new Merger(@"c:\sample1.doc"))
+using (Merger merger = new Merger("sample1.doc"))
 {
     // Define Word join options
     WordJoinOptions joinOptions = new WordJoinOptions();
     joinOptions.Mode = WordJoinMode.Continuous;
     // Add another DOC file to merge
-    merger.Join(@"c:\sample2.doc", joinOptions);
+    merger.Join("sample2.doc", joinOptions);
     // Merge DOC files and save result
-    merger.Save(@"c:\merged.doc");
+    merger.Save("./merged.doc");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.doc" >}}
+{{< tab-text >}}
+`sample1.doc` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/word/sample1.doc) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.doc" >}}
+{{< tab-text >}}
+`sample2.doc` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/word/sample2.doc) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.doc" >}}  
+```text
+Binary file (DOC, 32 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/word/MergeWordDocumentsContinuously/merged.doc)
+{{< /tab >}}
+{{< /tabs >}}
 
 
 ## How to merge Word documents without section breaks
@@ -84,19 +131,43 @@ There is also another additional option for merging Word documents, which allows
 
 Below is code snippet in C# that demonstrates how to merge DOC files into single file without section breaks.
 
+{{< tabs "merge-word-documents-without-section-breaks" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
 // Load the source DOC file
-using (Merger merger = new Merger(@"c:\sample1.doc"))
+using (Merger merger = new Merger("sample1.doc"))
 {
     // Define Word join options
     WordJoinOptions joinOptions = new WordJoinOptions();
     joinOptions.Mode = WordJoinMode.DisableSectionBreaks;
     // Add another DOC file to merge
-    merger.Join(@"c:\sample2.doc", joinOptions);
+    merger.Join("sample2.doc", joinOptions);
     // Merge DOC files and save result
-    merger.Save(@"c:\merged.doc");
+    merger.Save("./merged.doc");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.doc" >}}
+{{< tab-text >}}
+`sample1.doc` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/word/sample1.doc) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.doc" >}}
+{{< tab-text >}}
+`sample2.doc` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/word/sample2.doc) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.doc" >}}  
+```text
+Binary file (DOC, 32 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/word/MergeWordDocumentsWithoutSectionBreaks/merged.doc)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## How to merge Word documents with pre-defined Compliance mode
 
@@ -104,19 +175,43 @@ There is an additional option for Word document joining that allows to merge tho
 
 Below is code snippet in C# that demonstrates how to merge DOCX files into single file with ISO/IEC 29500:2008 Strict compliance level.
 
+{{< tabs "merge-word-documents-with-compliance" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
 // Load the source DOCX file
-using (Merger merger = new Merger(@"c:\sample1.docx"))
+using (Merger merger = new Merger("sample1.docx"))
 {
     // Define Word join options
     WordJoinOptions joinOptions = new WordJoinOptions();
     joinOptions.Compliance = WordJoinCompliance.Iso29500_2008_Strict;
     // Add another DOCX file to merge
-    merger.Join(@"c:\sample2.docx", joinOptions);
+    merger.Join("sample2.docx", joinOptions);
     // Merge DOCX files and save result
-    merger.Save(@"c:\merged.docx");
+    merger.Save("./merged.docx");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.docx" >}}
+{{< tab-text >}}
+`sample1.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/word/sample1.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.docx" >}}
+{{< tab-text >}}
+`sample2.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/word/sample2.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.docx" >}}  
+```text
+Binary file (DOCX, 13 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/word/MergeWordDocumentsWithCompliance/merged.docx)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## How to merge TXT files
 
@@ -124,16 +219,46 @@ A file with .TXT extension represents a text document that contains plain text i
 
 You can combine any number of text files like shows this C# code sample:
 
+{{< tabs "merge-txt-files" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source TXT file
-using (Merger merger = new Merger(@"c:\sample1.txt"))
+using (Merger merger = new Merger("sample1.txt"))
 {
     // Add another TXT file to merge
-    merger.Join(@"c:\sample2.txt");
+    merger.Join("sample2.txt");
     // Merge TXT files and save result
-    merger.Save(@"c:\merged.txt");
+    merger.Save("./merged.txt");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.txt" >}}
+{{< tab-text >}}
+`sample1.txt` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/word/sample1.txt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.txt" >}}
+{{< tab-text >}}
+`sample2.txt` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/word/sample2.txt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.txt" >}}  
+```text
+﻿QD-1  05:15  Truck 1, route West 1: 24 cages loaded, seal 48211, driver Theo Grant.
+QD-2  05:40  Truck 2, route West 2: 18 cages loaded, seal 48212.
+QD-3  06:05  Truck 3, route Coast: 21 cages and 4 chilled totes, seal 48213.
+QD-4  06:30  Truck 1 left 10 minutes late: one pallet had to be wrapped again.
+QD-5  09:20  A late order for Harbourside Bistro added to truck 5, route West 2.
+QD-6  14:00  The east side's orders now go to North Pier; Quayside dispatch closes at 22:00.
+ND-1  05:30  The nig
+[TRUNCATED]
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/word/MergeTxtFiles/merged.txt)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## How to merge RTF files
 
@@ -141,16 +266,39 @@ Introduced and documented by Microsoft, the Rich Text Format (RTF) represents a 
 
 Joining multiple RTF documents into one is pretty the same as for any other formats - just specify files you want to merge and save the resultant document.
 
+{{< tabs "merge-rtf-files" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source RTF file
-using (Merger merger = new Merger(@"c:\sample1.rtf"))
+using (Merger merger = new Merger("sample1.rtf"))
 {
     // Add another RTF file to merge
-    merger.Join(@"c:\sample2.rtf");
+    merger.Join("sample2.rtf");
     // Merge RTF files and save result
-    merger.Save(@"c:\merged.rtf");
+    merger.Save("./merged.rtf");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.rtf" >}}
+{{< tab-text >}}
+`sample1.rtf` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/word/sample1.rtf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.rtf" >}}
+{{< tab-text >}}
+`sample2.rtf` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/word/sample2.rtf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.rtf" >}}  
+```text
+Binary file (RTF, 87 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/word/MergeRtfFiles/merged.rtf)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## How to merge DOCX streams
 

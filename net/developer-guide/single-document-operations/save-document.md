@@ -22,29 +22,66 @@ The steps to save document with auto tagging mode are the following:
 
 The following code sample demonstrates how to save PDF document with auto tagging mode:
 
+{{< tabs "save-pdf-with-auto-tagging" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.pdf";
-string filePathOut = @"c:\result.pdf";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.pdf";
+string filePathOut = "./result.pdf";
 
 PdfSaveOptions pdfSaveOptions = new PdfSaveOptions();
 pdfSaveOptions.AccesibilitySettings.EnableAutoTagging = true;
-           
+
 using (Merger merger = new Merger(filePath))
 {
      merger.Save(filePathOut, pdfSaveOptions);
-}  
+}
 ```
+{{< /tab >}}
+{{< tab "sample.pdf" >}}
+{{< tab-text >}}
+`sample.pdf` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/save-document/sample.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.pdf" >}}  
+```text
+Binary file (PDF, 220 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/save-document/SavePdfWithAutoTagging/result.pdf)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Save any document by default
 
 The following code sample demonstrates how to save any document by default:
 
+{{< tabs "save-document" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.docx";
-string filePathOut = @"c:\result.docx";
+using GroupDocs.Merger;
+// ...
+
+string filePath = "sample.docx";
+string filePathOut = "./result.docx";
 
 using (Merger merger = new Merger(filePath))
 {
      merger.Save(filePathOut);
-}  
+}
 ```
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/save-document/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 10 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/save-document/SaveDocument/result.docx)
+{{< /tab >}}
+{{< /tabs >}}

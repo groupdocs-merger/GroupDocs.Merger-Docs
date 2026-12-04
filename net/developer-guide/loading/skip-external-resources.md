@@ -74,24 +74,48 @@ A resource matches an entry when:
 
 Local and UNC paths are compared as `file:` URIs, so `C:\assets\logo.png` is compared as `file:///C:/assets/logo.png`. Dot segments are removed, and the query and fragment are ignored. A resource holding an encoded `/`, `\` or `.` never matches, and a relative or protocol-relative (`//host/...`) reference never matches an `http` or `https` entry.
 
-The following example loads images and stylesheets from one CDN folder and from one local folder, and denies everything else:
+The following example merges two web pages that reference a stylesheet and three pictures on docs.groupdocs.com. It loads the stylesheet and the pictures of one folder, `assets/`, and denies everything else, so the photo under `photos/` is not loaded:
 
+{{< tabs "allow-trusted-resources" >}}
+{{< tab "C#" >}}
 ```csharp
+using System.Collections.Generic;
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
 LoadOptions loadOptions = new LoadOptions(FileType.HTML)
 {
     WhitelistedResources = new List<string>
     {
-        "https://cdn.example.com/assets/",
-        "file:///C:/assets/"
+        "https://docs.groupdocs.com/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/"
     }
 };
 
-using (Merger merger = new Merger(@"c:\sample1.html", loadOptions))
+using (Merger merger = new Merger("sample1.html", loadOptions))
 {
-    merger.Join(@"c:\sample2.html");
-    merger.Save(@"c:\result.html");
+    merger.Join("sample2.html");
+    merger.Save("./result.html");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.html" >}}
+{{< tab-text >}}
+`sample1.html` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/sample1.html) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.html" >}}
+{{< tab-text >}}
+`sample2.html` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/sample2.html) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "linked files" >}}
+{{< tab-text >}}
+The two pages link these files on docs.groupdocs.com: [assets/portal.css](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/portal.css), [assets/logo.png](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/logo.png), [photos/north-pier-dock.jpg](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/photos/north-pier-dock.jpg), [assets/holiday-hours.jpg](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/holiday-hours.jpg)
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 An entry that is null, empty, not an absolute URI, carries a query or fragment, or contains `%2F`, `%5C` or `%2E` makes the `Merger` constructor throw `ArgumentException`, whatever `SkipExternalResources` is set to:
 
@@ -118,17 +142,35 @@ For each external resource a document is about to load:
 
 ### Allowing images by file type
 
-The following handler loads JPEG images from one trusted host in addition to what the defaults allow. Everything else keeps the decision of step 1, so content the document carries still loads.
+The following handler loads JPEG images from one trusted host in addition to what the defaults allow. Everything else keeps the decision of step 1, so content the document carries still loads. On the two web pages of the previous example it loads the two JPEG pictures, the photo of the dock and the holiday opening hours, and leaves out the stylesheet and the logo, a PNG image:
 
+{{< tabs "allow-jpeg-images-by-handler" >}}
+{{< tab "C#" >}}
 ```csharp
+using System;
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+LoadOptions loadOptions = new LoadOptions(FileType.HTML)
+{
+    ExternalResourceHandler = new TrustedJpegHandler()
+};
+
+using (Merger merger = new Merger("sample1.html", loadOptions))
+{
+    merger.Join("sample2.html");
+    merger.Save("./result.html");
+}
+
 public class TrustedJpegHandler : IExternalResourceHandler
 {
     public void OnLoading(ExternalResourceLoadingArgs args)
     {
-        Uri uri;
-        if (Uri.TryCreate(args.Uri, UriKind.Absolute, out uri)
+        if (Uri.TryCreate(args.Uri, UriKind.Absolute, out var uri)
             && uri.Scheme == Uri.UriSchemeHttps
-            && string.Equals(uri.Host, "cdn.example.com", StringComparison.OrdinalIgnoreCase)
+            && string.Equals(uri.Host, "docs.groupdocs.com", StringComparison.OrdinalIgnoreCase)
             && (uri.AbsolutePath.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase)
                 || uri.AbsolutePath.EndsWith(".jpeg", StringComparison.OrdinalIgnoreCase)))
         {
@@ -137,27 +179,60 @@ public class TrustedJpegHandler : IExternalResourceHandler
     }
 }
 ```
-
-```csharp
-LoadOptions loadOptions = new LoadOptions(FileType.DOCX)
-{
-    ExternalResourceHandler = new TrustedJpegHandler()
-};
-
-using (Merger merger = new Merger(@"c:\sample1.docx", loadOptions))
-{
-    merger.Join(@"c:\sample2.docx");
-    merger.Save(@"c:\result.docx");
-}
-```
+{{< /tab >}}
+{{< tab "sample1.html" >}}
+{{< tab-text >}}
+`sample1.html` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/sample1.html) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.html" >}}
+{{< tab-text >}}
+`sample2.html` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/sample2.html) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "linked files" >}}
+{{< tab-text >}}
+The two pages link these files on docs.groupdocs.com: [assets/portal.css](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/portal.css), [assets/logo.png](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/logo.png), [photos/north-pier-dock.jpg](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/photos/north-pier-dock.jpg), [assets/holiday-hours.jpg](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/holiday-hours.jpg)
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 Check the location as well as the file type. A URL that ends in `.jpg` can point at any server, including `http://169.254.169.254/image.jpg`, and says nothing about the content it returns.
 
 ### Supplying content and recording resources
 
-The following handler supplies resources from content you have already downloaded and verified, and records the decision for every resource:
+The following handler supplies resources from content you have already downloaded and verified, and records the decision for every resource. The example gives it local copies of the stylesheet and the two pictures under `assets/`, so they load without a request, and the photo, which it does not have, stays denied:
 
+{{< tabs "supply-prefetched-resources" >}}
+{{< tab "C#" >}}
 ```csharp
+using System;
+using System.Collections.Generic;
+using System.IO;
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+// The resources, downloaded and verified beforehand, by the URL the pages reference
+Dictionary<string, byte[]> prefetched = new Dictionary<string, byte[]>
+{
+    ["https://docs.groupdocs.com/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/portal.css"] = File.ReadAllBytes("assets/portal.css"),
+    ["https://docs.groupdocs.com/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/logo.png"] = File.ReadAllBytes("assets/logo.png"),
+    ["https://docs.groupdocs.com/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/holiday-hours.jpg"] = File.ReadAllBytes("assets/holiday-hours.jpg")
+};
+
+LoadOptions loadOptions = new LoadOptions(FileType.HTML)
+{
+    ExternalResourceHandler = new PrefetchedResourceHandler(prefetched)
+};
+
+using (Merger merger = new Merger("sample1.html", loadOptions))
+{
+    merger.Join("sample2.html");
+    merger.Save("./result.html");
+}
+
 public class PrefetchedResourceHandler : IExternalResourceHandler
 {
     private readonly IReadOnlyDictionary<string, byte[]> _prefetched;
@@ -169,8 +244,7 @@ public class PrefetchedResourceHandler : IExternalResourceHandler
 
     public void OnLoading(ExternalResourceLoadingArgs args)
     {
-        byte[] content;
-        if (_prefetched.TryGetValue(args.Uri, out content))
+        if (_prefetched.TryGetValue(args.Uri, out var content))
         {
             args.Data = content;
             args.Skipped = false;
@@ -179,6 +253,29 @@ public class PrefetchedResourceHandler : IExternalResourceHandler
     }
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.html" >}}
+{{< tab-text >}}
+`sample1.html` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/sample1.html) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.html" >}}
+{{< tab-text >}}
+`sample2.html` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/sample2.html) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "assets" >}}
+{{< tab-text >}}
+The following sample files are used in this example: [assets/portal.css](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/portal.css), [assets/logo.png](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/logo.png), [assets/holiday-hours.jpg](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/holiday-hours.jpg)
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.html" >}}  
+```text
+HTML file (83 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/loading/skip-external-resources/SupplyPrefetchedResources/result.html)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Rules for handlers
 
@@ -192,18 +289,42 @@ public class PrefetchedResourceHandler : IExternalResourceHandler
 
 If you process only documents you trust, you can allow every external resource by setting `SkipExternalResources` to `false`. Local files and UNC paths then load as well, the whitelist has no effect, and the document follows redirects. A [handler](#deciding-per-resource-with-a-handler), when set, is still called and can skip resources.
 
+{{< tabs "load-all-external-resources" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
 LoadOptions loadOptions = new LoadOptions(FileType.DOCX)
 {
     SkipExternalResources = false
 };
 
-using (Merger merger = new Merger(@"c:\trusted-document1.docx", loadOptions))
+using (Merger merger = new Merger("trusted-document1.docx", loadOptions))
 {
-    merger.Join(@"c:\trusted-document2.docx");
-    merger.Save(@"c:\result.docx");
+    merger.Join("trusted-document2.docx");
+    merger.Save("./result.docx");
 }
 ```
+{{< /tab >}}
+{{< tab "trusted-document1.docx" >}}
+{{< tab-text >}}
+`trusted-document1.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/trusted-document1.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "trusted-document2.docx" >}}
+{{< tab-text >}}
+`trusted-document2.docx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/trusted-document2.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "linked files" >}}
+{{< tab-text >}}
+The two documents link these files on docs.groupdocs.com: [assets/logo.png](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/logo.png), [photos/north-pier-dock.jpg](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/photos/north-pier-dock.jpg), [assets/holiday-hours.jpg](/merger/net/_sample_files/developer-guide/loading/skip-external-resources/assets/holiday-hours.jpg)
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Format-specific behaviour
 

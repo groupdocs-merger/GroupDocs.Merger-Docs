@@ -63,20 +63,49 @@ The following example demonstrates how to merge image files in vertical mode wi
 * Add another image file to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method and pass instance of [ImageJoinOptions](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.options/imagejoinoptions) class as a method parameter. Repeat this step for other image documents you want to merge.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged image file as parameter.
 
+{{< tabs "merge-bmp-images-vertically" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
 // Load the source image file
-using (Merger merger = new Merger(@"c:\sample1.bmp"))
+using (Merger merger = new Merger("sample1.bmp"))
 {
     // Define image join options with vertical join mode
     ImageJoinOptions joinOptions = new ImageJoinOptions(ImageJoinMode.Vertical);
     // Add another image file to merge
-    merger.Join(@"c:\sample2.bmp", joinOptions);
+    merger.Join("sample2.bmp", joinOptions);
     // Add next image file to merge
-    merger.Join(@"c:\sample3.bmp", joinOptions);
+    merger.Join("sample3.bmp", joinOptions);
     // Merge image files and save result
-    merger.Save(@"c:\merged.bmp");
+    merger.Save("./merged.bmp");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.bmp" >}}
+{{< tab-text >}}
+`sample1.bmp` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-bmp-images-using-csharp/sample1.bmp) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.bmp" >}}
+{{< tab-text >}}
+`sample2.bmp` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-bmp-images-using-csharp/sample2.bmp) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample3.bmp" >}}
+{{< tab-text >}}
+`sample3.bmp` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-bmp-images-using-csharp/sample3.bmp) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.bmp" >}}  
+```text
+Binary file (BMP, 3.2 MB)
+```
+[Download full output](/merger/net/_output_files/getting-started/use-cases/how-to-merge-bmp-images-using-csharp/MergeBmpImagesVertically/merged.bmp)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Result merged BMP image
 

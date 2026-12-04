@@ -45,16 +45,39 @@ The following in an example of how to merge HTML files programmatically:
 * Add another HTML file to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method. Repeat this step for other HTML documents you want to merge.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged HTML file as parameter.
 
+{{< tabs "merge-html-files" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source HTML file
-using (Merger merger = new Merger(@"c:\sample1.html"))
+using (Merger merger = new Merger("sample1.html"))
 {
     // Add another HTML file to merge
-    merger.Join(@"c:\sample2.html");
+    merger.Join("sample2.html");
     // Merge HTML files and save result
-    merger.Save(@"c:\merged.html");
+    merger.Save("./merged.html");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.html" >}}
+{{< tab-text >}}
+`sample1.html` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/html/sample1.html) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.html" >}}
+{{< tab-text >}}
+`sample2.html` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/html/sample2.html) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.html" >}}  
+```text
+HTML file (113 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/html/MergeHtmlFiles/merged.html)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Code Examples
 

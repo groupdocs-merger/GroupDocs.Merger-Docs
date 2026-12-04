@@ -77,6 +77,12 @@ if __name__ == "__main__":
 `input2.jpg` is a sample file used in this example. Click [here](/merger/python-net/_sample_files/developer-guide/merge/images/input2.jpg) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
+{{< tab "output.jpg" >}}  
+```text
+Binary file (JPG, 65 KB)
+```
+[Download full output](/merger/python-net/_output_files/developer-guide/merge/images/merge_image_documents/output.jpg)
+{{< /tab >}}
 {{< /tabs >}}
 
 ### Explanation

@@ -18,9 +18,15 @@ Here are the steps to swap document pages:
 
 The following code sample demonstrates how to split document:
 
+{{< tabs "swap-pages" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.pptx";
-string filePathOut = @"c:\output\result.pptx";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.pptx";
+string filePathOut = "./result.pptx";
 
 int pageNumber1 = 3;
 int pageNumber2 = 6;
@@ -32,3 +38,16 @@ using (Merger merger = new Merger(filePath))
     merger.Save(filePathOut);
 }
 ```
+{{< /tab >}}
+{{< tab "sample.pptx" >}}
+{{< tab-text >}}
+`sample.pptx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/swap-pages/sample.pptx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.pptx" >}}  
+```text
+Binary file (PPTX, 197 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/swap-pages/SwapPages/result.pptx)
+{{< /tab >}}
+{{< /tabs >}}

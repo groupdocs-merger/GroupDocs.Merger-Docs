@@ -8,40 +8,35 @@ keywords: Load document from URL, Load document by URL GroupDocs.Merger
 productName: GroupDocs.Merger for .NET
 hideChildren: False
 ---
-Following example demonstrates how to load document from URL.
+The following example downloads a document into memory and opens it from a stream:
 
+{{< tabs "load-document-from-url" >}}
+{{< tab "C#" >}}
 ```csharp
- 		public static void Run()
-        {
-            string url = "https://github.com/groupdocs-merger/GroupDocs.Merger-for-.NET/blob/master/Examples/Resources/SampleFiles/Pdf/example.pdf?raw=true";
-            
-            using (Stream stream = GetRemoteFile(url))
-            {
-                using (Merger merger = new Merger(stream))
-                {
-                    Console.WriteLine($"Document loaded from URL successfully.");
-                }
-            }
-        }
+using System;
+using System.IO;
+using System.Net.Http;
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Result;
+// ...
 
-        private static Stream GetRemoteFile(string url)
-        {
-            //ServicePointManager.Expect100Continue = true;
-            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls
-               | SecurityProtocolType.Tls11
-               | SecurityProtocolType.Tls12
-               | SecurityProtocolType.Ssl3;
-            WebRequest request = WebRequest.Create(url);
-            using (WebResponse response = request.GetResponse())
-                return GetFileStream(response);
-        }
+string url = "https://docs.groupdocs.com/merger/net/_sample_files/developer-guide/loading/loading-documents-from-different-sources/load-document-from-url/sample.pdf";
 
-        private static Stream GetFileStream(WebResponse response)
-        {
-            MemoryStream fileStream = new MemoryStream();
-            using (Stream responseStream = response.GetResponseStream())
-                responseStream.CopyTo(fileStream);
-            fileStream.Position = 0;
-            return fileStream;
-        }
+// Download the document into memory
+using HttpClient client = new HttpClient();
+byte[] content = await client.GetByteArrayAsync(url);
+
+using (Merger merger = new Merger(new MemoryStream(content)))
+{
+    IDocumentInfo info = merger.GetDocumentInfo();
+    Console.WriteLine($"Format: {info.Type.FileFormat}");
+    Console.WriteLine($"Pages: {info.PageCount}");
+}
 ```
+{{< /tab >}}
+{{< tab "sample.pdf" >}}
+{{< tab-text >}}
+`sample.pdf` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/loading/loading-documents-from-different-sources/load-document-from-url/sample.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}

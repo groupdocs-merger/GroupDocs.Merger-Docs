@@ -30,6 +30,8 @@ toc: True
 
 The snippet below loads a PDF, removes page 2, and saves the result — illustrating the common pattern shared by all single-document operations.
 
+{{< tabs "quick-remove-page" >}}
+{{< tab "quick_remove_page.py" >}}
 ```python
 from groupdocs.merger import Merger
 from groupdocs.merger.domain.options import RemoveOptions
@@ -45,6 +47,19 @@ def quick_remove_page():
 if __name__ == "__main__":
     quick_remove_page()
 ```
+{{< /tab >}}
+{{< tab "input.pdf" >}}
+{{< tab-text >}}
+`input.pdf` is a sample file used in this example. Click [here](/merger/python-net/_sample_files/developer-guide/single-document-operations/input.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "output.pdf" >}}  
+```text
+Binary file (PDF, 318 KB)
+```
+[Download full output](/merger/python-net/_output_files/developer-guide/single-document-operations/_index/quick_remove_page/output.pdf)
+{{< /tab >}}
+{{< /tabs >}}
 
 {{< alert style="tip" >}}
 All single-document operations follow the same three-step pattern: **load** with `Merger`, **call the operation method**, then **save** with `merger.save()`.

@@ -34,6 +34,7 @@ All constructors support the Python context manager protocol (`with Merger(...) 
 - [Load from local disk]({{< ref "merger/python-net/developer-guide/loading-documents/load-from-local-disk.md" >}}) — open a document stored on the filesystem by passing a file path to the `Merger` constructor.
 - [Load from stream]({{< ref "merger/python-net/developer-guide/loading-documents/load-from-stream.md" >}}) — pass any binary readable stream (e.g. an open file handle) directly to `Merger`.
 - [Load password-protected document]({{< ref "merger/python-net/developer-guide/loading-documents/load-password-protected.md" >}}) — supply the document password via `LoadOptions` to open encrypted files.
+- [Skip loading of external resources]({{< ref "merger/python-net/developer-guide/loading-documents/skip-external-resources.md" >}}) — external resources are denied by default; allow trusted locations with `whitelisted_resources`, or decide per resource with a handler.
 
 ## See also
 

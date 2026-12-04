@@ -47,16 +47,39 @@ PPSX, Power Point Slide Show, file are created using Microsoft PowerPoint 2007 a
 * Add another PPSX file to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method. Repeat this step for other PPSX documents you want to merge.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged PPSX file as parameter.
 
+{{< tabs "merge-ppsx-files" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source PPSX file
-using (Merger merger = new Merger(@"c:\sample1.ppsx"))
+using (Merger merger = new Merger("sample1.ppsx"))
 {
     // Add another PPSX file to merge
-    merger.Join(@"c:\sample2.ppsx");
+    merger.Join("sample2.ppsx");
     // Merge PPSX files and save result
-    merger.Save(@"c:\merged.ppsx");
+    merger.Save("./merged.ppsx");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.ppsx" >}}
+{{< tab-text >}}
+`sample1.ppsx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/powerpoint/sample1.ppsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.ppsx" >}}
+{{< tab-text >}}
+`sample2.ppsx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/powerpoint/sample2.ppsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.ppsx" >}}  
+```text
+Binary file (PPSX, 348 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/powerpoint/MergePpsxFiles/merged.ppsx)
+{{< /tab >}}
+{{< /tabs >}}
 
 NOTE: You may merge other Presentation formats like PPTX, PPT and PPS in the same way as shown above. For this provide files by specifying their names with extension.
 

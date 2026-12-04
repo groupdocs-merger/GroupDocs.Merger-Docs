@@ -50,7 +50,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.pdf" >}}  
 ```text
-Binary file (PDF, 87 KB)
+Binary file (PDF, 206 KB)
 ```
 [Download full output](/merger/python-net/_output_files/developer-guide/security-operations/update-document-password/update_document_password/output.pdf)
 {{< /tab >}}

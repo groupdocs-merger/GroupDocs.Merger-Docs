@@ -1,0 +1,29 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath}
+\title{Cold store heat load}
+\author{North Pier engineering, Harbor Lane Provisions}
+\date{20 November 2026}
+\begin{document}
+\maketitle
+
+\section{Heat through the walls and roof}
+Chamber 1 is 24\,m long, 18\,m wide and 11\,m high, and is held at $-24\,^{\circ}$C. Its insulated panels
+have a heat transfer coefficient $U = 0.15$\,W/m$^2$K, and the hall around it averages $+12\,^{\circ}$C.
+The heat that passes through the walls and roof is
+\begin{equation}
+  Q_t = U A \, (T_o - T_i),
+\end{equation}
+which for the chamber's 1,692\,m$^2$ of wall and roof gives 9.1\,kW.
+
+\section{Door openings and product}
+Each opening of the door lets in warm air; with the air curtain, the exchange averages
+$\dot{V} = 0.12$\,m$^3$/s over a shift, so
+\begin{equation}
+  Q_a = \dot{V} \rho \, c_p \, (T_o - T_i) = 5.3\ \text{kW}.
+\end{equation}
+Product arrives at $-18\,^{\circ}$C and is pulled down to $-24\,^{\circ}$C within 24 hours:
+\begin{equation}
+  Q_p = \frac{m \, c_p \, \Delta T}{t} = 2.4\ \text{kW}
+\end{equation}
+for 40 tonnes a day. With a 25\% margin the plant must remove 21\,kW; it is rated at 32\,kW.
+\end{document}

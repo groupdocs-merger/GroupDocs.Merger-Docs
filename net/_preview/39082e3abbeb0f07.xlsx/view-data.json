@@ -1,0 +1,30 @@
+{
+  "file": "merger/net/_preview/39082e3abbeb0f07.xlsx",
+  "fileName": "document4.xlsx",
+  "fileType": "xlsx",
+  "canPrint": false,
+  "searchTerm": null,
+  "pages": [
+    {
+      "number": 1,
+      "width": 1122,
+      "height": 793,
+      "pageUrl": "/merger/net/_preview/39082e3abbeb0f07.xlsx/page-1.png",
+      "thumbUrl": "/merger/net/_preview/39082e3abbeb0f07.xlsx/page-1.png"
+    },
+    {
+      "number": 2,
+      "width": 793,
+      "height": 1122,
+      "pageUrl": "/merger/net/_preview/39082e3abbeb0f07.xlsx/page-2.png",
+      "thumbUrl": "/merger/net/_preview/39082e3abbeb0f07.xlsx/page-2.png"
+    },
+    {
+      "number": 3,
+      "width": 793,
+      "height": 1122,
+      "pageUrl": "/merger/net/_preview/39082e3abbeb0f07.xlsx/page-3.png",
+      "thumbUrl": "/merger/net/_preview/39082e3abbeb0f07.xlsx/page-3.png"
+    }
+  ]
+}

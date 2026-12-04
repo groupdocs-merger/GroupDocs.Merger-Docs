@@ -51,12 +51,12 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "split-document-outputs.zip" >}}  
 ```text
-page_1.pdf (84 KB)
-page_2.pdf (84 KB)
-page_3.pdf (84 KB)
-part_0.pdf (84 KB)
-part_1.pdf (167 KB)
-part_2.pdf (168 KB)
+page_1.pdf (310 KB)
+page_2.pdf (207 KB)
+page_3.pdf (208 KB)
+part_0.pdf (310 KB)
+part_1.pdf (209 KB)
+part_2.pdf (210 KB)
 ```
 [Download full output](/merger/python-net/_output_files/developer-guide/single-document-operations/split-document/split_document/split-document-outputs.zip)
 {{< /tab >}}

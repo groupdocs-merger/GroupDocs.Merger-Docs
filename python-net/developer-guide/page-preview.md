@@ -11,11 +11,11 @@ hideChildren: False
 toc: True
 ---
 
-[**GroupDocs.Merger for Python via .NET**](https://products.groupdocs.com/merger/python-net) can rasterize document pages to image files — PNG, JPEG, or BMP — using the `generate_preview()` method. You supply a callback function that receives the 1-based page number and returns an open writable file stream; the library renders each requested page and writes the result into that stream.
+[**GroupDocs.Merger for Python via .NET**](https://products.groupdocs.com/merger/python-net) can rasterize document pages to image files — PNG, JPEG, or BMP — using the `generate_preview()` method. You supply a callback function that receives the 1-based page number and returns a writable stream, a file opened for writing or an `io.BytesIO`; the library renders each requested page, writes the result into that stream and closes it.
 
 ## Steps to generate page previews
 
-1. Define a `create_page_stream` callback that accepts a page number and returns an open binary file object (e.g. `open(path, "wb")`).
+1. Define a `create_page_stream` callback that accepts a page number and returns a writable binary stream (`open(path, "wb")`, or an `io.BytesIO`).
 2. Create a `PreviewOptions` instance, passing the callback, the desired `PreviewMode`, and a list of page numbers to render.
 3. Instantiate the `Merger` class with the source document path.
 4. Call `merger.generate_preview()` with the `PreviewOptions` object.
@@ -27,9 +27,9 @@ from groupdocs.merger import Merger
 from groupdocs.merger.domain.options import PreviewOptions, PreviewMode
 
 def generate_page_previews():
-    # Callback: called once per requested page; must return a writable FILE stream
+    # Callback: called once per requested page; returns a writable stream
     def create_page_stream(page_number):
-        # Open a file for writing — do NOT return BytesIO here
+        # Open a file for writing (an io.BytesIO works too)
         return open(f"./page-{page_number}.png", "wb")
 
     # Load the source document
@@ -50,23 +50,21 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "generate-page-previews-outputs.zip" >}}  
 ```text
-page-1.png (46 KB)
-page-2.png (46 KB)
+page-1.png (1897 KB)
+page-2.png (209 KB)
 ```
 [Download full output](/merger/python-net/_output_files/developer-guide/page-preview/generate_page_previews/generate-page-previews-outputs.zip)
 {{< /tab >}}
 {{< /tabs >}}
 
 {{< alert style="info" >}}
-**The callback must return a file/path stream, not `BytesIO`.**
-A `BytesIO` object returned from the `create_page_stream` callback will come back empty — the .NET bridge does not write back into callback-provided in-memory streams. Always use `open(path, "wb")` or another operating-system file stream.
-
-**Linux / macOS:** page rasterization requires **libgdiplus** (GDI+). Install it with `apt-get install libgdiplus` (Debian/Ubuntu) or `brew install mono-libgdiplus` (macOS/Homebrew) before calling `generate_preview()`.
+**The callback can return a file or an `io.BytesIO`.**
+The library closes each page's stream once the page is written: a file is then complete on disk, and a `BytesIO` holds the image. To handle each page as soon as it is ready, pass a release callback too, `PreviewOptions(create_page_stream, release_page_stream, PreviewMode.PNG, [1, 2])`: it is called as `release_page_stream(page_number, stream)` with the object `create_page_stream` returned.
 {{< /alert >}}
 
 ### Explanation
 
-- **Stream Callback**: `create_page_stream(page_number)` is invoked once for every page in the requested list. It must open and return a writable binary file handle. The library writes the rendered image data into that handle.
+- **Stream Callback**: `create_page_stream(page_number)` is invoked once for every page in the requested list. It returns a writable binary stream, a file handle or an `io.BytesIO`. The library writes the rendered image data into that stream and closes it.
 - **PreviewOptions**: The constructor accepts three arguments: the stream callback, a `PreviewMode` enum value (`PNG`, `JPEG`, or `BMP`), and a list of 1-based page numbers to render. Omit the page list to render all pages.
 - **Load Document**: The `Merger` context manager opens the source document and releases all resources when the `with` block exits.
 - **Generate**: `merger.generate_preview(preview_options)` rasterizes each requested page and writes the image into the corresponding stream returned by the callback.

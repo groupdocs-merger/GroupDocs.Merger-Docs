@@ -26,6 +26,8 @@ The core capability is combining multiple documents into one. You can merge enti
 - Merge whole documents — see [Merge Files]({{< ref "merger/python-net/developer-guide/merge" >}}).
 - Merge specific pages from each source — see [Merge PDF]({{< ref "merger/python-net/developer-guide/merge/pdf.md" >}}) or any per-format merge page.
 - Word-specific options (`WordJoinOptions`) and PDF-specific options (`PdfJoinOptions`) are documented per format in [Merge Files]({{< ref "merger/python-net/developer-guide/merge" >}}).
+- Append the rows of several spreadsheets to one worksheet (`SpreadsheetJoinOptions`) — see [Merge Excel]({{< ref "merger/python-net/developer-guide/merge/excel.md" >}}).
+- Build a document from chosen pages of several documents, in any order (`PageBuilder`) — see [Merge pages in an arbitrary order]({{< ref "merger/python-net/developer-guide/merge/merge-pages-in-arbitrary-order.md" >}}).
 
 ## Split
 
@@ -80,6 +82,10 @@ Read metadata from a document without modifying it — file type, page count, pa
 - Read document metadata — see [Get Document Information]({{< ref "merger/python-net/developer-guide/get-document-information.md" >}}).
 - List all supported formats at runtime — see [Get Supported File Types]({{< ref "merger/python-net/developer-guide/get-supported-file-types.md" >}}).
 
+## Import Documents
+
+Embed a whole file into another document: as an OLE object in a Word processing document, a spreadsheet, a presentation or a Visio diagram, or as an attachment of a PDF document. See [Import Documents]({{< ref "merger/python-net/developer-guide/import-documents/_index.md" >}}).
+
 ## Page Preview
 
 Generate raster image previews (PNG, JPEG, or BMP) of individual document pages. Previews are useful for displaying document thumbnails in a UI, validating page content before merging, or feeding page images into a vision model.
@@ -93,6 +99,7 @@ GroupDocs.Merger accepts documents from local disk, binary streams (file handles
 - Load from local disk — see [Load from Local Disk]({{< ref "merger/python-net/developer-guide/loading-documents/load-from-local-disk.md" >}}).
 - Load from a stream — see [Load from Stream]({{< ref "merger/python-net/developer-guide/loading-documents/load-from-stream.md" >}}).
 - Load a password-protected file — see [Load Password Protected Document]({{< ref "merger/python-net/developer-guide/loading-documents/load-password-protected.md" >}}).
+- Control external resources: they are denied by default, and you can allow trusted locations or decide per resource — see [Skip Loading of External Resources]({{< ref "merger/python-net/developer-guide/loading-documents/skip-external-resources.md" >}}).
 
 ## AI / LLM Integration
 

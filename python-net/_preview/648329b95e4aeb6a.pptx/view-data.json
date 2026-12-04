@@ -1,0 +1,30 @@
+{
+  "file": "merger/python-net/_preview/648329b95e4aeb6a.pptx",
+  "fileName": "input2.pptx",
+  "fileType": "pptx",
+  "canPrint": false,
+  "searchTerm": null,
+  "pages": [
+    {
+      "number": 1,
+      "width": 1920,
+      "height": 1080,
+      "pageUrl": "/merger/python-net/_preview/648329b95e4aeb6a.pptx/page-1.jpg",
+      "thumbUrl": "/merger/python-net/_preview/648329b95e4aeb6a.pptx/page-1.jpg"
+    },
+    {
+      "number": 2,
+      "width": 1920,
+      "height": 1080,
+      "pageUrl": "/merger/python-net/_preview/648329b95e4aeb6a.pptx/page-2.png",
+      "thumbUrl": "/merger/python-net/_preview/648329b95e4aeb6a.pptx/page-2.png"
+    },
+    {
+      "number": 3,
+      "width": 1920,
+      "height": 1080,
+      "pageUrl": "/merger/python-net/_preview/648329b95e4aeb6a.pptx/page-3.png",
+      "thumbUrl": "/merger/python-net/_preview/648329b95e4aeb6a.pptx/page-3.png"
+    }
+  ]
+}

@@ -75,7 +75,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.docx" >}}  
 ```text
-Binary file (DOCX, 8 KB)
+Binary file (DOCX, 12 KB)
 ```
 [Download full output](/merger/python-net/_output_files/developer-guide/merge/word/merge_word_documents/output.docx)
 {{< /tab >}}
@@ -124,7 +124,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.docx" >}}  
 ```text
-Binary file (DOCX, 8 KB)
+Binary file (DOCX, 12 KB)
 ```
 [Download full output](/merger/python-net/_output_files/developer-guide/merge/word/merge_word_documents_continuous/output.docx)
 {{< /tab >}}
@@ -142,7 +142,7 @@ GroupDocs.Merger for Python via .NET provides an online [**Word Merger App**](ht
 ## API reference
 
 - [`Merger`](https://reference.groupdocs.com/merger/python-net/groupdocs.merger/merger/) — main class; `join`, `save` methods.
-- [`WordJoinOptions`](https://reference.groupdocs.com/merger/python-net/groupdocs.merger.domain.options/wordjoiptions/) — Word-specific join settings.
+- [`WordJoinOptions`](https://reference.groupdocs.com/merger/python-net/groupdocs.merger.domain.options/wordjoinoptions/) — Word-specific join settings.
 - [`WordJoinMode`](https://reference.groupdocs.com/merger/python-net/groupdocs.merger.domain.options/wordjoinmode/) — enum: `CONTINUOUS`, and others.
 
 ## See also

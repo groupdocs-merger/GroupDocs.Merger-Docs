@@ -1,0 +1,4 @@
+/* The order portal's stylesheet. */
+body { font-family: Arial, Helvetica, sans-serif; color: #23303D; background: #F5F7F8; margin: 0 auto; max-width: 760px; padding: 24px; }
+h1 { color: #1F3A5F; border-bottom: 4px solid #2E8B7A; padding-bottom: 8px; }
+img { display: block; max-width: 100%; height: auto; }

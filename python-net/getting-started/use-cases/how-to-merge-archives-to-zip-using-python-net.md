@@ -41,23 +41,51 @@ structuredData:
 
 A file with .zip extension is an archive that can hold one or more files or directories. The archive can have compression applied to the included files in order to reduce the ZIP file size. ZIP file format was made public back in February 1989 by Phil Katz for achieving archiving of files and folders. The format was made part of PKZIP utility, created by PKWARE, Inc. Right after the availability of available specifications, many companies made ZIP file format part of their software utilities including Microsoft (since Windows 7), Apple (Mac OS X ) and many others.
 
-
 ### How to merge archives to ZIP file
 
-The following example demonstrates how to merge archives to ZIP file with several lines of Python via .NET code:
+The following example demonstrates how to merge archives to ZIP file with a few lines of Python code:
 
-* Create an instance of [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/) class and pass source archive file path as a constructor parameter. You may specify absolute or relative file path as per your requirements.
-* Add another archive file to merge with [join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join/#join) method. Repeat this step for other archive documents you want to merge.
-* Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/) class [save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged archive file as parameter.
+* Create an instance of [Merger](https://reference.groupdocs.com/merger/python-net/groupdocs.merger/merger/) class and pass source archive file path as a constructor parameter. You may specify absolute or relative file path as per your requirements.
+* Add another archive file to merge with [join](https://reference.groupdocs.com/merger/python-net/groupdocs.merger/merger/join/) method. Repeat this step for other archive documents you want to merge.
+* Call [Merger](https://reference.groupdocs.com/merger/python-net/groupdocs.merger/merger/) class [save](https://reference.groupdocs.com/merger/python-net/groupdocs.merger/merger/save/) method and specify the filename for the merged archive file as parameter.
 
+{{< tabs "merge-archives-to-zip" >}}
+{{< tab "merge_archives_to_zip.py" >}}
 ```python
 from groupdocs.merger import Merger
 
-with Merger("./sample1.zip") as merger:
-    merger.join("./sample2.zip")
-    merger.join("./sample3.zip")
-    merger.save("./merged.zip")
+def merge_archives_to_zip():
+    with Merger("./sample1.zip") as merger:
+        merger.join("./sample2.zip")
+        merger.join("./sample3.zip")
+        merger.save("./merged.zip")
+
+if __name__ == "__main__":
+    merge_archives_to_zip()
 ```
+{{< /tab >}}
+{{< tab "sample1.zip" >}}
+{{< tab-text >}}
+`sample1.zip` is a sample file used in this example. Click [here](/merger/python-net/_sample_files/getting-started/use-cases/how-to-merge-archives-to-zip-using-python-net/sample1.zip) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.zip" >}}
+{{< tab-text >}}
+`sample2.zip` is a sample file used in this example. Click [here](/merger/python-net/_sample_files/getting-started/use-cases/how-to-merge-archives-to-zip-using-python-net/sample2.zip) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample3.zip" >}}
+{{< tab-text >}}
+`sample3.zip` is a sample file used in this example. Click [here](/merger/python-net/_sample_files/getting-started/use-cases/how-to-merge-archives-to-zip-using-python-net/sample3.zip) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.zip" >}}  
+```text
+Binary file (ZIP, 1.8 MB)
+```
+[Download full output](/merger/python-net/_output_files/getting-started/use-cases/how-to-merge-archives-to-zip-using-python-net/merge_archives_to_zip/merged.zip)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Code Examples
 

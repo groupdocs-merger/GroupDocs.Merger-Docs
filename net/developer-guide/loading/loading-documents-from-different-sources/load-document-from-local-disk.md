@@ -11,10 +11,33 @@ hideChildren: False
 When the source document is located on the local disk **[GroupDocs.Merger](https://products.groupdocs.com/merger/net)** allows you to load it via [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class constructor specifying absolute or relative path to it.  
 The following code snippet shows how to load documents from local disk.
 
+{{< tabs "load-document-from-local-disk" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.docx";
+using System;
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Result;
+// ...
+
+string filePath = "sample.docx";
 using (Merger merger = new Merger(filePath))
 {
-	Console.WriteLine($"Document loaded from local disk successfully.");
+    IDocumentInfo info = merger.GetDocumentInfo();
+    Console.WriteLine($"Format: {info.Type.FileFormat}");
+    Console.WriteLine($"Pages: {info.PageCount}");
 }
 ```
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/loading/loading-documents-from-different-sources/load-document-from-local-disk/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "load-document-from-local-disk.txt" >}}  
+```text
+Format: Microsoft Word Open XML Document
+Pages: 2
+```
+[Download full output](/merger/net/_output_files/developer-guide/loading/loading-documents-from-different-sources/load-document-from-local-disk/LoadDocumentFromLocalDisk/load-document-from-local-disk.txt)
+{{< /tab >}}
+{{< /tabs >}}

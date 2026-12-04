@@ -18,9 +18,15 @@ Here are the steps to change page rotation:
 
 The following code sample demonstrates how to change page rotation:
 
+{{< tabs "rotate-pages" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.pdf";
-string filePathOut = @"c:\output\result.pdf";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.pdf";
+string filePathOut = "./result.pdf";
 
 RotateOptions rotateOptions = new RotateOptions(RotateMode.Rotate180, new int[] { 2, 3, 6 });
 
@@ -30,6 +36,19 @@ using (Merger merger = new Merger(filePath))
     merger.Save(filePathOut);
 }
 ```
+{{< /tab >}}
+{{< tab "sample.pdf" >}}
+{{< tab-text >}}
+`sample.pdf` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/rotate-pages/sample.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.pdf" >}}  
+```text
+Binary file (PDF, 323 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/rotate-pages/RotatePages/result.pdf)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Rotate all pages
 
@@ -37,9 +56,15 @@ When no page numbers are specified, every page of the document is rotated.
 
 The following code sample demonstrates how to rotate all document pages:
 
+{{< tabs "rotate-all-pages" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.pdf";
-string filePathOut = @"c:\output\result.pdf";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.pdf";
+string filePathOut = "./result.pdf";
 
 RotateOptions rotateOptions = new RotateOptions(RotateMode.Rotate90);
 
@@ -49,3 +74,16 @@ using (Merger merger = new Merger(filePath))
     merger.Save(filePathOut);
 }
 ```
+{{< /tab >}}
+{{< tab "sample.pdf" >}}
+{{< tab-text >}}
+`sample.pdf` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/rotate-pages/sample.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.pdf" >}}  
+```text
+Binary file (PDF, 328 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/rotate-pages/RotateAllPages/result.pdf)
+{{< /tab >}}
+{{< /tabs >}}

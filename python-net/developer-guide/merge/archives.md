@@ -72,7 +72,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.zip" >}}  
 ```text
-Binary file (ZIP, 1 KB)
+Binary file (ZIP, 1.2 MB)
 ```
 [Download full output](/merger/python-net/_output_files/developer-guide/merge/archives/merge_archive_documents/output.zip)
 {{< /tab >}}

@@ -18,14 +18,33 @@ This can be done by following the steps below:
 
 The following code sample demonstrates on how to move page to a new position:
 
+{{< tabs "move-page" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
 int pageNumber = 6;
 int newPageNumber = 1;
 MoveOptions moveOptions = new MoveOptions(pageNumber, newPageNumber);
 
-using (Merger merger = new Merger(@"c:\sample.xlsx"))
+using (Merger merger = new Merger("sample.xlsx"))
 {
     merger.MovePage(moveOptions);
-    merger.Save(@"c:\result.xlsx");
+    merger.Save("./result.xlsx");
 }
 ```
+{{< /tab >}}
+{{< tab "sample.xlsx" >}}
+{{< tab-text >}}
+`sample.xlsx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/move-page/sample.xlsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.xlsx" >}}  
+```text
+Binary file (XLSX, 17 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/move-page/MovePage/result.xlsx)
+{{< /tab >}}
+{{< /tabs >}}

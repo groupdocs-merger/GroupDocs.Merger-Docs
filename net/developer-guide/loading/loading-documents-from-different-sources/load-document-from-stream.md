@@ -15,12 +15,36 @@ The following are the steps to be followed:
 
 Following code snippet describes this case.
 
+{{< tabs "load-document-from-stream" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Stream stream = File.OpenRead(@"c:\sample.docx"))
+using System;
+using System.IO;
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Result;
+// ...
+
+using (Stream stream = File.OpenRead("sample.docx"))
 {
-	using (Merger merger = new Merger(stream))
+    using (Merger merger = new Merger(stream))
     {
-    	Console.WriteLine($"Document loaded from stream successfully.");
-	}
+        IDocumentInfo info = merger.GetDocumentInfo();
+        Console.WriteLine($"Format: {info.Type.FileFormat}");
+        Console.WriteLine($"Pages: {info.PageCount}");
+    }
 }
 ```
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/loading/loading-documents-from-different-sources/load-document-from-stream/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "load-document-from-stream.txt" >}}  
+```text
+Format: Microsoft Word Open XML Document
+Pages: 2
+```
+[Download full output](/merger/net/_output_files/developer-guide/loading/loading-documents-from-different-sources/load-document-from-stream/LoadDocumentFromStream/load-document-from-stream.txt)
+{{< /tab >}}
+{{< /tabs >}}

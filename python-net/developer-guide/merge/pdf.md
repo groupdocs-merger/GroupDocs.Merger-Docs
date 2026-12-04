@@ -72,7 +72,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.pdf" >}}  
 ```text
-Binary file (PDF, 252 KB)
+Binary file (PDF, 602 KB)
 ```
 [Download full output](/merger/python-net/_output_files/developer-guide/merge/pdf/merge_pdf_documents/output.pdf)
 {{< /tab >}}
@@ -121,7 +121,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.pdf" >}}  
 ```text
-Binary file (PDF, 252 KB)
+Binary file (PDF, 602 KB)
 ```
 [Download full output](/merger/python-net/_output_files/developer-guide/merge/pdf/merge_pdf_with_bookmarks/output.pdf)
 {{< /tab >}}
@@ -145,7 +145,7 @@ GroupDocs.Merger for Python via .NET provides an online [**PDF Merger App**](htt
 ## API reference
 
 - [`Merger`](https://reference.groupdocs.com/merger/python-net/groupdocs.merger/merger/) — main class; `join`, `save` methods.
-- [`PdfJoinOptions`](https://reference.groupdocs.com/merger/python-net/groupdocs.merger.domain.options/pdfjoiptions/) — PDF-specific join settings.
+- [`PdfJoinOptions`](https://reference.groupdocs.com/merger/python-net/groupdocs.merger.domain.options/pdfjoinoptions/) — PDF-specific join settings.
 
 ## See also
 

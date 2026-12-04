@@ -55,51 +55,88 @@ The following example demonstrates how to merge TIF files with several lines of
 * Add another TIF file to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method. Repeat this step for other TIF documents you want to merge.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged TIF file as parameter.
 
+{{< tabs "merge-tif-files" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source TIF file
-using (Merger merger = new Merger(@"c:\sample1.tif"))
+using (Merger merger = new Merger("sample1.tif"))
 {
     // Add another TIF file to merge
-    merger.Join(@"c:\sample2.tif");
+    merger.Join("sample2.tif");
     // Merge TIF files and save result
-    merger.Save(@"c:\merged.tif");
+    merger.Save("./merged.tif");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.tif" >}}
+{{< tab-text >}}
+`sample1.tif` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-tif-images-using-csharp/sample1.tif) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.tif" >}}
+{{< tab-text >}}
+`sample2.tif` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-tif-images-using-csharp/sample2.tif) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.tif" >}}  
+```text
+Binary file (TIF, 202 KB)
+```
+[Download full output](/merger/net/_output_files/getting-started/use-cases/how-to-merge-tif-images-using-csharp/MergeTifFiles/merged.tif)
+{{< /tab >}}
+{{< /tabs >}}
 
 NOTE: You may merge other TIF formats like TIFF in the same way as shown above. For this provide files by specifying their names with extension.
 
 ### How to merge TIF files page by page
 
-A TIF file can contain several pages (frames). When you join TIF files without [ImageJoinOptions](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.options/imagejoinoptions), their pages are appended one after another into a multi-page TIF:
-
-```csharp
-// Load the source TIF file
-using (Merger merger = new Merger(@"c:\sample1.tif"))
-{
-    // Append all pages of another TIF file
-    merger.Join(@"c:\sample2.tif");
-    // Save the multi-page result
-    merger.Save(@"c:\merged.tif");
-}
-```
+A TIF file can contain several pages (frames). When you join TIF files without [ImageJoinOptions](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.options/imagejoinoptions), their pages are appended one after another into a multi-page TIF, as in the example above.
 
 To choose which pages to keep and in which order, use [PageBuilder](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.builders/pagebuilder/). Pages can be taken from any of the files, including the first one. The document is identified by its index (starting from 0) and the page by its number (starting from 1):
 
+{{< tabs "merge-tif-pages-in-order" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Merger merger = new Merger(@"c:\sample1.tif"))
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Builders;
+// ...
+
+using (Merger merger = new Merger("sample1.tif"))
 {
-    merger.Join(@"c:\sample2.tif");
+    merger.Join("sample2.tif");
 
     PageBuilder pageBuilder = merger.CreatePageBuilder();
     // Page 3 of the first file, page 2 of the second file, then page 1 of the first file
-    pageBuilder.AddPage(pageBuilder.Documents[0].Index, 3);
-    pageBuilder.AddPage(pageBuilder.Documents[1].Index, 2);
-    pageBuilder.AddPage(pageBuilder.Documents[0].Index, 1);
+    // AddPage takes the document's index (0 is the document the Merger opened, 1 the first one joined) and the page number
+    pageBuilder.AddPage(0, 3);
+    pageBuilder.AddPage(1, 2);
+    pageBuilder.AddPage(0, 1);
 
     merger.ApplyPageBuilder(pageBuilder);
-    merger.Save(@"c:\merged.tif");
+    merger.Save("./merged.tif");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.tif" >}}
+{{< tab-text >}}
+`sample1.tif` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-tif-images-using-csharp/sample1.tif) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.tif" >}}
+{{< tab-text >}}
+`sample2.tif` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-tif-images-using-csharp/sample2.tif) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.tif" >}}  
+```text
+Binary file (TIF, 142 KB)
+```
+[Download full output](/merger/net/_output_files/getting-started/use-cases/how-to-merge-tif-images-using-csharp/MergeTifPagesInOrder/merged.tif)
+{{< /tab >}}
+{{< /tabs >}}
 
 {{< alert style="warning" >}}
 `PageBuilder` is not available after a join with `ImageJoinOptions`: the images are then composed into one layout rather than a page sequence, so `CreatePageBuilder` and `ApplyPageBuilder` throw `GroupDocsMergerException`. Join TIF files without `ImageJoinOptions` to compose them page by page.

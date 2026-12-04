@@ -19,9 +19,15 @@ Here are the steps on how to split text file as described:
 
 The following code sample demonstrates how to split text file to two one-page documents with 3rd, 6th lines from source file:
 
+{{< tabs "split-text-file-by-line-numbers" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.txt";
-string filePathOut = @"c:\output\line_{0}.{1}";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.txt";
+string filePathOut = "./line_{0}.{1}";
 
 TextSplitOptions splitOptions = new TextSplitOptions(filePathOut, new int[] { 3, 6 });
 
@@ -30,6 +36,20 @@ using (Merger merger = new Merger(filePath))
     merger.Split(splitOptions);
 }
 ```
+{{< /tab >}}
+{{< tab "sample.txt" >}}
+{{< tab-text >}}
+`sample.txt` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/split-text-file/sample.txt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "split-text-file-by-line-numbers.zip" >}}  
+```text
+line_0.txt (83 bytes)
+line_1.txt (99 bytes)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/split-text-file/SplitTextFileByLineNumbers/split-text-file-by-line-numbers.zip)
+{{< /tab >}}
+{{< /tabs >}}
 
 This code snippet will produce:
 
@@ -42,9 +62,15 @@ This code snippet will produce:
 
 The following code sample demonstrates how to split text file to several multi-line files starting from 3rd and ending at 6th line numbers:
 
+{{< tabs "split-text-file-into-intervals" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.txt";
-string filePathOut = @"c:\output\text_{0}.{1}";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.txt";
+string filePathOut = "./text_{0}.{1}";
 
 TextSplitOptions splitOptions = new TextSplitOptions(filePathOut, TextSplitMode.Interval, new int[] { 3, 6 });
 
@@ -53,6 +79,21 @@ using (Merger merger = new Merger(filePath))
     merger.Split(splitOptions);
 }
 ```
+{{< /tab >}}
+{{< tab "sample.txt" >}}
+{{< tab-text >}}
+`sample.txt` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/split-text-file/sample.txt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "split-text-file-into-intervals.zip" >}}  
+```text
+text_0.txt (156 bytes)
+text_1.txt (245 bytes)
+text_2.txt (101 bytes)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/split-text-file/SplitTextFileIntoIntervals/split-text-file-into-intervals.zip)
+{{< /tab >}}
+{{< /tabs >}}
 
 This code snippet will produce:
 

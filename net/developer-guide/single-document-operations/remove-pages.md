@@ -23,9 +23,15 @@ Specify at least one page number. Calling `RemovePages` without page numbers (fo
 
 The following code sample demonstrates how to remove document pages:
 
+{{< tabs "remove-pages" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.one";
-string filePathOut = @"c:\output\result.one";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.one";
+string filePathOut = "./result.one";
 
 RemoveOptions removeOptions = new RemoveOptions(new int[] { 3, 5 });
 
@@ -34,5 +40,17 @@ using (Merger merger = new Merger(filePath))
     merger.RemovePages(removeOptions);
     merger.Save(filePathOut);
 }
-
 ```
+{{< /tab >}}
+{{< tab "sample.one" >}}
+{{< tab-text >}}
+`sample.one` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/single-document-operations/remove-pages/sample.one) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.one" >}}  
+```text
+Binary file (ONE, 17 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/single-document-operations/remove-pages/RemovePages/result.one)
+{{< /tab >}}
+{{< /tabs >}}

@@ -63,22 +63,51 @@ The following example demonstrates how to merge images to JPEG file with severa
 * Add another image file to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method and pass instance of [ImageJoinOptions](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.options/imagejoinoptions) class as a method parameter. Repeat this step for other image documents you want to merge.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged image file as parameter.
 
+{{< tabs "merge-images-to-jpeg" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
 // Load the source image file
-using (Merger merger = new Merger(@"c:\sample1.jpeg"))
+using (Merger merger = new Merger("sample1.jpeg"))
 {
     // Define image join options with horizontal join mode
     ImageJoinOptions joinOptions = new ImageJoinOptions(ImageJoinMode.Horizontal);
     // Add another image file to merge
-    merger.Join(@"c:\sample2.png", joinOptions);
+    merger.Join("sample2.png", joinOptions);
     // Define image join options with vertical join mode
     joinOptions = new ImageJoinOptions(ImageJoinMode.Vertical);
     // Add next image file to merge
-    merger.Join(@"c:\sample3.bmp", joinOptions);
+    merger.Join("sample3.bmp", joinOptions);
     // Merge image files and save result
-    merger.Save(@"c:\merged.jpeg");
+    merger.Save("./merged.jpeg");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.jpeg" >}}
+{{< tab-text >}}
+`sample1.jpeg` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-images-to-jpeg-using-csharp/sample1.jpeg) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.png" >}}
+{{< tab-text >}}
+`sample2.png` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-images-to-jpeg-using-csharp/sample2.png) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample3.bmp" >}}
+{{< tab-text >}}
+`sample3.bmp` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-images-to-jpeg-using-csharp/sample3.bmp) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.jpeg" >}}  
+```text
+Binary file (JPEG, 114 KB)
+```
+[Download full output](/merger/net/_output_files/getting-started/use-cases/how-to-merge-images-to-jpeg-using-csharp/MergeImagesToJpeg/merged.jpeg)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Result merged JPEG image
 

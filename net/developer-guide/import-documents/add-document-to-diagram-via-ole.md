@@ -24,10 +24,16 @@ Here are the steps for it:
 
 The following code sample demonstrates how to add other single document as embedded document to Diagram page:
 
+{{< tabs "add-document-to-diagram-via-ole" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.vsdx";
-string filePathEmbedded = @"c:\embedded.pptx";
-string filePathOut = @"c:\output\result.vsdx";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.vsdx";
+string filePathEmbedded = "embedded.pptx";
+string filePathOut = "./result.vsdx";
 
 int pageNumber = 2;
 OleDiagramOptions oleDiagramOptions = new OleDiagramOptions(filePathEmbedded, pageNumber);
@@ -41,5 +47,22 @@ using (Merger merger = new Merger(filePath))
     merger.ImportDocument(oleDiagramOptions);
     merger.Save(filePathOut);
 }
-
 ```
+{{< /tab >}}
+{{< tab "sample.vsdx" >}}
+{{< tab-text >}}
+`sample.vsdx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/import-documents/add-document-to-diagram-via-ole/sample.vsdx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "embedded.pptx" >}}
+{{< tab-text >}}
+`embedded.pptx` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/import-documents/add-document-to-diagram-via-ole/embedded.pptx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.vsdx" >}}  
+```text
+Binary file (VSDX, 464 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/import-documents/add-document-to-diagram-via-ole/AddDocumentToDiagramViaOle/result.vsdx)
+{{< /tab >}}
+{{< /tabs >}}

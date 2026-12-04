@@ -1,0 +1,23 @@
+{
+  "file": "merger/net/_preview/27da6d263a8f5e79.odt",
+  "fileName": "sample2.odt",
+  "fileType": "odt",
+  "canPrint": false,
+  "searchTerm": null,
+  "pages": [
+    {
+      "number": 1,
+      "width": 595,
+      "height": 841,
+      "pageUrl": "/merger/net/_preview/27da6d263a8f5e79.odt/page-1.png",
+      "thumbUrl": "/merger/net/_preview/27da6d263a8f5e79.odt/page-1.png"
+    },
+    {
+      "number": 2,
+      "width": 595,
+      "height": 841,
+      "pageUrl": "/merger/net/_preview/27da6d263a8f5e79.odt/page-2.png",
+      "thumbUrl": "/merger/net/_preview/27da6d263a8f5e79.odt/page-2.png"
+    }
+  ]
+}

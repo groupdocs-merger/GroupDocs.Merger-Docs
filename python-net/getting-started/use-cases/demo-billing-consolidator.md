@@ -17,23 +17,23 @@ draft: false
 [billing-consolidator-demo-using-groupdocs-merger-python](https://github.com/groupdocs-merger/billing-consolidator-demo-using-groupdocs-merger-python)
 {{< /alert >}}
 
-Billing Consolidator Demo is a GroupDocs.Merger capability for Python via .NET that consolidates multiple billing documents—such as invoices, receipts, and service reports—into a single PDF bundle. I built this demo in March 2024 when my finance team needed an automated way to ship a complete billing package without manual copy‑paste. By the end of this guide you will be able to merge PDFs, convert images and Word files on‑the‑fly, handle password‑protected sources, and select specific pages, all with a few lines of Python code.
+Billing Consolidator Demo shows how GroupDocs.Merger for Python via .NET consolidates billing documents (an invoice, a delivery note, a service report, a card receipt, a warranty agreement and the terms of sale) into a single PDF bundle. By the end of this guide you will be able to merge PDFs, join images and Word documents into a PDF, handle password‑protected sources, and select specific pages, all with a few lines of Python code.
 
 ## Overview
 
-This use case demonstrates how to create a unified billing PDF from a primary invoice and a collection of supporting attachments. It is useful whenever a business must deliver a single, self‑contained document to customers—whether for monthly invoicing, contract fulfillment, or regulatory reporting. The tutorial covers four scenarios: basic PDF merging, mixed‑format consolidation, password‑protected handling, and selective‑page merging. By following the steps you will automate what would otherwise be a tedious, error‑prone manual process.
+This use case demonstrates how to create a unified billing PDF from a primary invoice and a collection of supporting attachments. It is useful whenever a business must deliver a single, self‑contained document to customers, whether for monthly invoicing, contract fulfillment, or regulatory reporting. The tutorial covers four scenarios: basic PDF merging, mixed‑format consolidation, password‑protected handling, and selective‑page merging.
 
 ## Prerequisites
 
-- Python 3.8 or newer installed on your development machine.
-- GroupDocs.Merger for Python via .NET (`pip install groupdocs-merger`).
-- A temporary license from the GroupDocs portal (valid until 30 Sept 2024) – see the badge in the repository README.
+- Python 3.5 or newer on Windows, Linux or macOS.
+- GroupDocs.Merger for Python via .NET (`pip install groupdocs-merger-net`).
+- A license. Without one, Merger runs in evaluation mode: a result holds at most three pages and carries an evaluation notice, so the bundles below would lose pages. A temporary license is free for 30 days: see [Licensing]({{< ref "merger/python-net/getting-started/licensing-and-subscription" >}}).
 - Basic familiarity with Python file I/O and context managers.
 
 ## Installation
 
 ```bash
-pip install groupdocs-merger
+pip install groupdocs-merger-net
 ```
 
 If you prefer a virtual environment, run:
@@ -41,16 +41,18 @@ If you prefer a virtual environment, run:
 ```bash
 python -m venv venv
 source venv/bin/activate  # on Windows use `venv\Scripts\activate`
-pip install groupdocs-merger
+pip install groupdocs-merger-net
 ```
 
 ## Repository Structure
+
+The demo repository holds one script with the four scenarios, its sample files and the PDFs it produced:
 
 ```
 Billing Consolidator Demo (Python)/
 │
 ├── billing_consolidator_demo.py   # Main script with all examples
-├── requirements.txt               # Pinpointed dependencies
+├── requirements.txt               # Pinned dependencies
 ├── documents/                     # Sample source files (PDF, JPG, DOCX)
 │   ├── invoice.pdf
 │   ├── invoice-protected.pdf
@@ -68,163 +70,212 @@ Billing Consolidator Demo (Python)/
 
 ## Usage Example
 
-The demo script contains four independent functions. Each function follows a **setup** block (creating the `Merger` instance) and a **core** block (joining files and saving the result). Below we walk through each scenario.
+Each scenario below is a complete script. It reads its files from a `documents/` folder next to the script, opens the lead invoice with `Merger`, joins the attachments, and saves the bundle next to the script.
 
 ### 1. Basic Invoice Consolidation
 
 **When to use:** You have a primary invoice PDF and a set of additional PDFs (e.g., delivery notes, service reports) that need to be bundled.
 
-#### Setup
-
+{{< tabs "billing-basic-consolidation" >}}
+{{< tab "consolidate_invoice_with_pdfs.py" >}}
 ```python
-import groupdocs.merger as gm
+from groupdocs.merger import Merger
 
-invoice = "./documents/invoice.pdf"
-attachments = [
-    "./documents/delivery-note.pdf",
-    "./documents/service-report.pdf"
-]
-output = "./Result/billing-basic.pdf"
+def consolidate_invoice_with_pdfs():
+    invoice = "./documents/invoice.pdf"
+    attachments = [
+        "./documents/delivery-note.pdf",
+        "./documents/service-report.pdf",
+    ]
+    # Open the lead invoice, then append each attachment in order
+    with Merger(invoice) as merger:
+        for path in attachments:
+            merger.join(path)
+        merger.save("./billing-basic.pdf")
+
+if __name__ == "__main__":
+    consolidate_invoice_with_pdfs()
 ```
-
-#### Core Implementation
-
-```python
-with gm.Merger(invoice) as merger:
-    for path in attachments:
-        merger.join(path)
-    merger.save(output)
+{{< /tab >}}
+{{< tab "documents" >}}
+{{< tab-text >}}
+The following sample files are used in this example: [documents/invoice.pdf](/merger/python-net/_sample_files/getting-started/use-cases/demo-billing-consolidator/documents/invoice.pdf), [documents/delivery-note.pdf](/merger/python-net/_sample_files/getting-started/use-cases/demo-billing-consolidator/documents/delivery-note.pdf), [documents/service-report.pdf](/merger/python-net/_sample_files/getting-started/use-cases/demo-billing-consolidator/documents/service-report.pdf)
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "billing-basic.pdf" >}}  
+```text
+Binary file (PDF, 820 KB)
 ```
+[Download full output](/merger/python-net/_output_files/getting-started/use-cases/demo-billing-consolidator/consolidate_invoice_with_pdfs/billing-basic.pdf)
+{{< /tab >}}
+{{< /tabs >}}
 
-**Explanation:** The `Merger` is instantiated with the lead invoice. The `join` method appends each supporting PDF in the order provided. Finally, `save` writes the merged bundle to `billing-basic.pdf`.
+**Explanation:** The `Merger` is instantiated with the lead invoice. The `join` method appends each supporting PDF in the order provided. Finally, `save` writes the merged bundle to `billing-basic.pdf`: the invoice, the two pages of the delivery note and the service report.
 
 ### 2. Mixed‑Format Attachment Consolidation
 
-**When to use:** Your billing packet includes scanned receipts (JPG) and warranty terms (DOCX) alongside PDFs.
+**When to use:** Your billing packet includes a photographed receipt (JPG) and a warranty agreement (DOCX) alongside PDFs.
 
-#### Setup
-
+{{< tabs "billing-mixed-format-consolidation" >}}
+{{< tab "consolidate_mixed_formats.py" >}}
 ```python
-invoice = "./documents/invoice.pdf"
-attachments = [
-    "./documents/receipt.jpg",
-    "./documents/warranty.docx",
-    "./documents/terms.pdf"
-]
-output = "./Result/billing-mixed-format.pdf"
+from groupdocs.merger import Merger
+
+def consolidate_mixed_formats():
+    invoice = "./documents/invoice.pdf"
+    attachments = [
+        "./documents/receipt.jpg",
+        "./documents/warranty.docx",
+        "./documents/terms.pdf",
+    ]
+    with Merger(invoice) as merger:
+        for path in attachments:
+            # The JPG and the DOCX become PDF pages as they are joined
+            merger.join(path)
+        merger.save("./billing-mixed-format.pdf")
+
+if __name__ == "__main__":
+    consolidate_mixed_formats()
 ```
-
-#### Core Implementation
-
-```python
-with gm.Merger(invoice) as merger:
-    for path in attachments:
-        merger.join(path)  # Merger auto‑converts JPG and DOCX to PDF
-    merger.save(output)
+{{< /tab >}}
+{{< tab "documents" >}}
+{{< tab-text >}}
+The following sample files are used in this example: [documents/invoice.pdf](/merger/python-net/_sample_files/getting-started/use-cases/demo-billing-consolidator/documents/invoice.pdf), [documents/receipt.jpg](/merger/python-net/_sample_files/getting-started/use-cases/demo-billing-consolidator/documents/receipt.jpg), [documents/warranty.docx](/merger/python-net/_sample_files/getting-started/use-cases/demo-billing-consolidator/documents/warranty.docx), [documents/terms.pdf](/merger/python-net/_sample_files/getting-started/use-cases/demo-billing-consolidator/documents/terms.pdf)
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "billing-mixed-format.pdf" >}}  
+```text
+Binary file (PDF, 761 KB)
 ```
+[Download full output](/merger/python-net/_output_files/getting-started/use-cases/demo-billing-consolidator/consolidate_mixed_formats/billing-mixed-format.pdf)
+{{< /tab >}}
+{{< /tabs >}}
 
-**Explanation:** The Merger automatically normalises non‑PDF files to PDF before joining, so the final document is a homogeneous PDF that any viewer can open.
+**Explanation:** The bundle takes the format of the document `Merger` opened, here PDF. The receipt photo becomes a page of its own, and the warranty agreement and the terms follow as PDF pages, so the final document opens in any PDF viewer.
 
 ### 3. Password‑Protected Invoice Handling
 
 **When to use:** Source invoices are encrypted for compliance, and the final bundle must remain protected.
 
-#### Setup (Load Options)
-
+{{< tabs "billing-protected-consolidation" >}}
+{{< tab "consolidate_protected_invoice.py" >}}
 ```python
 import io
-import groupdocs.merger as gm
 
-invoice = "./documents/invoice-protected.pdf"
-invoice_password = "Inv$2024"
-attachments = ["./documents/delivery-note.pdf"]
-output = "./Result/billing-protected.pdf"
-output_password = "Bill$2024"
+from groupdocs.merger import Merger
+from groupdocs.merger.domain.options import LoadOptions, AddPasswordOptions
+
+def consolidate_protected_invoice():
+    invoice = "./documents/invoice-protected.pdf"
+    attachments = ["./documents/delivery-note.pdf"]
+
+    # Open the protected invoice with its password and join the attachments in memory
+    buffer = io.BytesIO()
+    with Merger(invoice, LoadOptions("Inv$2024")) as merger:
+        for path in attachments:
+            merger.join(path)
+        merger.save(buffer)
+
+    # Protect the bundle with a password of its own
+    buffer.seek(0)
+    with Merger(buffer) as merger:
+        merger.add_password(AddPasswordOptions("Bill$2024"))
+        merger.save("./billing-protected.pdf")
+
+if __name__ == "__main__":
+    consolidate_protected_invoice()
 ```
-
-#### Core Implementation (Decrypt → Merge → Re‑Encrypt)
-
-```python
-load_options = gm.domain.options.LoadOptions(invoice_password)
-buffer = io.BytesIO()
-with gm.Merger(invoice, load_options) as merger:
-    for path in attachments:
-        merger.join(path)
-    merger.save(buffer)
-
-add_pwd = gm.domain.options.AddPasswordOptions(output_password)
-buffer.seek(0)
-with gm.Merger(buffer) as merger:
-    merger.add_password(add_pwd)
-    merger.save(output)
+{{< /tab >}}
+{{< tab "documents" >}}
+{{< tab-text >}}
+The following sample files are used in this example: [documents/invoice-protected.pdf](/merger/python-net/_sample_files/getting-started/use-cases/demo-billing-consolidator/documents/invoice-protected.pdf), [documents/delivery-note.pdf](/merger/python-net/_sample_files/getting-started/use-cases/demo-billing-consolidator/documents/delivery-note.pdf)
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "billing-protected.pdf" >}}  
+```text
+Binary file (PDF, 624 KB)
 ```
+[Download full output](/merger/python-net/_output_files/getting-started/use-cases/demo-billing-consolidator/consolidate_protected_invoice/billing-protected.pdf)
+{{< /tab >}}
+{{< /tabs >}}
 
-**Explanation:** `LoadOptions` supplies the password to open the protected invoice. After merging, `AddPasswordOptions` re‑applies a password to the final PDF, preserving confidentiality.
+**Explanation:** `LoadOptions` supplies the password that opens the protected invoice (`Inv$2024`). The joined document is saved to a `BytesIO` buffer, which a second `Merger` opens to protect it with `AddPasswordOptions`: the bundle opens with `Bill$2024`.
 
 ### 4. Selective‑Page Consolidation
 
-**When to use:** Supporting documents are lengthy, but only specific pages (e.g., cover and summary) should be included.
+**When to use:** Supporting documents are lengthy, but only specific pages should be included.
 
-#### Setup (Page Ranges)
-
+{{< tabs "billing-selective-pages-consolidation" >}}
+{{< tab "consolidate_selected_pages.py" >}}
 ```python
-invoice = "./documents/invoice.pdf"
-# Tuple format: (file_path, first_page, last_page)
-page_picks = [
-    ("./documents/delivery-note.pdf", 1, 2),  # first two pages only
-    ("./documents/terms.pdf", 3, 3)           # only page 3
-]
-output = "./Result/billing-selective-pages.pdf"
+from groupdocs.merger import Merger
+from groupdocs.merger.domain.options import PageJoinOptions
+
+def consolidate_selected_pages():
+    invoice = "./documents/invoice.pdf"
+    # (file path, first page, last page), pages numbered from 1
+    page_picks = [
+        ("./documents/delivery-note.pdf", 1, 1),  # the delivered lines, without the driver's checklist
+        ("./documents/terms.pdf", 3, 3),          # only page 3 of the terms
+    ]
+    with Merger(invoice) as merger:
+        for path, first, last in page_picks:
+            merger.join(path, PageJoinOptions(first, last))
+        merger.save("./billing-selective-pages.pdf")
+
+if __name__ == "__main__":
+    consolidate_selected_pages()
 ```
-
-#### Core Implementation
-
-```python
-with gm.Merger(invoice) as merger:
-    for path, first, last in page_picks:
-        options = gm.domain.options.PageJoinOptions(first, last)
-        merger.join(path, options)
-    merger.save(output)
+{{< /tab >}}
+{{< tab "documents" >}}
+{{< tab-text >}}
+The following sample files are used in this example: [documents/invoice.pdf](/merger/python-net/_sample_files/getting-started/use-cases/demo-billing-consolidator/documents/invoice.pdf), [documents/delivery-note.pdf](/merger/python-net/_sample_files/getting-started/use-cases/demo-billing-consolidator/documents/delivery-note.pdf), [documents/terms.pdf](/merger/python-net/_sample_files/getting-started/use-cases/demo-billing-consolidator/documents/terms.pdf)
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "billing-selective-pages.pdf" >}}  
+```text
+Binary file (PDF, 817 KB)
 ```
+[Download full output](/merger/python-net/_output_files/getting-started/use-cases/demo-billing-consolidator/consolidate_selected_pages/billing-selective-pages.pdf)
+{{< /tab >}}
+{{< /tabs >}}
 
-**Explanation:** `PageJoinOptions` defines an inclusive 1‑based page range. Only the specified pages are merged, keeping the final PDF compact.
+**Explanation:** `PageJoinOptions` defines an inclusive page range, numbered from 1. Only the specified pages are merged: the bundle holds the invoice, page 1 of the delivery note and page 3 of the terms.
 
 ## When to Use This Approach
 
-Use GroupDocs.Merger when you need a single‑API solution that handles PDF joining, format conversion, password management, and page selection without external tools. It is ideal for batch processing of invoices, regulatory‑compliant document packaging, and any workflow where mixed‑format attachments must be delivered as a unified PDF.
+Use GroupDocs.Merger when one API should join PDFs, add images and Word documents to them, open and set passwords, and pick pages, without Microsoft Office, Adobe Acrobat or other external tools. It suits batch processing of invoices, regulatory document packages, and any workflow where attachments of several formats must reach the customer as one PDF.
 
 ## Common Pitfalls
 
-- **Forgetting to reset the buffer position** before the second `Merger` call in the password‑protected example can result in an empty output. Always call `buffer.seek(0)` after saving the first merge.
-- **Providing an incorrect page range** (e.g., `first > last`) triggers a runtime exception. Verify that the range is inclusive and 1‑based.
-- **Mixing absolute and relative paths** may cause `FileNotFoundError` on different environments. Stick to one style and use `os.path.join` for portability.
+- **Relative paths** are resolved against the current directory, not against the script's folder. Run the script from its own folder, or build the paths from `os.path.dirname(os.path.abspath(__file__))`.
+- **A page range whose first page is after its last** (`PageJoinOptions(3, 1)`) raises `GroupDocsMergerException`. Ranges are inclusive and numbered from 1.
 
 ## Notes
 
-- All operations can be performed in‑memory using `io.BytesIO`, which eliminates temporary files and improves performance for large batches.
-- The library supports .NET Core 3.1+; ensure your runtime matches the version used by the Python‑via‑.NET bridge.
-- The temporary license badge is valid for 30 days; obtain a permanent license for production use.
+- `Merger` opens and saves `io.BytesIO` streams as well as file paths, so a bundle can be built and sent without temporary files.
+- The package embeds the .NET runtime it runs on: no .NET installation is needed. On Linux, install ICU; see [System requirements]({{< ref "merger/python-net/getting-started/system-requirements" >}}).
+- A temporary license is valid for 30 days; production use needs a purchased license.
 
 ## FAQ
 
 **Q: Can I merge more than 100 files in a single run?**  
-A: Yes. The Merger processes streams sequentially, and the only practical limit is available memory. In tests on a 16 GB RAM machine, we successfully merged 250 PDFs totaling 1.2 GB without errors (see the performance notes in the API reference). [[Reference](https://reference.groupdocs.com/merger/python-net/)]
+A: Yes. Call `join` once for each file, in the order the bundle needs; 120 joins of the delivery note give a 241‑page PDF.
 
-**Q: How do I preserve the original metadata (author, creation date) of each source file?**  
-A: Use `DocumentInfoOptions` when loading each attachment. The options let you copy metadata to the merged document. Example code is available in the API docs under “Preserving metadata”.
+**Q: How do I check an attachment before joining it?**  
+A: Open it with `Merger` and call `get_document_info()`: its `type` and `page_count` give the format and the number of pages, for example to choose the range for `PageJoinOptions`.
 
 **Q: Is it possible to add a custom cover page before the invoice?**  
-A: Absolutely. Create a PDF cover page (e.g., with ReportLab), then pass its path as the first argument to `Merger`. The subsequent `join` calls will append the cover page at the beginning of the bundle.
+A: Yes. Open the cover page, a PDF made with any tool, with `Merger`, then `join` the invoice and the attachments after it: the document `Merger` opens comes first in the bundle.
 
 **Q: What happens if one of the source files is corrupted?**  
-A: The Merger throws a `CorruptedFileException`. Wrap the `join` call in a try‑except block and log the filename; you can then skip the problematic file and continue processing the rest.
+A: Merger raises `FileCorruptedException` (`from groupdocs.merger.exceptions import FileCorruptedException`). To leave a damaged attachment out and keep the rest of the bundle, check each file before joining it: `get_document_info()` raises the same exception for a file Merger cannot read.
 
 **Q: Can I stream the merged PDF directly to an HTTP response without writing to disk?**  
-A: Yes. Use a `BytesIO` buffer as the output stream and return its contents in your web framework’s response object. This pattern is demonstrated in the password‑protected example.
+A: Yes. Pass an `io.BytesIO` to `save` and return `buffer.getvalue()` in your web framework's response. The password‑protected example saves to a buffer the same way.
 
 ## See Also
 
 - [GroupDocs.Merger API Reference for Python via .NET](https://reference.groupdocs.com/merger/python-net/)
 - [Official Documentation – Getting Started](https://docs.groupdocs.com/merger/python-net/)
 - [GitHub Repository – Billing Consolidator Demo](https://github.com/groupdocs-merger/billing-consolidator-demo-using-groupdocs-merger-python)
-- [Community Forum](https://forum.groupdocs.com/c/merger/)

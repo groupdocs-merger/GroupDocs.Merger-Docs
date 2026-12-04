@@ -24,10 +24,16 @@ Here are the steps for it:
 
 The following code sample demonstrates how to add other single document as embedded document to Presentation:
 
+{{< tabs "add-document-to-presentation-via-ole" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.ppt";
-string filePathEmbedded = @"c:\embedded.pdf";
-string filePathOut = @"c:\output\result.ppt";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.ppt";
+string filePathEmbedded = "embedded.pdf";
+string filePathOut = "./result.ppt";
 
 int pageNumber = 2;
 OlePresentationOptions olePresentationOptions = new OlePresentationOptions(filePathEmbedded, pageNumber);
@@ -39,5 +45,16 @@ using (Merger merger = new Merger(filePath))
     merger.ImportDocument(olePresentationOptions);
     merger.Save(filePathOut);
 }
-
 ```
+{{< /tab >}}
+{{< tab "sample.ppt" >}}
+{{< tab-text >}}
+`sample.ppt` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/import-documents/add-document-to-presentation-via-ole/sample.ppt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "embedded.pdf" >}}
+{{< tab-text >}}
+`embedded.pdf` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/import-documents/add-document-to-presentation-via-ole/embedded.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}

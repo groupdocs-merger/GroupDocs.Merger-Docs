@@ -161,6 +161,16 @@ if __name__ == "__main__":
 `section_intro.pdf` is a sample file used in this example. Click [here](/merger/python-net/_sample_files/agents-and-llm-integration/section_intro.pdf) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
+{{< tab "section_methods.pdf" >}}
+{{< tab-text >}}
+`section_methods.pdf` is a sample file used in this example. Click [here](/merger/python-net/_sample_files/agents-and-llm-integration/section_methods.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "section_results.pdf" >}}
+{{< tab-text >}}
+`section_results.pdf` is a sample file used in this example. Click [here](/merger/python-net/_sample_files/agents-and-llm-integration/section_results.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
 {{< /tabs >}}
 
 For end-to-end examples covering every documented scenario — including merging by format, splitting, security, and page-level operations — see the [Developer Guide]({{< ref "merger/python-net/developer-guide" >}}). Every code block on those pages has a runnable counterpart in the [examples repository](https://github.com/groupdocs-merger/GroupDocs.Merger-for-Python-via-.NET).
@@ -174,7 +184,7 @@ The content below is the same `AGENTS.md` file that ships inside the `groupdocs-
 
 > Instructions for AI agents working with this package.
 
-Merge, split, reorder, swap, move, rotate, and extract pages across documents -- Word, Excel, PowerPoint, PDF, Visio, images, eBooks, email, and text formats, all without MS Office or any external software installed. Add, remove, or change passwords, change page orientation, and render page previews through one unified API.
+Join documents into one, split a document into several, and extract, remove, move, swap or rotate pages -- Word, Excel, PowerPoint, PDF, Visio, OneNote, OpenDocument, eBook, web, image, text and archive formats, without Microsoft Office or any other software installed. Add, change or remove passwords, change page orientation, render page previews to files or memory, and join or split documents from the shell with the `groupdocs-merger` command.
 
 ## Install
 
@@ -182,7 +192,9 @@ Merge, split, reorder, swap, move, rotate, and extract pages across documents --
 pip install groupdocs-merger-net
 ```
 
-**Python**: 3.5 - 3.14 | **Platforms**: Windows, Linux, macOS
+**Python**: 3.5 - 3.14 (pip 20.3+) | **Platforms**: Windows x64, Linux x64 (glibc 2.27+), macOS 12+ (x64, ARM64)
+
+pip also installs `groupdocs-shared-net`, which holds the modules every GroupDocs Python package shares. For an offline install, download both wheels and install them together: `pip install --no-index --find-links <folder> groupdocs-merger-net`.
 
 ## Resources
 
@@ -213,6 +225,8 @@ If your environment has MCP configured, you can connect your AI tool to the Grou
 
 Works with Claude Code (`~/.claude/settings.json`), Cursor (`.cursor/mcp.json`), VS Code Copilot (`.vscode/mcp.json`), and any MCP-compatible client. If MCP is unavailable, fall back to the LLM-optimized docs URL above and this file -- both are shipped inside the wheel.
 
+To let an agent merge documents and extract pages on the user's machine instead, with nothing uploaded, see the GroupDocs.Merger MCP server: https://docs.groupdocs.com/merger/mcp/
+
 ## Imports
 
 ```python
@@ -224,6 +238,7 @@ from groupdocs.merger.domain.options import (
     # Join
     JoinOptions, PageJoinOptions, ImageJoinOptions, ImageJoinMode,
     WordJoinOptions, WordJoinMode, PdfJoinOptions,
+    SpreadsheetJoinOptions, SpreadsheetJoinMode, SpreadsheetSheetMatching,
     # Split
     SplitOptions, SplitMode, TextSplitOptions, TextSplitMode,
     # Page operations
@@ -236,15 +251,15 @@ from groupdocs.merger.domain.options import (
 )
 from groupdocs.merger.domain.result import IDocumentInfo, IPageInfo
 from groupdocs.merger.exceptions import (
-    GroupDocsMergerException, FileCorruptedException,
-    IncorrectPasswordException, PasswordRequiredException, FileTypeNotSupportedException,
+    GroupDocsMergerException, FileCorruptedException, FileTypeNotSupportedException,
+    IncorrectPasswordException, PasswordRequiredException, MissingDependencyException,
 )
 from groupdocs.merger.logging import ConsoleLogger
 ```
 
 ## Load + Operate + Save (the core workflow)
 
-`Merger` is the entry point. The flow is always: **open → one or more operations → `save()`**. Operations mutate the in-memory document, so you can chain several before a single `save`. Use `Merger` as a context manager so the native document handle is released.
+`Merger` is the entry point. The flow is always: **open → one or more operations → `save()`**. Operations change the document in memory, so you can chain several before a single `save`. Use `Merger` as a context manager so the document is released.
 
 ```python
 from groupdocs.merger import Merger
@@ -254,15 +269,15 @@ with Merger("document1.docx") as merger:
     merger.save("merged.docx")           # write the result
 ```
 
-**Merger constructor.** `Merger(file_path)`, `Merger(stream)`, optionally with `load_options` and/or `MergerSettings`: `Merger(file_path, LoadOptions(...))`, `Merger(stream, LoadOptions(...), MergerSettings(...))`. Pass `LoadOptions(password=...)` to open a protected source.
+**Merger constructor.** `Merger(file_path)` or `Merger(stream)`, optionally with `LoadOptions` and `MergerSettings`: `Merger(file_path, LoadOptions("password"))`, `Merger(stream, LoadOptions(FileType.PDF), MergerSettings())`. `LoadOptions` has no constructor without arguments: give it a password, a `FileType`, or both.
 
-**`merger.save(file_path_or_stream[, save_options])`** writes the current state to disk or a stream. Saving does not consume the `Merger` — you may continue operating and save again.
+**`merger.save(file_path_or_stream[, save_options])`** writes the current state to disk or a stream. A relative path is relative to the working directory. Saving does not consume the `Merger` — you may continue operating and save again.
 
 ## Operations
 
 ### Merge / join documents
 
-`join` appends another document to the one already loaded. The documents should share a format family (DOCX+DOCX, PDF+PDF, …). Pass a path or a binary stream; optional `*JoinOptions` tune the result.
+`join` appends another document to the one already loaded. The documents should share a format family (DOCX+DOCX, PDF+PDF, …); several formats can also be joined into a PDF, XPS, DOC or DOCX document (see the "Cross-format merge" columns of [supported formats](https://docs.groupdocs.com/merger/python-net/getting-started/supported-document-formats/)). Pass a path or a binary stream; optional `*JoinOptions` tune the result.
 
 ```python
 from groupdocs.merger import Merger
@@ -281,11 +296,28 @@ with Merger("a.docx") as merger:
     merger.save("continuous.docx")
 ```
 
-`ImageJoinOptions(FileType.PNG, ImageJoinMode.VERTICAL)` stacks images; `PdfJoinOptions` exposes `use_bookmarks` / `preserve_accessibility`.
+**Images join only with `ImageJoinOptions`**, SVG included: `merger.join("b.png", ImageJoinOptions(FileType.PNG, ImageJoinMode.VERTICAL))` stacks them, `HORIZONTAL` places them side by side. Without it the join raises "Requested join operation is not supported for the '.png' image type with undefined ImageJoinOptions". `PdfJoinOptions` exposes `use_bookmarks` / `preserve_accessibility`.
+
+**Spreadsheets** add each joined workbook's worksheets by default. To append its rows below the data instead:
+
+```python
+from groupdocs.merger import Merger
+from groupdocs.merger.domain.options import SpreadsheetJoinMode, SpreadsheetJoinOptions
+
+options = SpreadsheetJoinOptions()
+options.mode = SpreadsheetJoinMode.ROWS   # default: SpreadsheetJoinMode.WORKSHEETS
+options.skip_rows = 1                     # each joined workbook's header row
+
+with Merger("sales-january.xlsx") as merger:
+    merger.join("sales-february.xlsx", options)
+    merger.save("sales.xlsx")
+```
+
+`options.sheet_matching` pairs the worksheets: `SpreadsheetSheetMatching.BY_INDEX` (the default: the n-th worksheet onto the n-th) or `FIRST_SHEET_ONLY`.
 
 ### Split a document
 
-`split` writes each output via a path-format template (`{0}` is substituted with the index). `SplitOptions` works for paged documents; `TextSplitOptions` splits plain text by lines or intervals.
+`split` writes each part through a path template or a callback. `{0}` in the template, like the `number` a callback gets, is the page number with `SplitMode.PAGES`, and the part's index, from 0, with `SplitMode.INTERVAL` and in both modes of `TextSplitOptions` (measured on 26.11.0: `TextSplitMode.LINES` with `[2, 4]` writes `_0` = line 2 and `_1` = line 4). `SplitOptions` works for paged documents; `TextSplitOptions` splits plain text by lines or intervals. A relative template is relative to the working directory.
 
 ```python
 from groupdocs.merger import Merger
@@ -296,8 +328,8 @@ with Merger("multipage.pdf") as merger:
     merger.split(SplitOptions("page_{0}.pdf", [1, 3, 5]))
 
 with Merger("multipage.pdf") as merger:
-    # split into intervals
-    merger.split(SplitOptions("part_{0}.pdf", [2, 4], split_mode=SplitMode.INTERVAL))
+    # a new file at pages 2 and 4: part_0 = page 1, part_1 = pages 2-3, part_2 = page 4 to the end
+    merger.split(SplitOptions("part_{0}.pdf", [2, 4], SplitMode.INTERVAL))
 ```
 
 ### Page operations
@@ -311,11 +343,11 @@ from groupdocs.merger.domain.options import (
     RotateOptions, RotateMode, OrientationOptions, OrientationMode, RangeMode,
 )
 
-with Merger("doc.pdf") as merger:
+with Merger("multipage.pdf") as merger:
     merger.extract_pages(ExtractOptions([1, 2, 3]))      # keep only these pages
     merger.save("first_three.pdf")
 
-with Merger("doc.pdf") as merger:
+with Merger("multipage.pdf") as merger:
     merger.remove_pages(RemoveOptions([2]))              # drop page 2
     merger.swap_pages(SwapOptions(1, 3))                 # swap pages 1 and 3
     merger.move_page(MoveOptions(4, 1))                  # move page 4 to position 1
@@ -357,44 +389,121 @@ with Merger("protected.pdf", LoadOptions(password="secret")) as merger:
 
 ### Page preview
 
-`generate_preview(PreviewOptions(...))` renders pages to images (PNG / JPEG / BMP). Pass a plain Python `create_page_stream(page_number)` callable that returns a writable stream for each page — the binding wraps it as the .NET delegate automatically.
+`generate_preview(PreviewOptions(...))` renders pages to images (PNG / JPEG / BMP). Pass a plain Python `create_page_stream(page_number)` callable that returns a writable file or an `io.BytesIO` for each page; the package wraps it as the .NET delegate.
 
 ```python
 from groupdocs.merger import Merger
 from groupdocs.merger.domain.options import PreviewOptions, PreviewMode
 
 def create_page_stream(page_number):
-    return open(f"page-{page_number}.png", "wb")    # return a file/path stream
+    return open("page-%d.png" % page_number, "wb")
 
 with Merger("doc.pdf") as merger:
     merger.generate_preview(PreviewOptions(create_page_stream, PreviewMode.PNG, [1, 2]))
 ```
 
-The same page-stream callback pattern powers the stream-callback overloads of `split` — pass a `create_split_stream(number)` callable instead of a path-format template:
+Into memory, with a release callback that gets each page as soon as it is written:
 
 ```python
-from groupdocs.merger.domain.options import SplitOptions, SplitMode
+import io
+from groupdocs.merger import Merger
+from groupdocs.merger.domain.options import PreviewMode, PreviewOptions
 
-def create_split_stream(number):
-    return open(f"chunk-{number}.pdf", "wb")
+pages = {}  # page number -> PNG bytes
 
-with Merger("multipage.pdf") as merger:
-    merger.split(SplitOptions(create_split_stream, [1, 2], SplitMode.PAGES))
+def create_page_stream(page_number):
+    return io.BytesIO()
+
+def release_page_stream(page_number, stream):
+    pages[page_number] = stream.getvalue()   # the BytesIO create_page_stream returned, now filled
+
+with Merger("doc.pdf") as merger:
+    merger.generate_preview(PreviewOptions(create_page_stream, release_page_stream,
+                                           PreviewMode.PNG, [1, 2]))
 ```
 
-> **Return a file/path stream, not `io.BytesIO()`, from these callbacks.** The engine writes into the stream you return, but in-memory `BytesIO` returned from a *callback* is not copied back to Python (unlike `save(BytesIO)`). Use `open(path, "wb")` (or any path-backed stream) so the rendered bytes land on disk.
+`split` takes the same callbacks: pass `create_split_stream(number)` (and optionally `release_split_stream(number, stream)`) instead of a path template:
+
+```python
+import io
+from groupdocs.merger import Merger
+from groupdocs.merger.domain.options import SplitOptions, SplitMode
+
+parts = {}
+
+def create_split_stream(number):
+    parts[number] = io.BytesIO()
+    return parts[number]
+
+with Merger("doc.pdf") as merger:
+    merger.split(SplitOptions(create_split_stream, [1, 2], SplitMode.PAGES))
+# parts[1] and parts[2] each hold a one-page PDF
+```
+
+> **What a callback can return:** a file opened for writing, an `io.BytesIO`, or a .NET stream. Each page's or part's stream is closed once it is written, so a file is complete on disk and a `BytesIO` holds the bytes; a file the callback opened is closed for you. A `tempfile.SpooledTemporaryFile` is not filled: use a `BytesIO`. The callbacks run on the calling thread. An exception raised in `create_page_stream` or `create_split_stream` stops the call and reaches you; one raised in a release callback does not stop it, and is printed on stderr as `Exception ignored in release callback ...` with its traceback.
 
 ### Document info (no full processing)
 
 `get_document_info()` returns an `IDocumentInfo`: `page_count`, `size`, `type` (a `FileType`), and `pages` (a list of `IPageInfo` with `number`, `visible`, `width`, `height`).
 
 ```python
+from groupdocs.merger import Merger
+
 with Merger("doc.pdf") as merger:
     info = merger.get_document_info()
     print("pages:", info.page_count, "size:", info.size, "type:", info.type.file_format)
     for page in info.pages:
-        print(f"  page {page.number}: {page.width}x{page.height}")
+        print("  page %d: %sx%s" % (page.number, page.width, page.height))
 ```
+
+### Resources a document links to (HTML, MHT, Word, …)
+
+Since engine 26.10 the images, styles and other resources a document links to are **not loaded** by default: a linked image becomes a red-cross placeholder. That keeps an untrusted document from reading local files or calling URLs. For a document you trust:
+
+```python
+from groupdocs.merger import Merger
+from groupdocs.merger.domain import FileType
+from groupdocs.merger.domain.options import LoadOptions
+
+options = LoadOptions(FileType.HTML)
+options.skip_external_resources = False   # load the linked resources
+
+with Merger("page.html", options) as merger:
+    merger.join("page.html")
+    merger.save("pages.html")
+```
+
+`options.whitelisted_resources = ["https://cdn.example.com/"]` allows only the listed URL prefixes. Each must be an absolute URI: `Merger(...)` raises `ValueError` for a relative one. To decide per resource, set `options.external_resource_handler` to a function `on_loading(args)` or an object with an `on_loading(args)` method: `args.uri` is the reference, `args.skipped = True` skips it, and `args.data = <bytes>` supplies the bytes to use. The handler has the last word: it can skip what `skip_external_resources = False` or the whitelist allows. An exception the handler raises reaches the caller.
+
+A relative link (`<img src="photo.png">`) is resolved against the **working directory**, not the document's folder: from another directory it stays a placeholder even with `skip_external_resources = False`. Run from the document's folder, or read the file in the handler and supply it in `args.data`. Resources are fetched when the engine first reads the document (`get_document_info`, `join`, a preview), not by the constructor.
+
+## Command line (`groupdocs-merger`)
+
+The package installs a console command for joining and splitting without writing code:
+
+```bash
+groupdocs-merger merge report.pdf appendix.pdf -o combined.pdf
+groupdocs-merger merge sales-1.xlsx sales-2.xlsx -o sales.xlsx --sheet-mode rows --skip-rows 1
+groupdocs-merger merge scan-1.png scan-2.png -o scans.png --image-layout horizontal
+groupdocs-merger split handbook.pdf -o parts --at 3,6          # pages 1-2, 3-5, 6 to the end
+groupdocs-merger split handbook.pdf -o pages --pages 1- --name page-{0}.pdf
+groupdocs-merger extract contract.pdf -o pages.pdf --pages 2-4,7
+groupdocs-merger remove scan.pdf -o odd.pdf --pages 1- --even
+python -m groupdocs.merger --version
+```
+
+| Command | Writes | Options |
+|---|---|---|
+| `merge INPUT INPUT... -o OUTPUT` | The documents joined in order, in the first document's format | `--image-layout vertical\|horizontal`, `--word-mode default\|continuous\|disable-section-breaks`, `--sheet-mode worksheets\|rows`, `--skip-rows N`, `--password` |
+| `split INPUT -o FOLDER` | One file per page of `--pages LIST`, or a new file at each page of `--at LIST`; a text file splits by lines | `--name PATTERN` (`{0}`: the page number with `--pages`, the part's index from 0 with `--at` and for a text file), `--odd`, `--even`, `--password` |
+| `extract INPUT -o OUTPUT --pages LIST` | Only the listed pages | `--odd`, `--even`, `--password` |
+| `remove INPUT -o OUTPUT --pages LIST` | The document without the listed pages | `--odd`, `--even`, `--password` |
+
+What to know when you suggest it:
+- Pages count from 1: `1,3,5-7` lists pages, and `5-` runs to the last page.
+- `--license SOURCE` applies a licence file or URL first; `GROUPDOCS_LIC_PATH` also works. Without a licence the command runs in evaluation mode (see Licensing).
+- A mistake in the command line exits with code 2 and writes nothing; a document the engine cannot process exits with code 1, with the engine's message.
+- It has no preview, password or page-reordering commands: use the Python API for those.
 
 ## Licensing
 
@@ -409,18 +518,27 @@ with open("license.lic", "rb") as f:
     License().set_license(f)
 ```
 
-Or auto-apply: `export GROUPDOCS_LIC_PATH="path/to/license.lic"`
+Or auto-apply: `export GROUPDOCS_LIC_PATH="path/to/license.lic"` (a file or a URL), applied at the first Merger call. If that licence cannot be applied (expired, for another product, missing), every Merger call raises `LicenseError` with the reason until a licence is applied; `GROUPDOCS_LIC_STRICT=0` runs in evaluation mode with a `LicenseWarning` instead. Both are importable from `groupdocs.merger`.
 
 Metered licensing is also available:
 
 ```python
+import os
 from groupdocs.merger import Metered
 
-Metered().set_metered_key("public-key", "private-key")
-print(Metered().get_consumption_quantity(), Metered().get_consumption_credit())
+public_key = os.environ.get("GROUPDOCS_METERED_PUBLIC_KEY")
+private_key = os.environ.get("GROUPDOCS_METERED_PRIVATE_KEY")
+if public_key and private_key:
+    metered = Metered()
+    metered.set_metered_key(public_key, private_key)
+    print(metered.get_consumption_quantity(), metered.get_consumption_credit())
 ```
 
-**Evaluation vs licensed.** Without a license the library still runs, but PDF output carries an evaluation watermark stamp and non-PDF targets show an equivalent evaluation mark; there is also a page/document count cap. Set `GROUPDOCS_LIC_PATH` (or call `License().set_license(...)`) and re-run to clear both. A 30-day full license is free: https://purchase.groupdocs.com/temporary-license
+**Evaluation vs licensed.** Without a licence the library still runs, with two limits:
+- only the first three pages of a document are processed: a result holds at most three pages, a split writes at most three parts, previews stop at page 3, and `get_document_info` reports at most three pages;
+- results carry the notice "Created with evaluation version of GroupDocs.Merger": on every page of a PDF and every slide of a presentation, at the start of a Word document, and on an extra "Evaluation Warning" worksheet in a spreadsheet.
+
+Set `GROUPDOCS_LIC_PATH` (or call `License().set_license(...)`) to lift both. A 30-day full licence is free: https://purchase.groupdocs.com/temporary-license
 
 ## API Reference
 
@@ -429,8 +547,8 @@ print(Metered().get_consumption_quantity(), Metered().get_consumption_credit())
 | Method | Returns | Description |
 |---|---|---|
 | `Merger(file_path / stream [, load_options [, settings]])` | | Open by path or binary stream; optional `LoadOptions` and `MergerSettings`. Use as a context manager. |
-| `join(file_path / stream [, join_options])` | `IMerger` | Append another document; optional `JoinOptions` / `PageJoinOptions` / `ImageJoinOptions` / `WordJoinOptions` / `PdfJoinOptions`. |
-| `split(split_options)` | `IMerger` | Split into multiple files via `SplitOptions` or `TextSplitOptions` (path-format template with `{0}`). |
+| `join(file_path / stream [, join_options])` | `IMerger` | Append another document; optional `JoinOptions` / `PageJoinOptions` / `ImageJoinOptions` / `WordJoinOptions` / `PdfJoinOptions` / `SpreadsheetJoinOptions`. |
+| `split(split_options)` | `IMerger` | Split into several files via `SplitOptions` or `TextSplitOptions`: a path template with `{0}`, or a `create_split_stream(number)` callback. |
 | `extract_pages(extract_options)` | `IMerger` | Keep only the pages named by `ExtractOptions`. |
 | `remove_pages(remove_options)` | `IMerger` | Delete the pages named by `RemoveOptions`. |
 | `swap_pages(swap_options)` | `IMerger` | Swap two pages (`SwapOptions(first, second)`). |
@@ -444,20 +562,21 @@ print(Metered().get_consumption_quantity(), Metered().get_consumption_credit())
 | `import_document(import_document_options)` | `IMerger` | Embed an OLE object / attachment (`Ole*Options`, `PdfAttachmentOptions`). |
 | `create_page_builder([page_builder_options])` | `PageBuilder` | Start assembling a document from selected pages. |
 | `apply_page_builder(page_builder)` | `None` | Apply a built page selection. |
-| `generate_preview(preview_options)` | `None` | Render pages to images via a `create_page_stream(page_number)` callable (`PreviewMode.PNG`/`JPEG`/`BMP`). Return a file/path stream, not `BytesIO`. |
+| `generate_preview(preview_options)` | `None` | Render pages to images via a `create_page_stream(page_number)` callable (`PreviewMode.PNG`/`JPEG`/`BMP`) that returns a file or a `BytesIO`. |
 | `get_document_info()` | `IDocumentInfo` | `page_count`, `size`, `type`, `pages` (list of `IPageInfo`). |
 | `save(file_path / stream [, save_options])` | `IMerger` | Write current state; optional `SaveOptions` / `PdfSaveOptions`. |
-| `dispose()` | `None` | Release native resources (handled by `with`). |
+| `dispose()` | `None` | Release the document (handled by `with`). |
 
 ### Options & enums
 
 | Type | Notes |
 |---|---|
 | `JoinOptions(file_type)` / `PageJoinOptions(page_numbers, …)` | Whole-document or page-subset join. |
-| `ImageJoinOptions(file_type, image_join_mode)` | `ImageJoinMode.HORIZONTAL` / `VERTICAL`. |
+| `ImageJoinOptions(file_type, image_join_mode)` | `ImageJoinMode.HORIZONTAL` / `VERTICAL`. Required to join images. |
 | `WordJoinOptions` / `PdfJoinOptions` | `WordJoinMode`, `WordJoinCompliance`; `use_bookmarks`, `preserve_accessibility`. |
-| `SplitOptions(file_path_format, page_numbers, split_mode=…)` | `SplitMode.PAGES` / `INTERVAL`. |
-| `TextSplitOptions(file_path_format, line_numbers, mode=…)` | `TextSplitMode.LINES` / `INTERVAL`. |
+| `SpreadsheetJoinOptions()` | `mode` (`SpreadsheetJoinMode.WORKSHEETS` / `ROWS`), `skip_rows`, `sheet_matching` (`SpreadsheetSheetMatching.BY_INDEX` / `FIRST_SHEET_ONLY`). |
+| `SplitOptions(file_path_format or create_split_stream, page_numbers[, split_mode])` | `SplitMode.PAGES` / `INTERVAL`. |
+| `TextSplitOptions(file_path_format or create_split_stream[, mode], line_numbers)` | `TextSplitMode.LINES` / `INTERVAL`. |
 | `ExtractOptions` / `RemoveOptions` / `RotateOptions` / `OrientationOptions` | Accept `page_numbers=[…]` or `start_number`/`end_number` + `RangeMode`. |
 | `SwapOptions(first_page_number, second_page_number)` | 1-based page numbers. |
 | `MoveOptions(page_number_to_move, new_page_number)` | 1-based page numbers. |
@@ -466,9 +585,9 @@ print(Metered().get_consumption_quantity(), Metered().get_consumption_credit())
 | `RangeMode` | `ALL_PAGES`, `ODD_PAGES`, `EVEN_PAGES`. |
 | `AddPasswordOptions(password)` / `UpdatePasswordOptions(new_password)` | Document password management. |
 | `PdfSecurityOptions(password)` | `owner_password`, `permissions` (`PdfSecurityPermissions`). |
-| `LoadOptions(file_type, password, encoding, extension, …)` | Force type / decode protected or extension-less input. |
+| `LoadOptions(password)` / `LoadOptions(file_type[, password[, encoding]])` | Open a protected or extension-less input. No constructor without arguments. `skip_external_resources` (default `True`), `whitelisted_resources`, `external_resource_handler`. |
 | `SaveOptions` / `PdfSaveOptions` | `PdfSaveOptions.accesibility_settings` for tagged PDF. |
-| `PreviewOptions(create_page_stream, preview_mode, …)` | `PreviewMode.PNG` / `JPEG` / `BMP`. |
+| `PreviewOptions(create_page_stream[, release_page_stream], preview_mode[, page_numbers])` | `PreviewMode.PNG` / `JPEG` / `BMP`. |
 
 ### License / Metered
 
@@ -476,39 +595,90 @@ print(Metered().get_consumption_quantity(), Metered().get_consumption_credit())
 
 ## Key Patterns
 
-- **Properties**: use `snake_case` -- auto-mapped to .NET `PascalCase`
-- **Context managers**: `with Merger(...) as m:` ensures the document handle is released
-- **Chaining**: operations mutate in place; run several before one `save()`
+- **Properties**: use `snake_case` -- auto-mapped to .NET `PascalCase`. A misspelled property raises `AttributeError` with a "Did you mean" hint (since 26.12; before, `options.use_bookmark = True` was stored on the Python object and did nothing)
+- **Context managers**: `with Merger(...) as m:` releases the document
+- **Chaining**: operations change the document in place; run several before one `save()`
 - **1-based pages**: every page number argument starts at 1, not 0
-- **Path templates**: `split` outputs use a `{0}` placeholder, e.g. `"page_{0}.pdf"`
-- **Streams**: pass `open("file", "rb")` or `io.BytesIO(data)` where .NET expects a Stream; `BytesIO` is updated after `save(stream)`
+- **Paths**: relative output paths and split templates (`"page_{0}.pdf"`) are relative to the working directory
+- **Streams**: pass `open("file", "rb")` or `io.BytesIO(data)` where .NET expects a Stream. A file object stays open and is read from its current position. A `BytesIO` passed to `save()` holds the result afterwards; one returned from a preview or split callback holds its page or part
 - **Enums**: case-insensitive, lazy-loaded (e.g., `FileType.PDF`, `RotateMode.ROTATE90`)
 - **Collections**: `for page in info.pages` and `len(...)` work on .NET collections
-- **Exceptions**: catch `PasswordRequiredException` / `IncorrectPasswordException` / `FileCorruptedException` / `FileTypeNotSupportedException` (all subclass `GroupDocsMergerException`)
+- **Exceptions**: catch `PasswordRequiredException` / `IncorrectPasswordException` / `FileCorruptedException` / `FileTypeNotSupportedException` / `MissingDependencyException` (all subclass `GroupDocsMergerException`)
+
+## Multiprocessing and web servers
+
+The engine runs in your Python process on an embedded .NET runtime, and .NET does not survive `fork()`. Once a process has made its first GroupDocs call, a process forked from it cannot use GroupDocs.
+
+**Safe:**
+- threads, with one `Merger` per thread;
+- `uvicorn --workers N`, and `gunicorn` without `--preload`: each worker imports the app itself;
+- `multiprocessing.get_context("spawn")` or `"forkserver"` (the Linux default from Python 3.14), e.g. `ProcessPoolExecutor(mp_context=multiprocessing.get_context("spawn"))`;
+- forking before the first GroupDocs call.
+
+**Not safe**, once the parent has made a GroupDocs call:
+- the `fork` start method (the Linux default before Python 3.14);
+- `gunicorn --preload` with an app that calls GroupDocs while loading;
+- Celery's prefork pool.
+
+Such a child gets `RuntimeError: The .NET runtime cannot be used in a process forked after it started ...` at its first GroupDocs call, and the parent keeps working. Wheels up to 26.6.0 instead crashed the **parent** with a segmentation fault.
 
 ## Platform Requirements
 
 | Platform | Requirements |
 |---|---|
 | Windows | None |
-| Linux | `apt install libgdiplus libfontconfig1 ttf-mscorefonts-installer` |
-| macOS | `brew install mono-libgdiplus` |
+| Linux (glibc 2.27+: Ubuntu 18.04+, Debian 10+, RHEL 8+) | `apt install libicu-dev libfontconfig1`; `libgdiplus` only for OneNote documents; the Microsoft core fonts (`ttf-mscorefonts-installer`, Debian: enable `contrib`) only to paginate an EPUB as on Windows |
+| macOS 12+ (Intel, Apple Silicon) | None; `brew install mono-libgdiplus` only for OneNote documents |
+
+The wheel tags state these floors (`manylinux_2_27_x86_64`, `macosx_12_0_x86_64`, `macosx_12_0_arm64`), so pip 20.3+ refuses an older OS up front instead of installing a runtime that cannot start. There is no 32-bit Windows wheel.
+
+**Format support by platform:**
+
+| Format family | Windows | Linux / macOS |
+|---|:---:|:---:|
+| OneNote (ONE) | Yes | With `libgdiplus` installed |
+| Presentations (PPTX, PPT, PPS, POT*, ODP, OTP) | Yes | Yes; on Linux with fontconfig (`libfontconfig1`) |
+| All other formats | Yes | Yes |
+
+Windows wheels run the Windows build of the engine (`GroupDocs.Merger.Net100.Windows`), and Linux/macOS wheels its cross-platform build (`GroupDocs.Merger.Net100`), which needs `libgdiplus` only to open OneNote documents.
 
 ## Troubleshooting
 
 **`PasswordRequiredException` / `IncorrectPasswordException`** -- the source is encrypted. Open it with `Merger(path, LoadOptions(password="..."))`.
 
-**`FileTypeNotSupportedException` when joining** -- the two documents are different format families. Join documents of the same family, or convert first.
+**`MissingDependencyException` ("A required component is not available ...") opening a OneNote document** (Linux/macOS) -- install libgdiplus: `sudo apt install libgdiplus` / `brew install mono-libgdiplus`. No other format needs it.
 
-**`System.Drawing.Common is not supported`** -- install libgdiplus: `sudo apt install libgdiplus` (Linux) / `brew install mono-libgdiplus` (macOS)
+**The same `MissingDependencyException` opening a presentation, naming `libaspose.slides.drawing.capi`** (Linux) -- fontconfig is missing: `sudo apt install libfontconfig1`.
 
-**`Gdip` type initializer exception** -- outdated libgdiplus: `brew reinstall mono-libgdiplus` (macOS)
+**`FileCorruptedException` opening an EPUB, or `Value cannot be null. (Parameter 'trueTypeFont')` previewing a Visio diagram** (Linux) -- no font is installed: `sudo apt install libfontconfig1` brings DejaVu.
 
-**Garbled text / missing fonts** -- install fonts: `sudo apt install ttf-mscorefonts-installer fontconfig && sudo fc-cache -f`
+**"Requested join operation is not supported for the '.png' image type with undefined ImageJoinOptions"** -- images join only with `ImageJoinOptions`: `merger.join("b.png", ImageJoinOptions(FileType.PNG, ImageJoinMode.VERTICAL))`.
+
+**`FileTypeNotSupportedException` or "is not supported" when joining** -- the two documents' formats cannot be joined. Join documents of the same family, or join into a PDF, XPS, DOC or DOCX document where the formats table allows it.
+
+**`TypeError: __init__() - no overload matched call` from `LoadOptions()`** -- `LoadOptions` has no constructor without arguments: `LoadOptions("password")`, `LoadOptions(FileType.HTML)`.
+
+**"Line number should be equal or less than lines count 1" splitting a text file** (Windows) -- a known issue of engine 26.11: on Windows only CRLF line breaks are counted. Convert the file's LF breaks to CRLF first.
+
+**Text parts start with a byte order mark and use CRLF line breaks** -- a known issue of engine 26.11, on every platform: read parts with `encoding="utf-8-sig"`.
+
+**A red cross where an HTML or MHT document showed an image** -- linked resources are not loaded by default since engine 26.10. See [Resources a document links to](#resources-a-document-links-to-html-mht-word-).
+
+**`AttributeError: ... Did you mean ...?`** -- the property name is misspelled; use the suggested one.
+
+**`LicenseError`** -- the licence in `GROUPDOCS_LIC_PATH` (or `License().set_license`) cannot be applied; the message says why. Fix or remove the variable, or set `GROUPDOCS_LIC_STRICT=0` to run in evaluation mode.
+
+**Garbled text / missing fonts, or an EPUB with more pages than on Windows** (Linux) -- install the fonts the documents use; the Microsoft core fonts give Windows' layout: `sudo apt install ttf-mscorefonts-installer && sudo fc-cache -f`
 
 **`DllNotFoundException: libSkiaSharp`** -- stale system copy conflicts with bundled version. Rename it: `sudo mv /usr/local/lib/libSkiaSharp.dylib /usr/local/lib/libSkiaSharp.dylib.bak`
 
-**`DOTNET_SYSTEM_GLOBALIZATION_INVARIANT` errors** -- do NOT set this. Install ICU: `sudo apt install libicu-dev`
+**An `Aspose/Drawing/SystemFontCache.xml` appears in the working directory** (Linux) -- the engine's font cache goes there only when `~/.local/share` cannot be created, as in a read-only home; the package creates the folder otherwise (wheels up to 26.6.0 did not). Set `XDG_DATA_HOME` to a writable folder.
+
+**The process exits with code 134 and `Couldn't find a valid ICU package`**, with no Python exception (Linux) -- ICU is missing. Install it: `sudo apt install libicu-dev`. Do NOT set `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT` instead.
+
+**`RuntimeError: The .NET runtime cannot be used in a process forked after it started`**, or the parent process dying with a segmentation fault (up to 26.6.0) -- a worker was forked after the parent's first GroupDocs call. See [Multiprocessing and web servers](#multiprocessing-and-web-servers).
+
+**`is not a supported wheel on this platform` / `No matching distribution found for groupdocs-merger-net` / pip installs a version older than 26.12** -- the OS is older than glibc 2.27 / macOS 12, or pip is older than 20.3 (`python -m pip install --upgrade pip`). Versions up to 26.6 were tagged for older systems, so an unpinned install falls back to them, and they fail at first use there. On an Intel Mac, a Python built against an old SDK reports macOS 10.16: use pip 24.1+ or `SYSTEM_VERSION_COMPAT=0 pip install groupdocs-merger-net`.
 
 **`TypeLoadException`** -- reinstall: `pip install --force-reinstall groupdocs-merger-net`
 

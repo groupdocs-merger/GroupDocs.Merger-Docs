@@ -1,9 +1,16 @@
 {
+  "_index#quick-example": {
+    "type": "file",
+    "file": "merged.docx",
+    "path": "_index/quick-example/merged.docx",
+    "preview": "Binary file (DOCX, 12 KB)",
+    "function": "quick-example"
+  },
   "developer-guide/get-document-information#get-document-information-example": {
     "type": "text",
     "file": "read-document-info.txt",
     "path": "developer-guide/get-document-information/read_document_info/read-document-info.txt",
-    "preview": "Type: Portable Document Format File\nPages: 2 Size: 86913 bytes\n  page 1: 595x841\n  page 2: 595x841",
+    "preview": "Type: Portable Document Format File\nPages: 6 Size: 325880 bytes\n  page 1: 595x842\n  page 2: 595x842\n  page 3: 842x595\n  page 4: 595x842\n  page 5: 595x842\n  page 6: 595x842",
     "function": "read_document_info"
   },
   "developer-guide/get-supported-file-types#get-supported-file-types-example": {
@@ -17,14 +24,14 @@
     "type": "text",
     "file": "load-from-local-disk.txt",
     "path": "developer-guide/loading-documents/load-from-local-disk/load_from_local_disk/load-from-local-disk.txt",
-    "preview": "Format: Portable Document Format File\nPages: 2\nSize: 86913 bytes",
+    "preview": "Format: Portable Document Format File\nPages: 6\nSize: 325880 bytes",
     "function": "load_from_local_disk"
   },
   "developer-guide/loading-documents/load-from-stream#load-from-stream-example": {
     "type": "file",
     "file": "output.pdf",
     "path": "developer-guide/loading-documents/load-from-stream/load_from_stream/output.pdf",
-    "preview": "Binary file (PDF, 252 KB)",
+    "preview": "Binary file (PDF, 602 KB)",
     "function": "load_from_stream"
   },
   "developer-guide/loading-documents/load-password-protected#load-password-protected-example": {
@@ -38,70 +45,77 @@
     "type": "file",
     "file": "output.zip",
     "path": "developer-guide/merge/archives/merge_archive_documents/output.zip",
-    "preview": "Binary file (ZIP, 1 KB)",
+    "preview": "Binary file (ZIP, 1.2 MB)",
     "function": "merge_archive_documents"
   },
   "developer-guide/merge/epub#merge-epub-example": {
     "type": "file",
     "file": "output.epub",
     "path": "developer-guide/merge/epub/merge_epub_documents/output.epub",
-    "preview": "Binary file (EPUB, 49 KB)",
+    "preview": "Binary file (EPUB, 2.4 MB)",
     "function": "merge_epub_documents"
   },
   "developer-guide/merge/excel#merge-excel-example": {
     "type": "file",
     "file": "output.xlsx",
     "path": "developer-guide/merge/excel/merge_excel_documents/output.xlsx",
-    "preview": "Binary file (XLSX, 18 KB)",
+    "preview": "Binary file (XLSX, 17 KB)",
     "function": "merge_excel_documents"
   },
   "developer-guide/merge/html#merge-html-example": {
     "type": "file",
     "file": "output.html",
     "path": "developer-guide/merge/html/merge_html_documents/output.html",
-    "preview": "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /><meta http-equiv=\"Content-Style-Type\" content=\"text/css\" /><meta name=\"generator\" content=\"Aspose.Words for .NET 26.4.0\" /><title></title></head><body style=\"font-family:'Times New Roman'; font-size:12pt\"><div><p style=\"margin-top:0pt; margin-bottom:0pt\"><a name=\"Bookmark1\"><span>Text inside a bookmark 1</span></a></p><p style=\"margin-top:12pt; margin-bottom:3pt; page-break-after:avoid; font-size:16pt; -aw-outline-l\n[TRUNCATED]",
+    "preview": "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /><meta http-equiv=\"Content-Style-Type\" content=\"text/css\" /><meta name=\"generator\" content=\"Aspose.Words for .NET 26.11.0\" /><title></title></head><body style=\"font-family:'Times New Roman'; font-size:12pt\"><div><p style=\"margin:0pt 30pt; font-size:22.5pt; background-color:#1f3a5f; -aw-outline-level:1\"><span style=\"font-family:Arial; font-weight:bold; color:#ffffff\">Harbor Lane News - December 2026</span></p><p style\n[TRUNCATED]",
     "function": "merge_html_documents"
+  },
+  "developer-guide/merge/images#merge-images-example": {
+    "type": "file",
+    "file": "output.jpg",
+    "path": "developer-guide/merge/images/merge_image_documents/output.jpg",
+    "preview": "Binary file (JPG, 65 KB)",
+    "function": "merge_image_documents"
   },
   "developer-guide/merge/pdf#merge-pdf-example": {
     "type": "file",
     "file": "output.pdf",
     "path": "developer-guide/merge/pdf/merge_pdf_documents/output.pdf",
-    "preview": "Binary file (PDF, 252 KB)",
+    "preview": "Binary file (PDF, 602 KB)",
     "function": "merge_pdf_documents"
   },
   "developer-guide/merge/pdf#merge-pdf-bookmarks-example": {
     "type": "file",
     "file": "output.pdf",
     "path": "developer-guide/merge/pdf/merge_pdf_with_bookmarks/output.pdf",
-    "preview": "Binary file (PDF, 252 KB)",
+    "preview": "Binary file (PDF, 602 KB)",
     "function": "merge_pdf_with_bookmarks"
   },
   "developer-guide/merge/powerpoint#merge-powerpoint-example": {
     "type": "file",
     "file": "output.pptx",
     "path": "developer-guide/merge/powerpoint/merge_powerpoint_documents/output.pptx",
-    "preview": "Binary file (PPTX, 88 KB)",
+    "preview": "Binary file (PPTX, 348 KB)",
     "function": "merge_powerpoint_documents"
   },
   "developer-guide/merge/text#merge-text-example": {
     "type": "file",
     "file": "output.txt",
     "path": "developer-guide/merge/text/merge_text_documents/output.txt",
-    "preview": "﻿EXAMPLE 1 EXAMPLE 1 EXAMPLE 1\nEXAMPLE 2 EXAMPLE 2 EXAMPLE 2\nEXAMPLE 3 EXAMPLE 3 EXAMPLE 3\nEXAMPLE 4 EXAMPLE 4 EXAMPLE 4\nEXAMPLE 5 EXAMPLE 5 EXAMPLE 5\nEXAMPLE 6 EXAMPLE 6 EXAMPLE 6\nEXAMPLE 1 EXAMPLE 1 EXAMPLE 1\nEXAMPLE 2 EXAMPLE 2 EXAMPLE 2\nEXAMPLE 3 EXAMPLE 3 EXAMPLE 3\nEXAMPLE 4 EXAMPLE 4 EXAMPLE 4\n[TRUNCATED]",
+    "preview": "QD-1  05:15  Truck 1, route West 1: 24 cages loaded, seal 48211, driver Theo Grant.\nQD-2  05:40  Truck 2, route West 2: 18 cages loaded, seal 48212.\nQD-3  06:05  Truck 3, route Coast: 21 cages and 4 chilled totes, seal 48213.\nQD-4  06:30  Truck 1 left 10 minutes late: one pallet had to be wrapped again.\nQD-5  09:20  A late order for Harbourside Bistro added to truck 5, route West 2.\nQD-6  14:00  The east side's orders now go to North Pier; Quayside dispatch closes at 22:00.\nND-1  05:30  The nigh\n[TRUNCATED]",
     "function": "merge_text_documents"
   },
   "developer-guide/merge/word#merge-word-example": {
     "type": "file",
     "file": "output.docx",
     "path": "developer-guide/merge/word/merge_word_documents/output.docx",
-    "preview": "Binary file (DOCX, 8 KB)",
+    "preview": "Binary file (DOCX, 12 KB)",
     "function": "merge_word_documents"
   },
   "developer-guide/merge/word#merge-word-continuous-example": {
     "type": "file",
     "file": "output.docx",
     "path": "developer-guide/merge/word/merge_word_documents_continuous/output.docx",
-    "preview": "Binary file (DOCX, 8 KB)",
+    "preview": "Binary file (DOCX, 12 KB)",
     "function": "merge_word_documents_continuous"
   },
   "developer-guide/page-preview#page-preview-example": {
@@ -112,21 +126,21 @@
       "page-1.png",
       "page-2.png"
     ],
-    "preview": "page-1.png (46 KB)\npage-2.png (46 KB)",
+    "preview": "page-1.png (1897 KB)\npage-2.png (209 KB)",
     "function": "generate_page_previews"
   },
   "developer-guide/security-operations/add-document-password#add-document-password-example": {
     "type": "file",
     "file": "output.pdf",
     "path": "developer-guide/security-operations/add-document-password/add_document_password/output.pdf",
-    "preview": "Binary file (PDF, 86 KB)",
+    "preview": "Binary file (PDF, 204 KB)",
     "function": "add_document_password"
   },
   "developer-guide/security-operations/add-password-to-pdf-with-permissions#add-pdf-permissions-example": {
     "type": "file",
     "file": "output.pdf",
     "path": "developer-guide/security-operations/add-password-to-pdf-with-permissions/add_password_to_pdf_with_permissions/output.pdf",
-    "preview": "Binary file (PDF, 86 KB)",
+    "preview": "Binary file (PDF, 204 KB)",
     "function": "add_password_to_pdf_with_permissions"
   },
   "developer-guide/security-operations/check-document-password-protection#check-password-example": {
@@ -140,49 +154,63 @@
     "type": "file",
     "file": "output.pdf",
     "path": "developer-guide/security-operations/remove-document-password/remove_document_password/output.pdf",
-    "preview": "Binary file (PDF, 85 KB)",
+    "preview": "Binary file (PDF, 202 KB)",
     "function": "remove_document_password"
   },
   "developer-guide/security-operations/update-document-password#update-document-password-example": {
     "type": "file",
     "file": "output.pdf",
     "path": "developer-guide/security-operations/update-document-password/update_document_password/output.pdf",
-    "preview": "Binary file (PDF, 87 KB)",
+    "preview": "Binary file (PDF, 206 KB)",
     "function": "update_document_password"
+  },
+  "developer-guide/single-document-operations/_index#quick-remove-page": {
+    "type": "file",
+    "file": "output.pdf",
+    "path": "developer-guide/single-document-operations/_index/quick_remove_page/output.pdf",
+    "preview": "Binary file (PDF, 318 KB)",
+    "function": "quick_remove_page"
   },
   "developer-guide/single-document-operations/change-page-orientation#change-page-orientation-example": {
     "type": "file",
-    "file": "output.pdf",
-    "path": "developer-guide/single-document-operations/change-page-orientation/change_page_orientation/output.pdf",
-    "preview": "Binary file (PDF, 336 KB)",
+    "file": "output.docx",
+    "path": "developer-guide/single-document-operations/change-page-orientation/change_page_orientation/output.docx",
+    "preview": "Binary file (DOCX, 16 KB)",
     "function": "change_page_orientation"
   },
-  "developer-guide/single-document-operations/extract-pages#extract-pages-example": {
+  "developer-guide/single-document-operations/extract-pages#extract-pages-by-numbers": {
     "type": "file",
-    "file": "output.pdf",
-    "path": "developer-guide/single-document-operations/extract-pages/extract_pages_by_numbers/output.pdf",
-    "preview": "Binary file (PDF, 250 KB)",
+    "file": "extracted_pages.pdf",
+    "path": "developer-guide/single-document-operations/extract-pages/extract_pages_by_numbers/extracted_pages.pdf",
+    "preview": "Binary file (PDF, 311 KB)",
     "function": "extract_pages_by_numbers"
+  },
+  "developer-guide/single-document-operations/extract-pages#extract-pages-even-range": {
+    "type": "file",
+    "file": "even_pages.pdf",
+    "path": "developer-guide/single-document-operations/extract-pages/extract_pages_even_range/even_pages.pdf",
+    "preview": "Binary file (PDF, 210 KB)",
+    "function": "extract_pages_even_range"
   },
   "developer-guide/single-document-operations/move-page#move-page-example": {
     "type": "file",
     "file": "output.pdf",
     "path": "developer-guide/single-document-operations/move-page/move_document_page/output.pdf",
-    "preview": "Binary file (PDF, 418 KB)",
+    "preview": "Binary file (PDF, 524 KB)",
     "function": "move_document_page"
   },
   "developer-guide/single-document-operations/remove-pages#remove-pages-example": {
     "type": "file",
     "file": "output.pdf",
     "path": "developer-guide/single-document-operations/remove-pages/remove_document_pages/output.pdf",
-    "preview": "Binary file (PDF, 335 KB)",
+    "preview": "Binary file (PDF, 318 KB)",
     "function": "remove_document_pages"
   },
   "developer-guide/single-document-operations/rotate-pages#rotate-pages-example": {
     "type": "file",
     "file": "output.pdf",
     "path": "developer-guide/single-document-operations/rotate-pages/rotate_document_pages/output.pdf",
-    "preview": "Binary file (PDF, 337 KB)",
+    "preview": "Binary file (PDF, 321 KB)",
     "function": "rotate_document_pages"
   },
   "developer-guide/single-document-operations/split-document#split-document-example": {
@@ -197,7 +225,7 @@
       "part_1.pdf",
       "part_2.pdf"
     ],
-    "preview": "page_1.pdf (84 KB)\npage_2.pdf (84 KB)\npage_3.pdf (84 KB)\npart_0.pdf (84 KB)\npart_1.pdf (167 KB)\npart_2.pdf (168 KB)",
+    "preview": "page_1.pdf (310 KB)\npage_2.pdf (207 KB)\npage_3.pdf (208 KB)\npart_0.pdf (310 KB)\npart_1.pdf (209 KB)\npart_2.pdf (210 KB)",
     "function": "split_document"
   },
   "developer-guide/single-document-operations/split-text-file#split-text-file-example": {
@@ -205,32 +233,34 @@
     "file": "split-text-file-by-lines-outputs.zip",
     "path": "developer-guide/single-document-operations/split-text-file/split_text_file_by_lines/split-text-file-by-lines-outputs.zip",
     "contents": [
+      "interval_0.txt",
+      "interval_1.txt",
+      "interval_2.txt",
       "lines_0.txt",
-      "lines_1.txt",
-      "lines_2.txt"
+      "lines_1.txt"
     ],
-    "preview": "lines_0.txt (36 bytes)\nlines_1.txt (67 bytes)\nlines_2.txt (98 bytes)",
+    "preview": "interval_0.txt (90 bytes)\ninterval_1.txt (149 bytes)\ninterval_2.txt (263 bytes)\nlines_0.txt (71 bytes)\nlines_1.txt (85 bytes)",
     "function": "split_text_file_by_lines"
   },
   "developer-guide/single-document-operations/swap-pages#swap-pages-example": {
     "type": "file",
     "file": "output.pdf",
     "path": "developer-guide/single-document-operations/swap-pages/swap_document_pages/output.pdf",
-    "preview": "Binary file (PDF, 336 KB)",
+    "preview": "Binary file (PDF, 321 KB)",
     "function": "swap_document_pages"
   },
   "getting-started/quick-start-guide#example1-merge-docx": {
     "type": "file",
     "file": "output.docx",
     "path": "getting-started/quick-start-guide/merge_two_documents/output.docx",
-    "preview": "Binary file (DOCX, 8 KB)",
+    "preview": "Binary file (DOCX, 12 KB)",
     "function": "merge_two_documents"
   },
   "getting-started/quick-start-guide#example2-extract-pages": {
     "type": "file",
     "file": "output.pdf",
     "path": "getting-started/quick-start-guide/extract_pages_from_pdf/output.pdf",
-    "preview": "Binary file (PDF, 85 KB)",
+    "preview": "Binary file (PDF, 311 KB)",
     "function": "extract_pages_from_pdf"
   },
   "getting-started/quick-start-guide#example3-split-pdf": {
@@ -242,7 +272,133 @@
       "page_2.pdf",
       "page_3.pdf"
     ],
-    "preview": "page_1.pdf (84 KB)\npage_2.pdf (84 KB)\npage_3.pdf (84 KB)",
+    "preview": "page_1.pdf (310 KB)\npage_2.pdf (207 KB)\npage_3.pdf (208 KB)",
     "function": "split_document_pages"
+  },
+  "getting-started/use-cases/demo-billing-consolidator#billing-basic-consolidation": {
+    "type": "file",
+    "file": "billing-basic.pdf",
+    "path": "getting-started/use-cases/demo-billing-consolidator/consolidate_invoice_with_pdfs/billing-basic.pdf",
+    "preview": "Binary file (PDF, 820 KB)",
+    "function": "consolidate_invoice_with_pdfs"
+  },
+  "getting-started/use-cases/demo-billing-consolidator#billing-mixed-format-consolidation": {
+    "type": "file",
+    "file": "billing-mixed-format.pdf",
+    "path": "getting-started/use-cases/demo-billing-consolidator/consolidate_mixed_formats/billing-mixed-format.pdf",
+    "preview": "Binary file (PDF, 761 KB)",
+    "function": "consolidate_mixed_formats"
+  },
+  "getting-started/use-cases/demo-billing-consolidator#billing-protected-consolidation": {
+    "type": "file",
+    "file": "billing-protected.pdf",
+    "path": "getting-started/use-cases/demo-billing-consolidator/consolidate_protected_invoice/billing-protected.pdf",
+    "preview": "Binary file (PDF, 624 KB)",
+    "function": "consolidate_protected_invoice"
+  },
+  "getting-started/use-cases/demo-billing-consolidator#billing-selective-pages-consolidation": {
+    "type": "file",
+    "file": "billing-selective-pages.pdf",
+    "path": "getting-started/use-cases/demo-billing-consolidator/consolidate_selected_pages/billing-selective-pages.pdf",
+    "preview": "Binary file (PDF, 817 KB)",
+    "function": "consolidate_selected_pages"
+  },
+  "getting-started/use-cases/how-to-merge-archives-to-zip-using-python-net#merge-archives-to-zip": {
+    "type": "file",
+    "file": "merged.zip",
+    "path": "getting-started/use-cases/how-to-merge-archives-to-zip-using-python-net/merge_archives_to_zip/merged.zip",
+    "preview": "Binary file (ZIP, 1.8 MB)",
+    "function": "merge_archives_to_zip"
+  },
+  "getting-started/use-cases/how-to-merge-bmp-images-using-python-net#merge-bmp-images-vertically": {
+    "type": "file",
+    "file": "merged.bmp",
+    "path": "getting-started/use-cases/how-to-merge-bmp-images-using-python-net/merge_bmp_images_vertically/merged.bmp",
+    "preview": "Binary file (BMP, 3.2 MB)",
+    "function": "merge_bmp_images_vertically"
+  },
+  "getting-started/use-cases/how-to-merge-jpg-images-using-python-net#merge-jpg-images-vertically": {
+    "type": "file",
+    "file": "merged.jpg",
+    "path": "getting-started/use-cases/how-to-merge-jpg-images-using-python-net/merge_jpg_images_vertically/merged.jpg",
+    "preview": "Binary file (JPG, 113 KB)",
+    "function": "merge_jpg_images_vertically"
+  },
+  "getting-started/use-cases/how-to-merge-png-images-using-python-net#merge-png-images-horizontally": {
+    "type": "file",
+    "file": "merged.png",
+    "path": "getting-started/use-cases/how-to-merge-png-images-using-python-net/merge_png_images_horizontally/merged.png",
+    "preview": "Binary file (PNG, 787 KB)",
+    "function": "merge_png_images_horizontally"
+  },
+  "product-overview#product-overview-merge-pdf": {
+    "type": "file",
+    "file": "output.pdf",
+    "path": "product-overview/merge_pdf_documents/output.pdf",
+    "preview": "Binary file (PDF, 595 KB)",
+    "function": "merge_pdf_documents"
+  },
+  "product-overview#product-overview-merge-pdf-options": {
+    "type": "file",
+    "file": "output.pdf",
+    "path": "product-overview/merge_pdf_with_options/output.pdf",
+    "preview": "Binary file (PDF, 795 KB)",
+    "function": "merge_pdf_with_options"
+  },
+  "developer-guide/import-documents/add-document-to-diagram-via-ole#add-document-to-diagram-via-ole": {
+    "type": "file",
+    "file": "output.vsdx",
+    "path": "developer-guide/import-documents/add-document-to-diagram-via-ole/add_document_to_diagram_via_ole/output.vsdx",
+    "preview": "Binary file (VSDX, 464 KB)",
+    "function": "add_document_to_diagram_via_ole"
+  },
+  "developer-guide/import-documents/how-to-add-attachment-to-pdf-document#add-attachment-to-pdf-document": {
+    "type": "file",
+    "file": "output.pdf",
+    "path": "developer-guide/import-documents/how-to-add-attachment-to-pdf-document/add_attachment_to_pdf_document/output.pdf",
+    "preview": "Binary file (PDF, 456 KB)",
+    "function": "add_attachment_to_pdf_document"
+  },
+  "developer-guide/loading-documents/skip-external-resources#supply-prefetched-resources": {
+    "type": "file",
+    "file": "output.html",
+    "path": "developer-guide/loading-documents/skip-external-resources/supply_prefetched_resources/output.html",
+    "preview": "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /><meta http-equiv=\"Content-Style-Type\" content=\"text/css\" /><meta name=\"generator\" content=\"Aspose.Words for .NET 26.11.0\" /><title></title></head><body style=\"font-family:'Times New Roman'; font-size:12pt\"><div><p style=\"margin:0pt 18pt 16.1pt; border-bottom:3pt solid #2e8b7a; padding-bottom:6pt; font-size:24pt; -aw-outline-level:1\"><span style=\"font-family:Arial; font-weight:bold; color:#1f3a5f\">Welcome to the orde\n[TRUNCATED]",
+    "function": "supply_prefetched_resources"
+  },
+  "developer-guide/merge/audio#merge-audio-example": {
+    "type": "file",
+    "file": "output.mp3",
+    "path": "developer-guide/merge/audio/merge_mp3_files/output.mp3",
+    "preview": "Binary file (MP3, 88 KB)",
+    "function": "merge_mp3_files"
+  },
+  "developer-guide/merge/excel#merge-spreadsheet-rows-example": {
+    "type": "file",
+    "file": "q1.xlsx",
+    "path": "developer-guide/merge/excel/merge_spreadsheet_rows/q1.xlsx",
+    "preview": "Binary file (XLSX, 10 KB)",
+    "function": "merge_spreadsheet_rows"
+  },
+  "developer-guide/merge/merge-pages-in-arbitrary-order#merge-pages-in-order-as-range": {
+    "type": "file",
+    "file": "output.docx",
+    "path": "developer-guide/merge/merge-pages-in-arbitrary-order/merge_pages_in_order_as_range/output.docx",
+    "preview": "Binary file (DOCX, 13 KB)",
+    "function": "merge_pages_in_order_as_range"
+  },
+  "developer-guide/merge/merge-pages-in-arbitrary-order#merge-pages-in-order-by-number": {
+    "type": "file",
+    "file": "output.docx",
+    "path": "developer-guide/merge/merge-pages-in-arbitrary-order/merge_pages_in_order_by_number/output.docx",
+    "preview": "Binary file (DOCX, 13 KB)",
+    "function": "merge_pages_in_order_by_number"
+  },
+  "developer-guide/merge/merge-pages-in-arbitrary-order#merge-pages-in-order-by-page": {
+    "type": "file",
+    "file": "output.docx",
+    "path": "developer-guide/merge/merge-pages-in-arbitrary-order/merge_pages_in_order_by_page/output.docx",
+    "preview": "Binary file (DOCX, 13 KB)",
+    "function": "merge_pages_in_order_by_page"
   }
 }

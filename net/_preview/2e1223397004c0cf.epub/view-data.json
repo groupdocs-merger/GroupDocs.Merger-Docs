@@ -1,0 +1,37 @@
+{
+  "file": "merger/net/_preview/2e1223397004c0cf.epub",
+  "fileName": "sample2.epub",
+  "fileType": "epub",
+  "canPrint": false,
+  "searchTerm": null,
+  "pages": [
+    {
+      "number": 1,
+      "width": 595,
+      "height": 842,
+      "pageUrl": "/merger/net/_preview/2e1223397004c0cf.epub/page-1.png",
+      "thumbUrl": "/merger/net/_preview/2e1223397004c0cf.epub/page-1.png"
+    },
+    {
+      "number": 2,
+      "width": 595,
+      "height": 842,
+      "pageUrl": "/merger/net/_preview/2e1223397004c0cf.epub/page-2.jpg",
+      "thumbUrl": "/merger/net/_preview/2e1223397004c0cf.epub/page-2.jpg"
+    },
+    {
+      "number": 3,
+      "width": 595,
+      "height": 842,
+      "pageUrl": "/merger/net/_preview/2e1223397004c0cf.epub/page-3.jpg",
+      "thumbUrl": "/merger/net/_preview/2e1223397004c0cf.epub/page-3.jpg"
+    },
+    {
+      "number": 4,
+      "width": 595,
+      "height": 842,
+      "pageUrl": "/merger/net/_preview/2e1223397004c0cf.epub/page-4.jpg",
+      "thumbUrl": "/merger/net/_preview/2e1223397004c0cf.epub/page-4.jpg"
+    }
+  ]
+}

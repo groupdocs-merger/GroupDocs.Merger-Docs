@@ -23,12 +23,35 @@ Please check the guide below and learn how to add PDF document attachment in 3 s
 
 The following code sample demonstrates how to add add PowerPoint presentation attachment to PDF document:
 
+{{< tabs "add-attachment-to-pdf" >}}
+{{< tab "C#" >}}
 ```csharp
-using (Merger merger = new Merger(@"c:\sample.pdf"))
-{
-	PdfAttachmentOptions pdfAttachmentOptions = new PdfAttachmentOptions(@"c:\presentation-attachment.ppt");
-    merger.ImportDocument(pdfAttachmentOptions);
-    merger.Save(@"c:\document-with-attachment.pdf");
-}
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
 
+using (Merger merger = new Merger("sample.pdf"))
+{
+    PdfAttachmentOptions pdfAttachmentOptions = new PdfAttachmentOptions("presentation-attachment.ppt");
+    merger.ImportDocument(pdfAttachmentOptions);
+    merger.Save("./document-with-attachment.pdf");
+}
 ```
+{{< /tab >}}
+{{< tab "sample.pdf" >}}
+{{< tab-text >}}
+`sample.pdf` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/import-documents/how-to-add-attachment-to-pdf-document/sample.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "presentation-attachment.ppt" >}}
+{{< tab-text >}}
+`presentation-attachment.ppt` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/import-documents/how-to-add-attachment-to-pdf-document/presentation-attachment.ppt) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "document-with-attachment.pdf" >}}  
+```text
+Binary file (PDF, 456 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/import-documents/how-to-add-attachment-to-pdf-document/AddAttachmentToPdf/document-with-attachment.pdf)
+{{< /tab >}}
+{{< /tabs >}}

@@ -74,8 +74,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.html" >}}  
 ```text
-<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta http-equiv="Content-Style-Type" content="text/css" /><meta name="generator" content="Aspose.Words for .NET 26.4.0" /><title></title></head><body style="font-family:'Times New Roman'; font-size:12pt"><div><p style="margin-top:0pt; margin-bottom:0pt"><a name="Bookmark1"><span>Text inside a bookmark 1</span></a></p><p style="margin-top:12pt; margin-bottom:3pt; page-break-after:avoid; font-size:16pt; -aw-outline-l
-[TRUNCATED]
+HTML file (113 KB)
 ```
 [Download full output](/merger/python-net/_output_files/developer-guide/merge/html/merge_html_documents/output.html)
 {{< /tab >}}

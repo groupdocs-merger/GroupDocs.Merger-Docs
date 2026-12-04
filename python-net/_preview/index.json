@@ -1,0 +1,458 @@
+{
+  "version": 1,
+  "urlPrefix": "/merger/python-net/_preview",
+  "settings": {
+    "maxPages": 10,
+    "scale": 1.5,
+    "maxWidth": 1600,
+    "jpg": "over 250 KB, quality 85",
+    "evaluation": false,
+    "viewer": "26.9.0.0",
+    "layout": 3
+  },
+  "html": true,
+  "zips": true,
+  "files": {
+    "_output_files/_index/quick-example/merged.docx": {
+      "id": "dae38fce95fcf0f0.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/import-documents/add-document-to-diagram-via-ole/add_document_to_diagram_via_ole/output.vsdx": {
+      "id": "3a668c72f61b3b23.vsdx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 1588,
+      "height": 1123
+    },
+    "_output_files/developer-guide/loading-documents/skip-external-resources/supply_prefetched_resources/output.html": {
+      "id": "93d5eb200cd67564.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 816,
+      "height": 1056
+    },
+    "_output_files/developer-guide/merge/archives/merge_archive_documents/output.zip": {
+      "id": "487138fa71883b8e.zip",
+      "skip": "not pages"
+    },
+    "_output_files/developer-guide/merge/epub/merge_epub_documents/output.epub": {
+      "id": "d69e7ca59d51c7ec.epub",
+      "pages": 9,
+      "total": 9,
+      "first": "page-1.png",
+      "width": 601,
+      "height": 842
+    },
+    "_output_files/developer-guide/merge/excel/merge_excel_documents/output.xlsx": {
+      "id": "1a17c9685dbfc35a.xlsx",
+      "pages": 5,
+      "total": 5,
+      "first": "page-1.png",
+      "width": 1122,
+      "height": 793
+    },
+    "_output_files/developer-guide/merge/excel/merge_spreadsheet_rows/q1.xlsx": {
+      "id": "0dec55a3818949a9.xlsx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 1056,
+      "height": 816
+    },
+    "_output_files/developer-guide/merge/html/merge_html_documents/output.html": {
+      "id": "ed20532c5d3c17da.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 816,
+      "height": 1056
+    },
+    "_output_files/developer-guide/merge/merge-pages-in-arbitrary-order/merge_pages_in_order_as_range/output.docx": {
+      "id": "d556e368331b0ebc.docx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/merge/merge-pages-in-arbitrary-order/merge_pages_in_order_by_number/output.docx": {
+      "id": "2ac5ff1039146b6b.docx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/merge/merge-pages-in-arbitrary-order/merge_pages_in_order_by_page/output.docx": {
+      "id": "1d0fc2535991ae1f.docx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/merge/powerpoint/merge_powerpoint_documents/output.pptx": {
+      "id": "cc94768388d67c4f.pptx",
+      "pages": 9,
+      "total": 9,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_output_files/developer-guide/merge/word/merge_word_documents/output.docx": {
+      "id": "527bd3c36b62dc78.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/merge/word/merge_word_documents_continuous/output.docx": {
+      "id": "11dbbea6399d0156.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/developer-guide/page-preview/generate_page_previews/generate-page-previews-outputs.zip": {
+      "id": "5fd7cee20fa84e5a.png",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.jpg",
+      "width": 2479,
+      "height": 3508
+    },
+    "_output_files/developer-guide/single-document-operations/change-page-orientation/change_page_orientation/output.docx": {
+      "id": "0accd49c1e59fbe5.docx",
+      "pages": 10,
+      "total": 10,
+      "first": "page-1.png",
+      "width": 841,
+      "height": 595
+    },
+    "_output_files/developer-guide/single-document-operations/split-document/split_document/split-document-outputs.zip": {
+      "id": "98c593d91e5d0e6c.zip",
+      "skip": "not pages"
+    },
+    "_output_files/developer-guide/single-document-operations/split-text-file/split_text_file_by_lines/split-text-file-by-lines-outputs.zip": {
+      "id": "7dba37664a82d8ec.zip",
+      "skip": "not pages"
+    },
+    "_output_files/getting-started/quick-start-guide/merge_two_documents/output.docx": {
+      "id": "c5fd152d06f9269e.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_output_files/getting-started/quick-start-guide/split_document_pages/split-document-pages-outputs.zip": {
+      "id": "d2993e880536df7e.zip",
+      "skip": "not pages"
+    },
+    "_output_files/getting-started/use-cases/how-to-merge-archives-to-zip-using-python-net/merge_archives_to_zip/merged.zip": {
+      "id": "e8d07ae38b1e2348.zip",
+      "skip": "not pages"
+    },
+    "_sample_files/developer-guide/import-documents/add-document-to-diagram-via-ole/embedded.pptx": {
+      "id": "5b7d30d18fc65db7.pptx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/developer-guide/import-documents/add-document-to-diagram-via-ole/input.vsdx": {
+      "id": "ee681af64b15ac6d.vsdx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 1588,
+      "height": 1123
+    },
+    "_sample_files/developer-guide/import-documents/add-document-to-presentation-via-ole/input.ppt": {
+      "id": "22d16145f8aa1da5.ppt",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/developer-guide/import-documents/add-document-to-spreadsheet-via-ole/input.xlsx": {
+      "id": "e12d032eb1890277.xlsx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 793,
+      "height": 1122
+    },
+    "_sample_files/developer-guide/import-documents/add-document-to-word-processing-via-ole/input.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/import-documents/how-to-add-attachment-to-pdf-document/attachment.ppt": {
+      "id": "22d16145f8aa1da5.ppt",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/developer-guide/loading-documents/skip-external-resources/input.html": {
+      "id": "e0e16f94161f4e9f.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 816,
+      "height": 1056
+    },
+    "_sample_files/developer-guide/loading-documents/skip-external-resources/input2.html": {
+      "id": "684806019b74d980.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 816,
+      "height": 1056
+    },
+    "_sample_files/developer-guide/loading-documents/skip-external-resources/trusted-document.docx": {
+      "id": "0e823976565ebebd.docx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/loading-documents/skip-external-resources/trusted-document2.docx": {
+      "id": "ef1b376d77542f3b.docx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/archives/input.zip": {
+      "id": "a9eb46827c71dc3e.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 640,
+      "height": 150,
+      "files": 4
+    },
+    "_sample_files/developer-guide/merge/archives/input2.zip": {
+      "id": "dd065254378b62d5.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 640,
+      "height": 150,
+      "files": 4
+    },
+    "_sample_files/developer-guide/merge/epub/input.epub": {
+      "id": "bf275da09d2db850.epub",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 842
+    },
+    "_sample_files/developer-guide/merge/epub/input2.epub": {
+      "id": "2e1223397004c0cf.epub",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 842
+    },
+    "_sample_files/developer-guide/merge/excel/february.xlsx": {
+      "id": "2ccf24fb67a6ec76.xlsx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 1056,
+      "height": 816
+    },
+    "_sample_files/developer-guide/merge/excel/input.xlsx": {
+      "id": "39082e3abbeb0f07.xlsx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.png",
+      "width": 1122,
+      "height": 793
+    },
+    "_sample_files/developer-guide/merge/excel/input2.xlsx": {
+      "id": "e12d032eb1890277.xlsx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 793,
+      "height": 1122
+    },
+    "_sample_files/developer-guide/merge/excel/january.xlsx": {
+      "id": "f9eabba743ed1736.xlsx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 1056,
+      "height": 816
+    },
+    "_sample_files/developer-guide/merge/excel/march.xlsx": {
+      "id": "1311c02d35f9b33c.xlsx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 1056,
+      "height": 816
+    },
+    "_sample_files/developer-guide/merge/html/input.html": {
+      "id": "fecc57eabc1973ef.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 816,
+      "height": 1056
+    },
+    "_sample_files/developer-guide/merge/html/input2.html": {
+      "id": "88bb791248601ab9.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 816,
+      "height": 1056
+    },
+    "_sample_files/developer-guide/merge/merge-pages-in-arbitrary-order/input.docx": {
+      "id": "e8c4e991ee7b5c6a.docx",
+      "pages": 10,
+      "total": 10,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/merge-pages-in-arbitrary-order/input2.docx": {
+      "id": "d2fb34d442395267.docx",
+      "pages": 4,
+      "total": 4,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/powerpoint/input.pptx": {
+      "id": "5b7d30d18fc65db7.pptx",
+      "pages": 6,
+      "total": 6,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/developer-guide/merge/powerpoint/input2.pptx": {
+      "id": "648329b95e4aeb6a.pptx",
+      "pages": 3,
+      "total": 3,
+      "first": "page-1.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    "_sample_files/developer-guide/merge/word/input.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/merge/word/input2.docx": {
+      "id": "859f59e7bfaa49eb.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/developer-guide/single-document-operations/change-page-orientation/input.docx": {
+      "id": "e8c4e991ee7b5c6a.docx",
+      "pages": 10,
+      "total": 10,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/document1.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/document2.docx": {
+      "id": "859f59e7bfaa49eb.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/getting-started/quick-start-guide/input.docx": {
+      "id": "c4487927457a9065.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/getting-started/quick-start-guide/input2.docx": {
+      "id": "859f59e7bfaa49eb.docx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/getting-started/use-cases/demo-billing-consolidator/documents/warranty.docx": {
+      "id": "1cf9e5b123d82eb2.docx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 595,
+      "height": 841
+    },
+    "_sample_files/getting-started/use-cases/how-to-merge-archives-to-zip-using-python-net/sample1.zip": {
+      "id": "a9eb46827c71dc3e.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 640,
+      "height": 150,
+      "files": 4
+    },
+    "_sample_files/getting-started/use-cases/how-to-merge-archives-to-zip-using-python-net/sample2.zip": {
+      "id": "dd065254378b62d5.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 640,
+      "height": 150,
+      "files": 4
+    },
+    "_sample_files/getting-started/use-cases/how-to-merge-archives-to-zip-using-python-net/sample3.zip": {
+      "id": "ee691e4bbc4c0707.html",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.html",
+      "width": 640,
+      "height": 150,
+      "files": 4
+    }
+  }
+}

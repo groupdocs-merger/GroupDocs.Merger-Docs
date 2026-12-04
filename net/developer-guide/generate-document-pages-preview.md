@@ -28,53 +28,66 @@ Stream that were created by [CreatePageStream](https://reference.groupdocs.com/m
 GroupDocs.Merger expects [CreatePageStream](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.common/createpagestream) delegate to obtain each page stream for image preview generation process
 
 ```csharp
-private static Stream CreatePageStream(int pageNumber)
+static Stream CreatePageStream(int pageNumber)
 {
-    string imageFilePath = Path.Combine("GeneratePreviewFolder", "image-" + pageNumber.ToString() + ".jpg");
-    var folder = Path.GetDirectoryName(imageFilePath);
-    if(!Directory.Exists(folder))
-    {
-        Directory.CreateDirectory(folder);
-    }
-    return new System.IO.FileStream(imageFilePath, FileMode.Create);
+    // One JPEG file for each page, in the GeneratePreviewFolder folder
+    Directory.CreateDirectory("GeneratePreviewFolder");
+    return File.Create(Path.Combine("GeneratePreviewFolder", "image-" + pageNumber + ".jpg"));
 }
 ```
 
 ## ReleasePageStream delegate implementation
 
 ```csharp
-private static void ReleasePageStream(int pageNumber, Stream pageStream)
+static void ReleasePageStream(int pageNumber, Stream pageStream)
 {
-     pageStream.Dispose();
-     string imageFilePath = Path.Combine("GeneratePreviewFolder", "image-" + pageNumber.ToString() + ".jpg");
-     Console.WriteLine("Image file {0} is ready for preview", imageFilePath);
+    // The image is complete once its stream is closed
+    pageStream.Dispose();
+    Console.WriteLine("Image file {0} is ready for preview", Path.Combine("GeneratePreviewFolder", "image-" + pageNumber + ".jpg"));
 }
 ```
 
 ## Generate document preview from file on local disk
 
+{{< tabs "generate-preview-images" >}}
+{{< tab "C#" >}}
 ```csharp
-public static void GetPreview()
-{   
-    string filePath = @"c:\sample.xlsx";
-    using (Merger merger = new Merger(filePath))
-    {
-        IPreviewOptions previewOption = new PreviewOptions(CreatePageStream, PreviewMode.JPEG);
-        merger.GeneratePreview(previewOption);
-    }
-}
- 
-private static Stream CreatePageStream(int pageNumber)
+using System.IO;
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+using (Merger merger = new Merger("sample.xlsx"))
 {
-    string imageFilePath = Path.Combine("GeneratePreviewFolder", "image-" + pageNumber.ToString() + ".jpg");
-    var folder = Path.GetDirectoryName(imageFilePath);
-    if(!Directory.Exists(folder))
-    {
-        Directory.CreateDirectory(folder);
-    }
-    return new System.IO.FileStream(imageFilePath, FileMode.Create);
+    IPreviewOptions previewOption = new PreviewOptions(CreatePageStream, PreviewMode.JPEG);
+    merger.GeneratePreview(previewOption);
+}
+
+static Stream CreatePageStream(int pageNumber)
+{
+    // One JPEG file for each page, in the GeneratePreviewFolder folder
+    Directory.CreateDirectory("GeneratePreviewFolder");
+    return File.Create(Path.Combine("GeneratePreviewFolder", "image-" + pageNumber + ".jpg"));
 }
 ```
+{{< /tab >}}
+{{< tab "sample.xlsx" >}}
+{{< tab-text >}}
+`sample.xlsx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/generate-document-pages-preview/sample.xlsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "generate-preview-images.zip" >}}  
+```text
+GeneratePreviewFolder/image-1.jpg (565 KB)
+GeneratePreviewFolder/image-2.jpg (567 KB)
+GeneratePreviewFolder/image-3.jpg (570 KB)
+GeneratePreviewFolder/image-4.jpg (577 KB)
+GeneratePreviewFolder/image-5.jpg (577 KB)
+GeneratePreviewFolder/image-6.jpg (589 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/generate-document-pages-preview/GeneratePreviewImages/generate-preview-images.zip)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Set the preview size
 
@@ -86,51 +99,101 @@ Use the `Width` and `Height` properties of [PreviewOptions](https://reference.gr
 
 The `Resolution` property sets the resolution of the rendered images.
 
+{{< tabs "generate-preview-images-of-size" >}}
+{{< tab "C#" >}}
 ```csharp
-public static void GetPreviewOfSize()
+using System.IO;
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+using (Merger merger = new Merger("sample.docx"))
 {
-    string filePath = @"c:\sample.docx";
-    using (Merger merger = new Merger(filePath))
-    {
-        PreviewOptions previewOption = new PreviewOptions(CreatePageStream, PreviewMode.JPEG);
-        // Every preview image will be 800 pixels wide; the height follows the page's aspect ratio
-        previewOption.Width = 800;
-        merger.GeneratePreview(previewOption);
-    }
+    PreviewOptions previewOption = new PreviewOptions(CreatePageStream, PreviewMode.JPEG);
+    // Every preview image will be 800 pixels wide; the height follows the page's aspect ratio
+    previewOption.Width = 800;
+    merger.GeneratePreview(previewOption);
+}
+
+static Stream CreatePageStream(int pageNumber)
+{
+    // One JPEG file for each page, in the GeneratePreviewFolder folder
+    Directory.CreateDirectory("GeneratePreviewFolder");
+    return File.Create(Path.Combine("GeneratePreviewFolder", "image-" + pageNumber + ".jpg"));
 }
 ```
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/generate-document-pages-preview/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "generate-preview-images-of-size.zip" >}}  
+```text
+GeneratePreviewFolder/image-1.jpg (43 KB)
+GeneratePreviewFolder/image-10.jpg (40 KB)
+GeneratePreviewFolder/image-2.jpg (42 KB)
+GeneratePreviewFolder/image-3.jpg (43 KB)
+GeneratePreviewFolder/image-4.jpg (39 KB)
+GeneratePreviewFolder/image-5.jpg (41 KB)
+GeneratePreviewFolder/image-6.jpg (40 KB)
+GeneratePreviewFolder/image-7.jpg (45 KB)
+GeneratePreviewFolder/image-8.jpg (41 KB)
+GeneratePreviewFolder/image-9.jpg (41 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/generate-document-pages-preview/GeneratePreviewImagesOfSize/generate-preview-images-of-size.zip)
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Generate document preview with custom stream releasing delegate
 
+{{< tabs "generate-preview-images-with-release" >}}
+{{< tab "C#" >}}
 ```csharp
-public static void GetPreview()
+using System;
+using System.IO;
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+using (Merger merger = new Merger("sample.xlsx"))
 {
-    string filePath = @"c:\sample.xlsx";
-    using (Merger merger = new Merger(filePath))
-    {
-        IPreviewOptions previewOption = new PreviewOptions(CreatePageStream, ReleasePageStream, PreviewMode.JPEG);
-        merger.GeneratePreview(previewOption);
-    }
-}
- 
-private static Stream CreatePageStream(int pageNumber)
-{
-    string imageFilePath = Path.Combine("GeneratePreviewFolder", "image-" + pageNumber.ToString() + ".jpg");
-    var folder = Path.GetDirectoryName(imageFilePath);
-    if(!Directory.Exists(folder))
-    {
-        Directory.CreateDirectory(folder);
-    }
-    return new System.IO.FileStream(imageFilePath, FileMode.Create);
+    IPreviewOptions previewOption = new PreviewOptions(CreatePageStream, ReleasePageStream, PreviewMode.JPEG);
+    merger.GeneratePreview(previewOption);
 }
 
-private static void ReleasePageStream(int pageNumber, Stream pageStream)
+static Stream CreatePageStream(int pageNumber)
 {
-     pageStream.Dispose();
-     string imageFilePath = Path.Combine("GeneratePreviewFolder", "image-" + pageNumber.ToString() + ".jpg");
-     Console.WriteLine("Image file {0} is ready for preview", imageFilePath);
+    // One JPEG file for each page, in the GeneratePreviewFolder folder
+    Directory.CreateDirectory("GeneratePreviewFolder");
+    return File.Create(Path.Combine("GeneratePreviewFolder", "image-" + pageNumber + ".jpg"));
+}
+
+static void ReleasePageStream(int pageNumber, Stream pageStream)
+{
+    // The image is complete once its stream is closed
+    pageStream.Dispose();
+    Console.WriteLine("Image file {0} is ready for preview", Path.Combine("GeneratePreviewFolder", "image-" + pageNumber + ".jpg"));
 }
 ```
+{{< /tab >}}
+{{< tab "sample.xlsx" >}}
+{{< tab-text >}}
+`sample.xlsx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/generate-document-pages-preview/sample.xlsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "generate-preview-images-with-release.zip" >}}  
+```text
+GeneratePreviewFolder/image-1.jpg (565 KB)
+GeneratePreviewFolder/image-2.jpg (567 KB)
+GeneratePreviewFolder/image-3.jpg (570 KB)
+GeneratePreviewFolder/image-4.jpg (577 KB)
+GeneratePreviewFolder/image-5.jpg (577 KB)
+GeneratePreviewFolder/image-6.jpg (589 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/generate-document-pages-preview/GeneratePreviewImagesWithRelease/generate-preview-images-with-release.zip)
+{{< /tab >}}
+{{< /tabs >}}
 
 {{< alert style="info" >}}
 NOTE: Stream that was created over [CreatePageStream](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.common/createpagestream) delegate will be disposed automatically once after generation of preview image. If you need to implement custom image preview stream disposing you have to pass additional argument [ReleasePageStream](https://reference.groupdocs.com/merger/net/groupdocs.merger.domain.common/releasepagestream) to clean up resources.

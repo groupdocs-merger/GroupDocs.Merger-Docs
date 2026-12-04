@@ -28,38 +28,38 @@ from groupdocs.merger.domain.options import OrientationOptions, OrientationMode
 
 def change_page_orientation():
     # Load the source Word document
-    with Merger("./input.pdf") as merger:
+    with Merger("./input.docx") as merger:
         # Set pages 1 and 2 to Landscape orientation
         merger.change_orientation(OrientationOptions(OrientationMode.LANDSCAPE, [1, 2]))
         # Save the document with the updated page orientations
-        merger.save("./output.pdf")
+        merger.save("./output.docx")
 
 if __name__ == "__main__":
     change_page_orientation()
 ```
 {{< /tab >}}
-{{< tab "input.pdf" >}}
+{{< tab "input.docx" >}}
 {{< tab-text >}}
-`input.pdf` is a sample file used in this example. Click [here](/merger/python-net/_sample_files/developer-guide/single-document-operations/change-page-orientation/input.pdf) to download it.
+`input.docx` is a sample file used in this example. Click [here](/merger/python-net/_sample_files/developer-guide/single-document-operations/change-page-orientation/input.docx) to download it.
 {{< /tab-text >}}
 {{< /tab >}}
-{{< tab "output.pdf" >}}  
+{{< tab "output.docx" >}}  
 ```text
-Binary file (PDF, 336 KB)
+Binary file (DOCX, 16 KB)
 ```
-[Download full output](/merger/python-net/_output_files/developer-guide/single-document-operations/change-page-orientation/change_page_orientation/output.pdf)
+[Download full output](/merger/python-net/_output_files/developer-guide/single-document-operations/change-page-orientation/change_page_orientation/output.docx)
 {{< /tab >}}
 {{< /tabs >}}
 
 ### Explanation
 
-- **Load source document**: `Merger("./input.pdf")` opens the document as a context manager, ensuring resources are released on exit.
+- **Load source document**: `Merger("./input.docx")` opens the document as a context manager, ensuring resources are released on exit.
 - **`OrientationOptions(OrientationMode.LANDSCAPE, [1, 2])`**: the first argument is the orientation enum; the second argument is a **list** of 1-based page numbers. Use `OrientationMode.LANDSCAPE` or `OrientationMode.PORTRAIT`.
 - **`merger.change_orientation()`**: the correct Python method name. Do not use `merger.orientation()` — that method does not exist.
-- **`merger.save("./output.pdf")`**: writes the document with the updated page orientations to the specified path.
+- **`merger.save("./output.docx")`**: writes the document with the updated page orientations to the specified path. Page 7 of the sample handbook, a site map, was landscape already, so the result has landscape pages 1, 2 and 7.
 
 {{< alert style="tip" >}}
-Page orientation changes are primarily meaningful for word-processing formats such as DOCX and DOC. Using `change_orientation()` on PDF files rewrites the page layout; for visual rotation of PDF page content, use [Rotate pages]({{< ref "merger/python-net/developer-guide/single-document-operations/rotate-pages" >}}) instead.
+The [supported document formats]({{< ref "merger/python-net/getting-started/supported-document-formats" >}}) list which formats can change page orientation. To turn the pages of a PDF, use [Rotate pages]({{< ref "merger/python-net/developer-guide/single-document-operations/rotate-pages" >}}) instead.
 {{< /alert >}}
 
 ### API reference

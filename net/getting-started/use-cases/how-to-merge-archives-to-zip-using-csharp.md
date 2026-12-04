@@ -56,18 +56,46 @@ The following example demonstrates how to merge archives to ZIP file with sever
 * Add another archive file to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method. Repeat this step for other archive documents you want to merge.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged archive file as parameter.
 
+{{< tabs "merge-archives-to-zip" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source archive file
-using (Merger merger = new Merger(@"c:\sample1.zip"))
+using (Merger merger = new Merger("sample1.zip"))
 {
     // Add another archive file to merge
-    merger.Join(@"c:\sample2.tar");
+    merger.Join("sample2.tar");
     // Add next archive file to merge
-    merger.Join(@"c:\sample3.rar");
+    merger.Join("sample3.rar");
     // Merge archive files and save result
-    merger.Save(@"c:\merged.zip");
+    merger.Save("./merged.zip");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.zip" >}}
+{{< tab-text >}}
+`sample1.zip` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-archives-to-zip-using-csharp/sample1.zip) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.tar" >}}
+{{< tab-text >}}
+`sample2.tar` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-archives-to-zip-using-csharp/sample2.tar) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample3.rar" >}}
+{{< tab-text >}}
+`sample3.rar` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-archives-to-zip-using-csharp/sample3.rar) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.zip" >}}  
+```text
+Binary file (ZIP, 1.8 MB)
+```
+[Download full output](/merger/net/_output_files/getting-started/use-cases/how-to-merge-archives-to-zip-using-csharp/MergeArchivesToZip/merged.zip)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Code Examples
 

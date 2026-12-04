@@ -128,7 +128,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.docx" >}}  
 ```text
-Binary file (DOCX, 8 KB)
+Binary file (DOCX, 12 KB)
 ```
 [Download full output](/merger/python-net/_output_files/getting-started/quick-start-guide/merge_two_documents/output.docx)
 {{< /tab >}}
@@ -200,7 +200,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.pdf" >}}  
 ```text
-Binary file (PDF, 85 KB)
+Binary file (PDF, 311 KB)
 ```
 [Download full output](/merger/python-net/_output_files/getting-started/quick-start-guide/extract_pages_from_pdf/output.pdf)
 {{< /tab >}}
@@ -235,10 +235,13 @@ python3 extract_pages_from_pdf.py
 You can also use a range with `RangeMode` instead of an explicit list:
 
 ```python
+from groupdocs.merger import Merger
 from groupdocs.merger.domain.options import ExtractOptions, RangeMode
 
-# Extract all even-numbered pages between page 1 and page 6
-merger.extract_pages(ExtractOptions(start_number=1, end_number=6, mode=RangeMode.EVEN_PAGES))
+with Merger("./input.pdf") as merger:
+    # Extract all even-numbered pages between page 1 and page 6
+    merger.extract_pages(ExtractOptions(start_number=1, end_number=6, mode=RangeMode.EVEN_PAGES))
+    merger.save("./even_pages.pdf")
 ```
 
 ## Example 3: Split a Document into Single Pages
@@ -269,9 +272,9 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "split-document-pages-outputs.zip" >}}  
 ```text
-page_1.pdf (84 KB)
-page_2.pdf (84 KB)
-page_3.pdf (84 KB)
+page_1.pdf (310 KB)
+page_2.pdf (207 KB)
+page_3.pdf (208 KB)
 ```
 [Download full output](/merger/python-net/_output_files/getting-started/quick-start-guide/split_document_pages/split-document-pages-outputs.zip)
 {{< /tab >}}

@@ -17,9 +17,15 @@ hideChildren: False
 
 The following code sample demonstrates how to remove document password:
 
+{{< tabs "remove-document-password" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.docx";
-string filePathOut = @"c:\output\result.docx";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.docx";
+string filePathOut = "./result.docx";
 
 LoadOptions loadOptions = new LoadOptions("SAMPLE_PASSWORD");
 
@@ -29,3 +35,16 @@ using (Merger merger = new Merger(filePath, loadOptions))
     merger.Save(filePathOut);
 }
 ```
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/security-operations/remove-document-password/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.docx" >}}  
+```text
+Binary file (DOCX, 9 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/security-operations/remove-document-password/RemoveDocumentPassword/result.docx)
+{{< /tab >}}
+{{< /tabs >}}

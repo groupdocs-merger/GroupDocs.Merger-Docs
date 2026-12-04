@@ -17,9 +17,15 @@ hideChildren: False
 
 The following code sample demonstrates how to add document password.
 
+{{< tabs "add-document-password" >}}
+{{< tab "C#" >}}
 ```csharp
-string filePath = @"c:\sample.pptx";
-string filePathOut = @"c:\output\result.pptx";
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain.Options;
+// ...
+
+string filePath = "sample.pptx";
+string filePathOut = "./result.pptx";
 
 AddPasswordOptions addOptions = new AddPasswordOptions("SAMPLE_PASSWORD");
 
@@ -29,3 +35,16 @@ using (Merger merger = new Merger(filePath))
     merger.Save(filePathOut);
 }
 ```
+{{< /tab >}}
+{{< tab "sample.pptx" >}}
+{{< tab-text >}}
+`sample.pptx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/security-operations/add-document-password/sample.pptx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "result.pptx" >}}  
+```text
+Binary file (PPTX, 202 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/security-operations/add-document-password/AddDocumentPassword/result.pptx)
+{{< /tab >}}
+{{< /tabs >}}

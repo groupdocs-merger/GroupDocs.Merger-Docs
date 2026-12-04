@@ -62,19 +62,48 @@ The following example demonstrates how to merge image files to PDF file with se
 * Add another image file to merge with [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method. Repeat this step for other image documents you want to merge.
 * Call [Merger](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger) class [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the merged PDF file as parameter.
 
+{{< tabs "merge-images-to-pdf" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+using GroupDocs.Merger.Domain;
+using GroupDocs.Merger.Domain.Options;
+// ...
 
 // Load the source image file
-using (Merger merger = new Merger(@"c:\sample1.jpeg", new LoadOptions(FileType.PDF)))
+using (Merger merger = new Merger("sample1.jpeg", new LoadOptions(FileType.PDF)))
 {
     // Add another image file to merge
-    merger.Join(@"c:\sample2.png");
+    merger.Join("sample2.png");
     // Add next image file to merge
-    merger.Join(@"c:\sample3.bmp");
+    merger.Join("sample3.bmp");
     // Merge image files and save PDF result
-    merger.Save(@"c:\merged.pdf");
+    merger.Save("./merged.pdf");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.jpeg" >}}
+{{< tab-text >}}
+`sample1.jpeg` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-images-to-pdf-using-csharp/sample1.jpeg) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.png" >}}
+{{< tab-text >}}
+`sample2.png` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-images-to-pdf-using-csharp/sample2.png) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample3.bmp" >}}
+{{< tab-text >}}
+`sample3.bmp` is a sample file used in this example. Click [here](/merger/net/_sample_files/getting-started/use-cases/how-to-merge-images-to-pdf-using-csharp/sample3.bmp) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.pdf" >}}  
+```text
+Binary file (PDF, 392 KB)
+```
+[Download full output](/merger/net/_output_files/getting-started/use-cases/how-to-merge-images-to-pdf-using-csharp/MergeImagesToPdf/merged.pdf)
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Result merged PDF file
 

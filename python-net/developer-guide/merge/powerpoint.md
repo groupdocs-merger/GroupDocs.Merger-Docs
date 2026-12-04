@@ -74,7 +74,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "output.pptx" >}}  
 ```text
-Binary file (PPTX, 88 KB)
+Binary file (PPTX, 348 KB)
 ```
 [Download full output](/merger/python-net/_output_files/developer-guide/merge/powerpoint/merge_powerpoint_documents/output.pptx)
 {{< /tab >}}

@@ -17,12 +17,33 @@ Here are the steps to check document password-protection:
 
 The following code sample demonstrates how to check document password-protection.
 
+{{< tabs "check-document-password-protection" >}}
+{{< tab "C#" >}}
 ```csharp
+using System;
+using GroupDocs.Merger;
+// ...
+
 bool isPasswordSet = false;
-string filePath = @"C:\sample.xlsx";
+string filePath = "sample.xlsx";
 
 using (Merger merger = new Merger(filePath))
 {
-	isPasswordSet = merger.IsPasswordSet();
+    isPasswordSet = merger.IsPasswordSet();
 }
+
+Console.WriteLine($"Is password set: {isPasswordSet}");
 ```
+{{< /tab >}}
+{{< tab "sample.xlsx" >}}
+{{< tab-text >}}
+`sample.xlsx` is the sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/security-operations/check-document-password-protection/sample.xlsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "check-document-password-protection.txt" >}}  
+```text
+Is password set: True
+```
+[Download full output](/merger/net/_output_files/developer-guide/security-operations/check-document-password-protection/CheckDocumentPasswordProtection/check-document-password-protection.txt)
+{{< /tab >}}
+{{< /tabs >}}

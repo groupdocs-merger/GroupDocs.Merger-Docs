@@ -44,7 +44,7 @@ This method applies to .NET 6+ projects.
     }
     ```
 
-7. Replace the `firstDocPath` and `secondDocPath` values with the actual paths to the documents you want to merge.
+7. Replace the `firstDocPath` and `secondDocPath` values with the actual paths to the documents you want to merge. To try it with sample documents, download [sample.docx](/merger/net/_sample_files/getting-started/how-to-run-examples/sample.docx) and [sample2.docx](/merger/net/_sample_files/getting-started/how-to-run-examples/sample2.docx).
 8. Run the project by executing the `dotnet run` command.
 9. The merged document will be saved to the `C:\output\` directory.
 
@@ -73,7 +73,7 @@ This method applies to both .NET 6+ and .NET Framework 4.6.2+ projects.
     }
     ```
 
-5. Replace the `firstDocPath` and `secondDocPath` values with the actual paths to the documents you want to merge.
+5. Replace the `firstDocPath` and `secondDocPath` values with the actual paths to the documents you want to merge. To try it with sample documents, download [sample.docx](/merger/net/_sample_files/getting-started/how-to-run-examples/sample.docx) and [sample2.docx](/merger/net/_sample_files/getting-started/how-to-run-examples/sample2.docx).
 6. Build and Run your project.
 7. The merged document will be saved to the `C:\output\` directory.
 

@@ -44,16 +44,39 @@ Here's a C# code snippet demonstrating how to concatenate audio files:
 * Add another audio file to merge with the [Join](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/join) method. Audio file should be of the same format as the initial one. Repeat this step for other audio files you want to merge.
 * Call the [Save](https://reference.groupdocs.com/merger/net/groupdocs.merger/merger/save) method and specify the filename for the resulting audio file as a parameter.
 
+{{< tabs "merge-audio-files" >}}
+{{< tab "C#" >}}
 ```csharp
+using GroupDocs.Merger;
+// ...
+
 // Load the source WAV file
-using (var merger = new GroupDocs.Merger.Merger(@"c:\sample1.wav"))
+using (Merger merger = new Merger("sample1.wav"))
 {
     // Add another WAV file to merge
-    merger.Join(@"c:\sample2.wav");
+    merger.Join("sample2.wav");
     // Merge audio files and save result
-    merger.Save(@"c:\merged.wav");
+    merger.Save("./merged.wav");
 }
 ```
+{{< /tab >}}
+{{< tab "sample1.wav" >}}
+{{< tab-text >}}
+`sample1.wav` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/audio/sample1.wav) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample2.wav" >}}
+{{< tab-text >}}
+`sample2.wav` is a sample file used in this example. Click [here](/merger/net/_sample_files/developer-guide/merge/audio/sample2.wav) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "merged.wav" >}}  
+```text
+Binary file (WAV, 479 KB)
+```
+[Download full output](/merger/net/_output_files/developer-guide/merge/audio/MergeAudioFiles/merged.wav)
+{{< /tab >}}
+{{< /tabs >}}
 
 {{< alert style="warning" >}}
 Joining an audio file into a format it cannot be joined into (for example, a WAV file into an MP3 file) throws `FileTypeNotSupportedException` ("Joining 'Wav' into 'Mp3' is not supported").
