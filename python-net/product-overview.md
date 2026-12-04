@@ -33,6 +33,7 @@ Typical uses include:
 | **Password Security** | Add, update, remove, or check document passwords without opening the document in an editor. See [Security Operations]({{< ref "merger/python-net/developer-guide/security-operations" >}}). |
 | **Page Preview** | Generate PNG, JPEG, or BMP thumbnail images of individual document pages. See [Page Preview]({{< ref "merger/python-net/developer-guide/page-preview.md" >}}). |
 | **Document Inspection** | Read file type, page count, page dimensions, and other metadata without modifying the document. See [Get Document Information]({{< ref "merger/python-net/developer-guide/get-document-information.md" >}}). |
+| **Command Line** | Merge, split, extract, and remove pages with the `groupdocs-merger` command, without writing a script. See [Command Line Interface]({{< ref "merger/python-net/getting-started/command-line-interface.md" >}}). |
 
 ## Quick Example
 
@@ -125,7 +126,7 @@ Binary file (PDF, 795 KB)
 ## Where to next
 
 1. **Install the package** — [Installation]({{< ref "merger/python-net/getting-started/installation.md" >}}) walks through PyPI and offline wheel installation for Windows, Linux, and macOS.
-2. **Run your first example** — [Quick Start Guide]({{< ref "merger/python-net/getting-started/quick-start-guide" >}}) merges, extracts pages, and splits a document in under five minutes.
+2. **Run your first example** — [Hello, World!]({{< ref "merger/python-net/getting-started/hello-world.md" >}}) merges two documents in a few lines, and the [Quick Start Guide]({{< ref "merger/python-net/getting-started/quick-start-guide" >}}) merges, extracts pages, and splits a document in under five minutes.
 3. **Explore runnable examples** — [How to Run Examples]({{< ref "merger/python-net/getting-started/how-to-run-examples.md" >}}) clones the GitHub repository and runs every documented scenario locally or in Docker.
 4. **Use it in depth** — the [Developer Guide]({{< ref "merger/python-net/developer-guide" >}}) covers every API surface with runnable, copy-paste code examples.
 5. **Plug it into AI pipelines** — [Agents and LLM Integration]({{< ref "merger/python-net/agents-and-llm-integration" >}}) explains the MCP server, `AGENTS.md`, and how to build AI-driven document assembly pipelines.

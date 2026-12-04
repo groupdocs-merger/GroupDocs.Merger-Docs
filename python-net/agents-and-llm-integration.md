@@ -4,7 +4,7 @@ url: merger/python-net/agents-and-llm-integration
 title: Agents and LLM Integration
 linkTitle: Agents and LLMs
 description: "GroupDocs.Merger for Python via .NET is AI agent and LLM friendly — machine-readable documentation, an MCP server, AGENTS.md shipped inside the pip package, and runnable code examples for AI-driven document assembly pipelines."
-weight: 9
+weight: 6
 keywords: AI, LLM, agent, MCP, machine-readable, documentation, Claude, GPT, Copilot, AGENTS.md, document merge, split, pipeline, GroupDocs.Merger
 productName: GroupDocs.Merger for Python via .NET
 hideChildren: False
@@ -96,7 +96,7 @@ Every documentation page is available as a plain Markdown file that AI tools can
 | Full documentation (single file) | `https://docs.groupdocs.com/merger/python-net/llms-full.txt` |
 | Full documentation (all products) | `https://docs.groupdocs.com/llms-full.txt` |
 | Individual page (any page) | Append `.md` to the page URL, e.g. `https://docs.groupdocs.com/merger/python-net.md` |
-| Quick start guide | `https://docs.groupdocs.com/merger/python-net/getting-started/quick-start-guide.md` |
+| Quick start guide | `https://docs.groupdocs.com/merger/python-net/quick-start-guide.md` |
 | API reference | `https://reference.groupdocs.com/merger/python-net/` |
 
 ### How to use with AI tools
@@ -111,7 +111,7 @@ as a reference for GroupDocs.Merger for Python via .NET API.
 Or reference individual pages for focused tasks:
 
 ```
-Read https://docs.groupdocs.com/merger/python-net/getting-started/quick-start-guide.md
+Read https://docs.groupdocs.com/merger/python-net/quick-start-guide.md
 and help me merge two PDF files in Python.
 ```
 

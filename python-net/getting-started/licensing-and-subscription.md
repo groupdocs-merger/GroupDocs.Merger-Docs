@@ -1,16 +1,16 @@
 ---
-id: licensing-and-subscription
-url: merger/python-net/getting-started/licensing-and-subscription
-title: Licensing and Subscription
-linkTitle: Licensing and Subscription
-weight: 6
+id: licensing-and-evaluation
+url: merger/python-net/licensing-and-evaluation
+title: Licensing and Evaluation
+linkTitle: Licensing and Evaluation
+weight: 5
 keywords: GroupDocs.Merger, licensing, trial, evaluation, evaluation limitations, temporary license, metered licensing, set_license, GROUPDOCS_LIC_PATH, LicenseError, python
 description: "Apply a license to GroupDocs.Merger for Python via .NET — from file, from stream, via environment variable, or with a metered key."
 productName: GroupDocs.Merger for Python via .NET
 hideChildren: False
 toc: True
 aliases:
-    - /merger/python-net/licensing-and-evaluation/
+    - /merger/python-net/getting-started/licensing-and-subscription/
     - /merger/python-net/licensing-and-subscription/
 ---
 

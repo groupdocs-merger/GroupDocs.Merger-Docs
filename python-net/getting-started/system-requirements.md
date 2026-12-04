@@ -1,6 +1,6 @@
 ---
 id: system-requirements
-url: merger/python-net/getting-started/system-requirements
+url: merger/python-net/system-requirements
 title: System Requirements
 linkTitle: System Requirements
 weight: 3
@@ -10,7 +10,7 @@ productName: GroupDocs.Merger for Python via .NET
 hideChildren: false
 toc: true
 aliases:
-    - /merger/python-net/system-requirements/
+    - /merger/python-net/getting-started/system-requirements/
 ---
 
 {{< alert style="info" >}}

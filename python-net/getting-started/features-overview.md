@@ -1,6 +1,6 @@
 ---
 id: features-overview
-url: merger/python-net/getting-started/features-overview
+url: merger/python-net/features-overview
 title: Features Overview
 linkTitle: Features Overview
 weight: 1
@@ -10,7 +10,7 @@ productName: GroupDocs.Merger for Python via .NET
 hideChildren: False
 toc: True
 aliases:
-    - /merger/python-net/features-overview/
+    - /merger/python-net/getting-started/features-overview/
 ---
 
 ## Overview
@@ -101,6 +101,10 @@ GroupDocs.Merger accepts documents from local disk, binary streams (file handles
 - Load a password-protected file — see [Load Password Protected Document]({{< ref "merger/python-net/developer-guide/loading-documents/load-password-protected.md" >}}).
 - Control external resources: they are denied by default, and you can allow trusted locations or decide per resource — see [Skip Loading of External Resources]({{< ref "merger/python-net/developer-guide/loading-documents/skip-external-resources.md" >}}).
 
+## Command Line
+
+The package installs a `groupdocs-merger` command that merges documents, splits them, and extracts or removes pages without a Python script, for example `groupdocs-merger merge north-pier-report.pdf cold-store-audit.pdf -o north-pier.pdf`. See [Command Line Interface]({{< ref "merger/python-net/getting-started/command-line-interface.md" >}}) for every subcommand and option.
+
 ## AI / LLM Integration
 
 GroupDocs.Merger is designed to be a first-class building block for AI document pipelines. The `groupdocs-merger-net` pip package ships an `AGENTS.md` file inside the wheel so AI coding assistants can discover the API surface automatically, and GroupDocs runs a public [MCP server](https://docs.groupdocs.com/mcp) for on-demand documentation lookups.
@@ -109,4 +113,4 @@ See [Agents and LLM Integration]({{< ref "merger/python-net/agents-and-llm-integ
 
 ## On-Premise Deployment
 
-No cloud calls, no outbound network traffic, no Microsoft Office or Adobe Acrobat installation required. The wheel is self-contained on Windows and ships its own native runtime libraries on Linux and macOS. See [System Requirements]({{< ref "merger/python-net/getting-started/system-requirements.md" >}}) for the short list of optional native packages (`libgdiplus`, `libfontconfig1`).
+No cloud calls, no outbound network traffic, no Microsoft Office or Adobe Acrobat installation required. The wheel is self-contained on Windows and ships its own native runtime libraries on Linux and macOS. On Linux the engine needs ICU, and fontconfig for presentations: see [System Requirements]({{< ref "merger/python-net/getting-started/system-requirements.md" >}}) for every package and what it is for.

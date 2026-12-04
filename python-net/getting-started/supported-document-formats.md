@@ -1,16 +1,16 @@
 ---
 id: supported-document-formats
-url: merger/python-net/getting-started/supported-document-formats
+url: merger/python-net/supported-document-formats
 title: Supported Document Formats
 linkTitle: Supported Document Formats
-weight: 2
+weight: 4
 description: "Complete list of the file formats GroupDocs.Merger for Python via .NET supports — Word, Excel, PowerPoint, PDF, Visio, OpenDocument, and more — with the operations available for each."
 keywords: GroupDocs.Merger, supported file formats, PDF, DOCX, XLSX, PPTX, Visio, join, split, merge, python
 productName: GroupDocs.Merger for Python via .NET
 hideChildren: False
 toc: True
 aliases:
-    - /merger/python-net/supported-document-formats/
+    - /merger/python-net/getting-started/supported-document-formats/
 ---
 The following table indicates the file formats that GroupDocs.Merger can work with.
 

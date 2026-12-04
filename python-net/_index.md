@@ -64,6 +64,7 @@ Binary file (DOCX, 12 KB)
 - **Security** — add, update, remove, or check document passwords.
 - **Document inspection** — read file type, page count, dimensions, and other metadata without modifying the file.
 - **Page preview** — generate PNG, JPEG, or BMP preview images of document pages.
+- **Command line** — merge, split, extract, and remove pages with the `groupdocs-merger` command, without writing a script.
 
 ## Supported File Formats
 
@@ -87,7 +88,9 @@ GroupDocs.Merger supports 50+ file formats across documents, spreadsheets, prese
 
 - [System Requirements]({{< ref "merger/python-net/getting-started/system-requirements.md" >}}) — supported platforms and Python versions.
 - [Installation]({{< ref "merger/python-net/getting-started/installation.md" >}}) — install from PyPI or a pre-downloaded wheel.
+- [Hello, World!]({{< ref "merger/python-net/getting-started/hello-world.md" >}}) — merge two PDF documents in a few lines of code.
 - [Quick Start Guide]({{< ref "merger/python-net/getting-started/quick-start-guide" >}}) — merge, extract, and split a document in under five minutes.
+- [Command Line Interface]({{< ref "merger/python-net/getting-started/command-line-interface.md" >}}) — merge, split, and trim documents from the terminal.
 
 ## Developer Guide
 

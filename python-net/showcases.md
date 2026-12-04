@@ -2,7 +2,7 @@
 id: showcases
 url: merger/python-net/showcases
 title: Showcases
-weight: 3
+weight: 4
 description: "Code examples and live demostrations of GroupDocs.Merger for Python via .NET"
 keywords: 
 productName: GroupDocs.Merger for Python via .NET

@@ -419,6 +419,22 @@
       "width": 595,
       "height": 841
     },
+    "_sample_files/getting-started/command-line-interface/ledger-2026-01.xlsx": {
+      "id": "f9eabba743ed1736.xlsx",
+      "pages": 1,
+      "total": 1,
+      "first": "page-1.png",
+      "width": 1056,
+      "height": 816
+    },
+    "_sample_files/getting-started/command-line-interface/ledger-2026-02.xlsx": {
+      "id": "2ccf24fb67a6ec76.xlsx",
+      "pages": 2,
+      "total": 2,
+      "first": "page-1.png",
+      "width": 1056,
+      "height": 816
+    },
     "_sample_files/getting-started/quick-start-guide/input.docx": {
       "id": "c4487927457a9065.docx",
       "pages": 2,

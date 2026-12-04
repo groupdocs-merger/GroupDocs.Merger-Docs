@@ -1,15 +1,17 @@
 ---
 id: quick-start-guide
-url: merger/python-net/getting-started/quick-start-guide
+url: merger/python-net/quick-start-guide
 title: Quick Start Guide
 linkTitle: Quick Start Guide
 second_title: A simple example of how to use GroupDocs.Merger for Python via .NET
-weight: 5
+weight: 4
 keywords: quick start, hello world, get started, merge DOCX, extract pages, split PDF, pip install, venv, virtual environment, GroupDocs.Merger, python
 description: "Set up a virtual environment, install groupdocs-merger-net, and run three minimal examples — merge two DOCX files, extract pages from a PDF, and split a PDF into single pages — in under five minutes."
 productName: GroupDocs.Merger for Python via .NET
 hideChildren: False
 toc: True
+aliases:
+    - /merger/python-net/getting-started/quick-start-guide/
 ---
 
 This guide walks you through setting up GroupDocs.Merger for Python via .NET and running three short examples that cover the most common document manipulation scenarios.

@@ -1,232 +1,131 @@
 ---
 id: how-to-run-examples
-url: merger/python-net/getting-started/how-to-run-examples
+url: merger/python-net/how-to-run-examples
 title: How to Run Examples
 linkTitle: How to Run Examples
 weight: 7
-description: "Clone the GitHub examples repository, install dependencies into a virtual environment, optionally apply a license, and run every documented GroupDocs.Merger example end to end — locally, inside Docker, or on GitHub Actions."
+description: "Clone the GitHub examples repository, install the package, optionally apply a license, and run every documented GroupDocs.Merger for Python via .NET example: locally, in Docker, or on GitHub Actions."
 keywords: run examples, examples repository, github, docker, dockerfile, CI, GitHub Actions, venv, virtual environment, run_all_examples, GROUPDOCS_LIC_PATH, GroupDocs.Merger, python
 productName: GroupDocs.Merger for Python via .NET
 hideChildren: False
 toc: True
 aliases:
-    - /merger/python-net/how-to-run-examples/
+    - /merger/python-net/getting-started/how-to-run-examples/
 ---
 
-Every code example shown on this documentation site lives in a standalone, runnable form in the [GroupDocs.Merger-for-Python-via-.NET](https://github.com/groupdocs-merger/GroupDocs.Merger-for-Python-via-.NET) repository on GitHub. Each example ships with its input sample files, so you can clone the repo and run anything with a single command.
+Every example of this documentation is in the [GroupDocs.Merger for Python via .NET](https://github.com/groupdocs-merger/GroupDocs.Merger-for-Python-via-.NET) repository on GitHub, as a script next to its input files. Clone it and run one example or all of them.
 
 ## Prerequisites
 
-Before running the examples, make sure you have:
+- [Python 3.6-3.14](https://www.python.org/downloads/), 64-bit. The package itself supports Python 3.5, but four of the examples use f-strings, which need 3.6.
+- On Linux, ICU, fontconfig and the Microsoft core fonts (`libicu-dev libfontconfig1 ttf-mscorefonts-installer` on Debian and Ubuntu). On Windows and macOS, nothing else. See [System Requirements]({{< ref "merger/python-net/getting-started/system-requirements.md" >}}) for what each package is needed for. None of the examples opens a OneNote document, so none of them needs `libgdiplus`.
+- Git, or download the repository as a ZIP file from GitHub.
 
-1. **A supported platform and Python version** — see [System Requirements]({{< ref "merger/python-net/getting-started/system-requirements.md" >}}). Windows, Linux, and macOS (Intel and Apple Silicon) are all supported.
-2. **Git** — or download the repository as a ZIP from GitHub.
-3. **A license file** (optional but recommended) — without one, the library runs in evaluation mode with a watermark on output and a 3-page cap on multi-page operations. See [Licensing]({{< ref "merger/python-net/getting-started/licensing-and-subscription.md" >}}) for how to obtain a free temporary license.
-
-## Get the Code
-
-Clone the repository and navigate into it:
+## Get the code
 
 ```bash
 git clone https://github.com/groupdocs-merger/GroupDocs.Merger-for-Python-via-.NET.git
-cd GroupDocs.Merger-for-Python-via-.NET
+cd ./GroupDocs.Merger-for-Python-via-.NET/Examples
 ```
 
-## Project Structure
-
-The repository mirrors this documentation tree. Every documentation page maps to a folder under `Examples/`, and every tabbed code block on a page maps to a `.py` file inside that folder. Input sample files live next to the script that reads them.
+## Project structure
 
 ```
-GroupDocs.Merger-for-Python-via-.NET
-├── README.md
-├── LICENSE
-├── AGENTS.md                          ← extracted from the pip package for AI tools
-├── Dockerfile                         ← runs the whole suite on Linux
-├── .github/workflows/run-examples.yml ← CI: runs all examples on every push
-└── Examples
-    ├── requirements.txt
-    ├── run_all_examples.py
-    ├── getting-started
-    │   └── quick-start-guide
-    │       ├── merge_two_documents.py
-    │       ├── extract_pages_from_pdf.py
-    │       ├── split_document_pages.py
-    │       ├── input.docx
-    │       └── input.pdf
-    ├── developer-guide
-    │   ├── merge
-    │   │   ├── merge_pdf_documents.py
-    │   │   ├── merge_word_documents.py
-    │   │   ├── merge_excel_documents.py
-    │   │   ├── merge_powerpoint_documents.py
-    │   │   └── (sample inputs: input.pdf, input.docx, input.xlsx, ...)
-    │   ├── single-document-operations
-    │   │   ├── split_document.py
-    │   │   ├── extract_pages.py
-    │   │   ├── remove_pages.py
-    │   │   ├── swap_pages.py
-    │   │   ├── move_page.py
-    │   │   ├── rotate_pages.py
-    │   │   └── change_page_orientation.py
-    │   ├── security-operations
-    │   │   ├── add_document_password.py
-    │   │   ├── update_document_password.py
-    │   │   ├── remove_document_password.py
-    │   │   └── check_document_password.py
-    │   ├── get_document_information.py
-    │   ├── get_supported_file_types.py
-    │   ├── page_preview.py
-    │   └── loading-documents
-    │       ├── load_from_local_disk.py
-    │       ├── load_from_stream.py
-    │       └── load_password_protected.py
-    └── licensing
-        ├── set_license_from_file.py
-        └── set_metered_license.py
+Examples/
+├── run_all_examples.py     # Runs every example and prints a pass/fail summary
+├── _run_example.py         # Per-example wrapper (applies the license, reports evaluation-limit errors)
+├── requirements.txt
+├── _index/                 # The quick example of the documentation's home page
+├── product-overview/       # The examples of the product overview
+├── licensing/              # Set a license from a file, from a stream, or a metered license
+├── getting-started/
+│   ├── hello-world/        # Merge two PDF documents
+│   ├── quick-start-guide/  # Merge, extract pages, split
+│   └── use-cases/          # A billing consolidator, and merging images and archives
+└── developer-guide/
+    ├── merge/                        # Join documents of each format, and pages in any order
+    ├── single-document-operations/   # Split, extract, remove, move, swap and rotate pages
+    ├── security-operations/          # Add, change, check and remove passwords
+    ├── import-documents/             # Embed documents as OLE objects or attachments
+    ├── loading-documents/            # Load from disk, from a stream, with a password, with external resources
+    ├── get-document-information/
+    ├── get-supported-file-types/
+    └── page-preview/
 ```
 
-## Setup
+The folders follow this documentation: each page's examples are in the folder of that page, with the files they read.
 
-1. **Create and activate a virtual environment**:
+## Set up
 
-   Create:
+```bash
+pip install -r requirements.txt
+```
 
-   {{< tabs "venv-create" >}}
-   {{< tab "Windows" >}}
-   ```ps
-   py -m venv .venv
-   ```
-   {{< /tab >}}
-   {{< tab "Linux" >}}
-   ```bash
-   python3 -m venv .venv
-   ```
-   {{< /tab >}}
-   {{< tab "macOS" >}}
-   ```bash
-   python3 -m venv .venv
-   ```
-   {{< /tab >}}
-   {{< /tabs >}}
+`requirements.txt` pins `groupdocs-merger-net==26.12.0`, which pip installs from PyPI with the wheel for your platform and the `groupdocs-shared-net` package it depends on.
 
-   Activate:
+To run the examples without the evaluation limits, apply a license. The simplest way is the `GROUPDOCS_LIC_PATH` environment variable, which the package applies at the first call into the engine:
 
-   {{< tabs "venv-activate" >}}
-   {{< tab "Windows" >}}
-   ```ps
-   .venv\Scripts\activate
-   ```
-   {{< /tab >}}
-   {{< tab "Linux" >}}
-   ```bash
-   source .venv/bin/activate
-   ```
-   {{< /tab >}}
-   {{< tab "macOS" >}}
-   ```bash
-   source .venv/bin/activate
-   ```
-   {{< /tab >}}
-   {{< /tabs >}}
-
-2. **Install dependencies** from `Examples/requirements.txt`:
-
-   {{< tabs "install-deps" >}}
-   {{< tab "Windows" >}}
-   ```ps
-   py -m pip install -r Examples/requirements.txt
-   ```
-   {{< /tab >}}
-   {{< tab "Linux" >}}
-   ```bash
-   python3 -m pip install -r Examples/requirements.txt
-   ```
-   {{< /tab >}}
-   {{< tab "macOS" >}}
-   ```bash
-   python3 -m pip install -r Examples/requirements.txt
-   ```
-   {{< /tab >}}
-   {{< /tabs >}}
-
-3. **Configure a license** (optional). The suite honours the `GROUPDOCS_LIC_PATH` environment variable. Set it in your shell before running `run_all_examples.py`:
-
-   {{< tabs "license-env" >}}
-   {{< tab "Windows (PowerShell)" >}}
-   ```ps
-   $env:GROUPDOCS_LIC_PATH = "C:\path\to\GroupDocs.Merger.lic"
-   ```
-   {{< /tab >}}
-   {{< tab "Linux" >}}
-   ```bash
-   export GROUPDOCS_LIC_PATH="/path/to/GroupDocs.Merger.lic"
-   ```
-   {{< /tab >}}
-   {{< tab "macOS" >}}
-   ```bash
-   export GROUPDOCS_LIC_PATH="/path/to/GroupDocs.Merger.lic"
-   ```
-   {{< /tab >}}
-   {{< /tabs >}}
-
-   {{< alert style="info" >}}
-   Learn more about licensing, evaluation limits, and how to obtain a free 30-day temporary license in the [Licensing]({{< ref "merger/python-net/getting-started/licensing-and-subscription.md" >}}) documentation topic.
-   {{< /alert >}}
-
-## Run the Examples
-
-### Run the Full Suite
-
-From the repository root, invoke `run_all_examples.py`. It imports every example in order, prints a per-file status line, and exits with a pass/fail summary.
-
-{{< tabs "run-all" >}}
+{{< tabs "set-license" >}}
 {{< tab "Windows" >}}
 ```ps
-py Examples\run_all_examples.py
+$env:GROUPDOCS_LIC_PATH = "C:\path\to\GroupDocs.Merger.lic"
 ```
 {{< /tab >}}
-{{< tab "Linux" >}}
+{{< tab "Linux / macOS" >}}
 ```bash
-python3 Examples/run_all_examples.py
-```
-{{< /tab >}}
-{{< tab "macOS" >}}
-```bash
-python3 Examples/run_all_examples.py
+export GROUPDOCS_LIC_PATH=/path/to/GroupDocs.Merger.lic
 ```
 {{< /tab >}}
 {{< /tabs >}}
 
-### Run a Single Example
+Without a license the suite still runs, in evaluation mode: only the first three pages of a document are processed, and every result carries an evaluation notice (see [Licensing and Evaluation]({{< ref "merger/python-net/getting-started/licensing-and-subscription.md" >}})). Each example runs in its own subprocess, through `_run_example.py`, which reports an example stopped by an evaluation limit as a note rather than a failure.
 
-Change into the folder that contains the script and run it directly. Input sample files live next to each script, so relative paths resolve correctly.
+## Run the examples
+
+Run the full suite, which prints a pass/fail summary at the end:
 
 ```bash
-cd Examples/getting-started/quick-start-guide
-python3 merge_two_documents.py
+python run_all_examples.py
 ```
 
-Every example writes its output artefacts into the same folder as the script.
-
-### Run with Docker
-
-The repository includes a `Dockerfile` that installs the ICU runtime, `libgdiplus`, `libfontconfig1`, and every Python dependency, then runs the full suite. Use it when you want a clean, reproducible Linux environment:
+You can also run a single example from its folder. Each example uses paths relative to its own folder, and writes its results next to the script:
 
 ```bash
-docker build -t groupdocs-merger-examples .
+cd getting-started/hello-world
+python hello_world.py
+```
+
+## Run with Docker
+
+The repository ships a `Dockerfile` that builds a Linux image with Python 3.13, the system packages the library needs on Linux (ICU, fontconfig and the Microsoft core fonts), and the package installed from PyPI. Build it from the repository root:
+
+```bash
+# Build the image
+docker build -t merger-examples .
+
+# Run unlicensed (evaluation mode)
+docker run --rm merger-examples
+
+# Run with a license mounted from the host
 docker run --rm \
-    -e GROUPDOCS_LIC_PATH=/license/GroupDocs.Merger.lic \
-    -v /path/to/your/license:/license:ro \
-    groupdocs-merger-examples
+    -v /path/to/license:/lic:ro \
+    -e GROUPDOCS_LIC_PATH=/lic/GroupDocs.Merger.lic \
+    merger-examples
 ```
 
-### Continuous Integration
+## Continuous integration
 
-Every push to `main` triggers `.github/workflows/run-examples.yml`, which runs the entire example suite on `ubuntu-latest` with Python 3.13. Fork the repository and open a pull request — the workflow runs for free on GitHub-hosted runners.
+The `.github/workflows/run-examples.yml` workflow runs the full suite on `ubuntu-latest` with Python 3.13, without a license. It runs on every push and pull request to the default branch, and on demand (Actions > Run Examples > Run workflow). The `Dockerfile` above reproduces the same run locally.
 
 ## Troubleshooting
 
-- **`DllNotFoundException: libgdiplus`** on Linux — install the native dependency: `sudo apt-get install libgdiplus libfontconfig1`. See [System Requirements]({{< ref "merger/python-net/getting-started/system-requirements.md" >}}).
-- **Garbled text or missing glyphs** — install Microsoft TrueType fonts (`ttf-mscorefonts-installer` on Debian/Ubuntu) and run `fc-cache -f` so fontconfig picks them up.
-- **Evaluation watermark / page cap (3 pages)** — set `GROUPDOCS_LIC_PATH` to a valid license file and re-run. In evaluation mode, multi-page documents are capped at 3 pages and outputs carry a watermark. Operations on documents with 3 pages or fewer are unaffected. See [Licensing]({{< ref "merger/python-net/getting-started/licensing-and-subscription.md" >}}).
-- **Anything else** — post on the [free support forum](https://forum.groupdocs.com/c/merger) or visit the [Technical Support]({{< ref "merger/python-net/technical-support" >}}) page.
+- **"Couldn't find a valid ICU package"**, with the Python process ending abruptly (Linux): install ICU (`libicu-dev` on Debian and Ubuntu). Do not set `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT`.
+- **`MissingDependencyException` naming `libaspose.slides.drawing.capi`** in a presentation example (Linux): install fontconfig (`libfontconfig1`).
+- **`FileCorruptedException` in the EPUB example** (Linux, no fonts installed): install fonts. `libfontconfig1` brings the DejaVu fonts, and `ttf-mscorefonts-installer` gives results the layout they have on Windows.
+- **`LicenseError` at the first call**: `GROUPDOCS_LIC_PATH` names a file that is missing, expired or for another product. The message gives the reason.
+- **Evaluation marks in the output**: results of at most three pages, carrying the notice "Created with evaluation version of GroupDocs.Merger". Apply a license (see above); a free 30-day [temporary license](https://purchase.groupdocs.com/temporary-license) is available.
+- **Anything else**: post on the [free support forum](https://forum.groupdocs.com/c/merger) or see [Technical Support]({{< ref "merger/python-net/technical-support" >}}).
+
+## Contribute
+
+If you would like to add or improve an example, we encourage you to contribute to the project. All examples in this repository are open source and can be freely used in your own applications. Fork the repository, edit the source code, and open a pull request.

@@ -1,14 +1,16 @@
 ---
 id: installation
-url: merger/python-net/getting-started/installation
+url: merger/python-net/installation
 title: Installation
 linkTitle: Installation
-weight: 4
+weight: 1
 description: "Install GroupDocs.Merger for Python via .NET on Windows, Linux, or macOS — from PyPI or from pre-downloaded wheels, including Intel and Apple Silicon builds."
 keywords: install, installation, pip, pypi, wheel, whl, Windows, Linux, macOS, Apple Silicon, manylinux, requirements.txt, groupdocs-shared-net, GroupDocs.Merger, python
 productName: GroupDocs.Merger for Python via .NET
 hideChildren: False
 toc: True
+aliases:
+    - /merger/python-net/getting-started/installation/
 ---
 
 {{< alert style="info" >}}

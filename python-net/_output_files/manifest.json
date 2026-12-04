@@ -414,5 +414,12 @@
     "path": "developer-guide/loading-documents/skip-external-resources/allow_trusted_resources/output.html",
     "preview": "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" /><meta http-equiv=\"Content-Style-Type\" content=\"text/css\" /><meta name=\"generator\" content=\"Aspose.Words for .NET 26.11.0\" /><title></title></head><body style=\"font-family:'Times New Roman'; font-size:12pt\"><div><p style=\"margin:0pt 18pt 16.1pt; border-bottom:3pt solid #2e8b7a; padding-bottom:6pt; font-size:24pt; -aw-outline-level:1\"><span style=\"font-family:Arial; font-weight:bold; color:#1f3a5f\">Welcome to the orde\n[TRUNCATED]",
     "function": "allow_trusted_resources"
+  },
+  "getting-started/hello-world#hello-world": {
+    "type": "file",
+    "file": "output.pdf",
+    "path": "getting-started/hello-world/hello_world/output.pdf",
+    "preview": "Binary file (PDF, 602 KB)",
+    "function": "hello_world"
   }
 }
