@@ -28,8 +28,8 @@ The following table indicates the file formats that GroupDocs.Merger can work w
 | [HTML](https://docs.fileformat.com/web/html/) | Hypertext Markup Language File |   | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   |   | ✅ |   |
 | [MHT](https://docs.fileformat.com/web/mhtml/) | MHTML Web Archive |   | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   |   |   |   |
 | [MHTML](https://docs.fileformat.com/web/mhtml/) | MIME HTML |   | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   |   |   |   |
-| [PDF](https://docs.fileformat.com/view/pdf/) | Portable Document Format File | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ | ✅ | ✅ | ✅ |
-| [XPS](https://docs.fileformat.com/page-description-language/xps/) | XML Paper Specification File |   | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ |   | ✅ | ✅ |
+| [PDF](https://docs.fileformat.com/view/pdf/) | Portable Document Format File | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [XPS](https://docs.fileformat.com/page-description-language/xps/) | XML Paper Specification File |   | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ | ✅ |
 | [TEX](https://docs.fileformat.com/page-description-language/tex/) | LaTeX Source Document |   | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ |   | ✅ | ✅ |
 | [EPUB](https://docs.fileformat.com/ebook/epub/) | Open eBook File |   | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ |   | ✅ | ✅ |
 | [PPT](https://docs.fileformat.com/presentation/ppt/) | Microsoft PowerPoint 97-2003 Presentation | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   | ✅ | ✅ |   |
