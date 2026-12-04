@@ -4,22 +4,24 @@ url: merger/python-net/getting-started/installation
 title: Installation
 linkTitle: Installation
 weight: 4
-description: "Install GroupDocs.Merger for Python via .NET on Windows, Linux, or macOS — from PyPI or from a pre-downloaded wheel, with platform-specific notes for Linux native dependencies."
-keywords: install, installation, pip, pypi, wheel, whl, Windows, Linux, macOS, manylinux, requirements.txt, GroupDocs.Merger, python, libgdiplus, libfontconfig
+description: "Install GroupDocs.Merger for Python via .NET on Windows, Linux, or macOS — from PyPI or from pre-downloaded wheels, including Intel and Apple Silicon builds."
+keywords: install, installation, pip, pypi, wheel, whl, Windows, Linux, macOS, Apple Silicon, manylinux, requirements.txt, groupdocs-shared-net, GroupDocs.Merger, python
 productName: GroupDocs.Merger for Python via .NET
 hideChildren: False
 toc: True
 ---
 
-GroupDocs.Merger for Python via .NET is distributed as a pre-built wheel on [PyPI](https://pypi.org/project/groupdocs-merger-net/). The PyPI index hosts a separate wheel for each supported platform, and `pip` picks the correct one automatically.
+{{< alert style="info" >}}
+Before installing, check the [System Requirements]({{< ref "merger/python-net/getting-started/system-requirements.md" >}}) for supported Python versions and platform dependencies.
+{{< /alert >}}
 
-Before installing, confirm your environment matches the supported platforms and Python versions listed in the [System Requirements]({{< ref "merger/python-net/getting-started/system-requirements.md" >}}) topic.
+## Install Package from PyPI
 
-## Install from PyPI
+The library is published on [PyPI](https://pypi.org/project/groupdocs-merger-net/) as **`groupdocs-merger-net`**. `pip` automatically selects the right platform-specific wheel for your system. Each wheel is self-contained: it bundles the .NET runtime and every managed dependency, so no Microsoft Office, Adobe Acrobat or separate .NET install is required. `pip` also installs `groupdocs-shared-net`, a small package that holds the `groupdocs.pydrawing` and `groupdocs.pycore` modules every GroupDocs product shares. Installing needs pip 20.3 or later.
 
-Open a terminal and run the install command for your platform:
+### Install the Latest Version
 
-{{< tabs "install-pypi" >}}
+{{< tabs "install-pypi">}}
 {{< tab "Windows" >}}
 ```ps
 py -m pip install groupdocs-merger-net
@@ -27,8 +29,8 @@ py -m pip install groupdocs-merger-net
 {{< /tab >}}
 {{< tab "Linux" >}}
 ```bash
-# Install native dependencies first (required for rendering and font support)
-sudo apt-get install -y libgdiplus libfontconfig1
+# ICU and fontconfig, which the engine needs (Debian / Ubuntu)
+sudo apt-get install -y libicu-dev libfontconfig1
 
 python3 -m pip install groupdocs-merger-net
 ```
@@ -40,80 +42,80 @@ python3 -m pip install groupdocs-merger-net
 {{< /tab >}}
 {{< /tabs >}}
 
-After running the command you should see output similar to:
+You should see output similar to:
 
-```bash
+```text
 Collecting groupdocs-merger-net
-  Downloading groupdocs_merger_net-26.6-py3-none-win_amd64.whl.metadata (6.5 kB)
-  Downloading groupdocs_merger_net-26.6-py3-none-win_amd64.whl (185.4 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 185.4/185.4 MB 3.1 MB/s eta 0:00:00
-Installing collected packages: groupdocs-merger-net
-Successfully installed groupdocs-merger-net-26.6
+  Downloading groupdocs_merger_net-26.12.0-py3-none-win_amd64.whl (148.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 148.8/148.8 MB 3.1 MB/s
+Collecting groupdocs-shared-net>=26.11.0 (from groupdocs-merger-net)
+  Downloading groupdocs_shared_net-26.11.0-py3-none-any.whl (12 kB)
+Installing collected packages: groupdocs-shared-net, groupdocs-merger-net
+Successfully installed groupdocs-merger-net-26.12.0 groupdocs-shared-net-26.11.0
 ```
 
-The wheel file name includes a platform suffix that matches your operating system — for example `manylinux1_x86_64` on Ubuntu/Debian or `win_amd64` on 64-bit Windows.
+The Linux and macOS wheels are larger, 164-166 MB.
 
-{{< alert style="info" >}}
-**Linux note:** `libfontconfig1` is required for correct font rendering. Install it with your system package manager before running any example that calls `generate_preview` or processes documents containing embedded fonts.
-{{< /alert >}}
+The exact wheel name depends on your OS and CPU architecture — see the [wheel-suffix table]({{< ref "merger/python-net/getting-started/system-requirements.md#package-manager" >}}) in System Requirements for the complete list.
 
 ## Add the Package to `requirements.txt`
 
-For reproducible environments, pin the package version in your `requirements.txt`:
+Add the dependency to your project's `requirements.txt`:
 
-```txt
+```text
 groupdocs-merger-net
 ```
 
-Then install all dependencies in one step:
+Then install from the file:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Install from a Pre-Downloaded Wheel
+Pin to a specific version if you need reproducible builds — for example, `groupdocs-merger-net==26.12.0`.
 
-If your build environment cannot reach PyPI, download the appropriate wheel from the [GroupDocs Releases website](https://releases.groupdocs.com/merger/python-net/) and install it locally. The following wheels are published for each release:
+## Install from Pre-Downloaded Wheels
 
-| Platform | Wheel file name suffix |
-|---|---|
-| Windows 64-bit | `win_amd64.whl` |
-| Linux x64 (glibc) | `manylinux1_x86_64.whl` |
-| macOS Apple Silicon | `macosx_11_0_arm64.whl` |
-| macOS Intel | `macosx_10_14_x86_64.whl` |
+For air-gapped or controlled environments, download the wheel for your platform from the [GroupDocs Releases](https://releases.groupdocs.com/merger/python-net/) site or the [PyPI release page](https://pypi.org/project/groupdocs-merger-net/#files), and `groupdocs_shared_net-26.11.0-py3-none-any.whl` from [PyPI](https://pypi.org/project/groupdocs-shared-net/#files) (or with `pip download groupdocs-shared-net==26.11.0` on a machine that can reach it). Four platform-specific wheels are published per release; pick the one that matches your host:
 
-Place the downloaded wheel into your project folder, then install it:
+- **Windows x86-64** — `groupdocs_merger_net-26.12.0-py3-none-win_amd64.whl`
+- **Linux x86-64** — `groupdocs_merger_net-26.12.0-py3-none-manylinux_2_27_x86_64.whl` (glibc 2.27 or newer)
+- **macOS Apple Silicon (ARM64)** — `groupdocs_merger_net-26.12.0-py3-none-macosx_12_0_arm64.whl` (macOS 12 or newer)
+- **macOS Intel (x86-64)** — `groupdocs_merger_net-26.12.0-py3-none-macosx_12_0_x86_64.whl` (macOS 12 or newer)
 
-{{< tabs "install-wheel" >}}
+Since 26.12 the file names state the oldest system each wheel runs on, so pip 20.3 or newer refuses an older one up front instead of installing a runtime that cannot start. Wheels up to 26.6 were tagged `manylinux1_x86_64`, `macosx_10_14_x86_64` and `macosx_11_0_arm64`.
+
+Put both wheels into one folder, for example `wheels`, and install from it without contacting PyPI:
+
+{{< tabs "install-wheel">}}
 {{< tab "Windows (64-bit)" >}}
 ```ps
-py -m pip install groupdocs_merger_net-26.6-py3-none-win_amd64.whl
+py -m pip install --no-index --find-links ./wheels groupdocs-merger-net
 ```
 {{< /tab >}}
 {{< tab "Linux (glibc)" >}}
 ```bash
-python3 -m pip install groupdocs_merger_net-26.6-py3-none-manylinux1_x86_64.whl
+python3 -m pip install --no-index --find-links ./wheels groupdocs-merger-net
 ```
 {{< /tab >}}
-{{< tab "macOS (Apple Silicon)" >}}
+{{< tab "macOS" >}}
 ```bash
-python3 -m pip install groupdocs_merger_net-26.6-py3-none-macosx_11_0_arm64.whl
-```
-{{< /tab >}}
-{{< tab "macOS (Intel)" >}}
-```bash
-python3 -m pip install groupdocs_merger_net-26.6-py3-none-macosx_10_14_x86_64.whl
+python3 -m pip install --no-index --find-links ./wheels groupdocs-merger-net
 ```
 {{< /tab >}}
 {{< /tabs >}}
 
 Expected output:
 
-```bash
-Processing groupdocs_merger_net-26.6-py3-none-*.whl
-Installing collected packages: groupdocs-merger-net
-Successfully installed groupdocs-merger-net-26.6
+```text
+Looking in links: ./wheels
+Processing ./wheels/groupdocs_merger_net-26.12.0-py3-none-manylinux_2_27_x86_64.whl
+Processing ./wheels/groupdocs_shared_net-26.11.0-py3-none-any.whl (from groupdocs-merger-net)
+Installing collected packages: groupdocs-shared-net, groupdocs-merger-net
+Successfully installed groupdocs-merger-net-26.12.0 groupdocs-shared-net-26.11.0
 ```
+
+Installing the product wheel alone, without `groupdocs_shared_net`, makes pip look for it on PyPI.
 
 ## Verify the Installation
 
@@ -134,8 +136,18 @@ python3 -c "from groupdocs.merger import Merger; print('GroupDocs.Merger install
 
 You should see:
 
-```
+```text
 GroupDocs.Merger installed OK
+```
+
+The package also installs the `groupdocs-merger` command, which merges, splits, extracts and removes pages from the command line. Check it with:
+
+```bash
+groupdocs-merger --version
+```
+
+```text
+groupdocs-merger 26.12.0
 ```
 
 ## Next Steps

@@ -4,7 +4,7 @@ url: merger/python-net/getting-started/licensing-and-subscription
 title: Licensing and Subscription
 linkTitle: Licensing and Subscription
 weight: 6
-keywords: GroupDocs.Merger, licensing, trial, evaluation, temporary license, metered licensing, set_license, python
+keywords: GroupDocs.Merger, licensing, trial, evaluation, evaluation limitations, temporary license, metered licensing, set_license, GROUPDOCS_LIC_PATH, LicenseError, python
 description: "Apply a license to GroupDocs.Merger for Python via .NET — from file, from stream, via environment variable, or with a metered key."
 productName: GroupDocs.Merger for Python via .NET
 hideChildren: False
@@ -29,8 +29,8 @@ You can try GroupDocs.Merger without purchasing a license.
 The evaluation version is identical to the full version — it simply becomes fully licensed when you apply a license. Instructions for setting a license are provided in the following sections.
 
 The evaluation version has the following limitations:
-* Only the first few pages of each document are processed (a page/document-count cap applies).
-* Output carries an evaluation watermark — PDF output is watermarked, and other formats show an equivalent evaluation mark.
+* Only the first three pages of a document are processed: a result holds at most three pages, a split writes at most three parts, previews stop at page 3, and `get_document_info` reports at most three pages.
+* Results carry the notice "Created with evaluation version of GroupDocs.Merger": on every page of a PDF and every slide of a presentation, at the start of a Word document, and on an extra "Evaluation Warning" worksheet in a spreadsheet.
 
 ### Temporary License
 
@@ -54,12 +54,12 @@ Though the license can be set multiple times per application, it is recommended 
 
 ### Set Environment Variable
 
-You can set the `GROUPDOCS_LIC_PATH` environment variable to the absolute path of the license file. GroupDocs.Merger will then read this value and apply the license automatically.
+You can set the `GROUPDOCS_LIC_PATH` environment variable to the absolute path of the license file. GroupDocs.Merger will then read this value and apply the license.
 
 {{< tabs "set-license-env-var">}}
 {{< tab "Windows (Command Prompt)" >}}
-```ps
-set GROUPDOCS_LIC_PATH "C:\path\to\your\license\file.lic"
+```bat
+set GROUPDOCS_LIC_PATH=C:\path\to\your\license\file.lic
 ```
 {{< /tab >}}
 {{< tab "Windows (Powershell)" >}}
@@ -79,19 +79,21 @@ export GROUPDOCS_LIC_PATH="/path/to/your/license/file.lic"
 {{< /tab >}}
 {{< /tabs >}}
 
-### Copy License into Project Root Folder
+The license is applied at the first Merger call, not when the package is imported, so a variable set after the import still counts. `GROUPDOCS_LIC_PATH` can also hold the URL of a license file. A license file is never picked up by its location alone: a `GroupDocs.Merger.lic` in the folder the application runs from is not applied unless the variable or `set_license` names it.
 
-GroupDocs.Merger can also read a license from the project's root directory. Consider a simple Python app structure:
+A license that cannot be applied (a missing file, an expired subscription, a license for another product) raises `LicenseError` from the first Merger call on, instead of letting the process run in evaluation mode unnoticed. The message names the variable, the source and the reason. Applying a license with `License().set_license(...)` ends the refusal. Set `GROUPDOCS_LIC_STRICT=0` to get one `LicenseWarning` and evaluation mode instead. When `GROUPDOCS_LIC_PATH` is not set, `ASPOSE_LIC_PATH` is read instead.
 
-```Directory
-📂 my-app
- ├──app.py
- ├──input.docx
- ├──groupdocs_merger_net-*.whl
- └──GroupDocs.Merger.lic
+```python
+from groupdocs.merger import LicenseError, Merger
+
+try:
+    with Merger("report.docx") as merger:
+        merger.join("appendix.docx")
+        merger.save("combined.docx")
+except LicenseError as error:
+    # GROUPDOCS_LIC_PATH=... could not be applied: <the reason>
+    print(error)
 ```
-
-When you run the application from the `my-app` folder, GroupDocs.Merger will check for files with a `.lic` extension in this folder and read the `GroupDocs.Merger.lic` file to apply the license.
 
 ### Set License from a File
 
