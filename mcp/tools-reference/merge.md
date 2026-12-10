@@ -7,7 +7,7 @@ description: "The merge MCP tool combines 2–4 documents of the same format int
 keywords: merge MCP tool, merge PDFs with AI agent, combine documents MCP, join files agent
 productName: GroupDocs.Merger MCP Server
 generated: true
-serverVersion: 26.9.0
+serverVersion: 26.12.1
 toc: True
 ---
 

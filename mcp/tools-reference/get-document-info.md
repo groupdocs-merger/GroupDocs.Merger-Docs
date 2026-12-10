@@ -7,7 +7,7 @@ description: "The get_document_info MCP tool returns file type, page count, size
 keywords: get_document_info MCP, page count before merge, check document before split, MCP document info tool
 productName: GroupDocs.Merger MCP Server
 generated: true
-serverVersion: 26.9.0
+serverVersion: 26.12.1
 toc: True
 ---
 

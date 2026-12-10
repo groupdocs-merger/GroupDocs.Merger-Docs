@@ -101,5 +101,6 @@ The web is full of "merge PDF" pages, and every one of them asks you to upload t
 
 * [Quick start]({{< ref "merger/mcp/getting-started/_index.md" >}}) · [Use cases]({{< ref "merger/mcp/use-cases/_index.md" >}}) · [Troubleshooting & FAQ]({{< ref "merger/mcp/troubleshooting-faq.md" >}})
 * GitHub: [server source](https://github.com/groupdocs-merger/GroupDocs.Merger.Mcp) · [installer](https://github.com/groupdocs/GroupDocs.Mcp.Installer) · [integration tests](https://github.com/groupdocs-merger/GroupDocs.Merger.Mcp.Tests)
-* [NuGet package](https://www.nuget.org/packages/GroupDocs.Merger.Mcp) · [Docker image](https://github.com/orgs/groupdocs-merger/packages/container/package/merger-net-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.groupdocs-merger/groupdocs-merger-mcp)
+* [Product page](https://products.groupdocs.com/merger/mcp/) · [NuGet package](https://www.nuget.org/packages/GroupDocs.Merger.Mcp) · [Docker image](https://github.com/orgs/groupdocs-merger/packages/container/package/merger-net-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.groupdocs-merger/groupdocs-merger-mcp)
+* [Other GroupDocs MCP servers](https://docs.groupdocs.com/total/mcp/servers/) — every server with its version, install command and links
 * Questions: [Merger forum](https://forum.groupdocs.com/c/merger/32)

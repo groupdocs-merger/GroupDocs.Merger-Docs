@@ -15,7 +15,7 @@ Everything needed to **install and run** the GroupDocs.Merger MCP server on the 
 
 | The .NET build at a glance | |
 |---|---|
-| Package | [`GroupDocs.Merger.Mcp`](https://www.nuget.org/packages/GroupDocs.Merger.Mcp) (current **26.9.0**) |
+| Package | [`GroupDocs.Merger.Mcp`](https://www.nuget.org/packages/GroupDocs.Merger.Mcp) (current **26.12.1**) |
 | One-command run | `dnx GroupDocs.Merger.Mcp --yes` |
 | Container images | `ghcr.io/groupdocs-merger/merger-net-mcp` · `groupdocs/merger-net-mcp` |
 | Prerequisites | [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) for the NuGet channel, or Docker |

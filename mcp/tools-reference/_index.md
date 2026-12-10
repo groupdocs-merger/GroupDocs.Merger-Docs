@@ -7,11 +7,11 @@ description: "Complete reference of every tool the GroupDocs.Merger MCP server e
 keywords: MCP tools list merge documents, merge MCP tool parameters, split document MCP, extract pages MCP, MCP tools reference
 productName: GroupDocs.Merger MCP Server
 generated: true
-serverVersion: 26.9.0
+serverVersion: 26.12.1
 toc: True
 ---
 
-Complete reference of every tool the GroupDocs.Merger MCP server exposes to AI agents, with parameters, example prompts, and results. Captured from a live `tools/list` call against server version **26.9.0** (raw capture: `tools-list.generated.json` in this section's source).
+Complete reference of every tool the GroupDocs.Merger MCP server exposes to AI agents, with parameters, example prompts, and results. Captured from a live `tools/list` call against server version **26.12.1** (raw capture: `tools-list.generated.json` in this section's source).
 
 | Tool | What it does |
 |---|---|

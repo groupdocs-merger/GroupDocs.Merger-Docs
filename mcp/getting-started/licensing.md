@@ -116,8 +116,8 @@ Ask your agent *"what is the license status of the merge server?"*. The [`get_li
   "licensed": true,
   "source": "metered-keys",
   "consumption": { "quantity": 1234.5678, "credit": 9642.0 },
-  "server": { "name": "GroupDocs.Merger.Mcp", "version": "26.9.0" },
-  "engine": { "name": "GroupDocs.Merger", "version": "26.4.0" }
+  "server": { "name": "GroupDocs.Merger.Mcp", "version": "26.12.1" },
+  "engine": { "name": "GroupDocs.Merger", "version": "26.11.0.0" }
 }
 ```
 

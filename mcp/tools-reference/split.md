@@ -7,7 +7,7 @@ description: "The split MCP tool extracts the pages you name from a document, sa
 keywords: split MCP tool, extract pages from PDF AI, split document agent, separate pages MCP
 productName: GroupDocs.Merger MCP Server
 generated: true
-serverVersion: 26.9.0
+serverVersion: 26.12.1
 toc: True
 ---
 
